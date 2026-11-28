@@ -17,6 +17,11 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- Lenis Smooth Scroll (pinned) + GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
@@ -124,41 +129,358 @@
           </div>
         </div>
 
-        <!-- Hero Interactive Visual Card -->
-        <div class="hero-visual">
-          <div class="code-terminal-card" id="hero-card">
-            <div class="card-topbar">
-              <div class="window-dots">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
+        <!-- Hero Interactive Isometric Developer Room -->
+        <div class="hero-visual" id="hero-visual-wrapper">
+          <div class="developer-room-container" id="developer-room" role="img" aria-label="Animated isometric developer room with dual monitors, glowing RGB keyboard, desk plant, steaming coffee mug, and coding developer">
+            
+            <!-- Floating Background Depth Layer (Parallax Layer 1: slowest) -->
+            <div class="room-layer layer-back" data-depth="0.04">
+              <div class="floating-badge badge-python" title="Python 3.12">
+                <i data-lucide="code-2"></i>
+                <span>Python</span>
               </div>
-              <span class="card-filename">developer_profile.py</span>
-              <span class="status-online">ACTIVE</span>
+              <div class="floating-badge badge-git" title="Git Version Control">
+                <i data-lucide="git-branch"></i>
+                <span>Git SCM</span>
+              </div>
+              <div class="floating-badge badge-terminal" title="Unix Shell">
+                <i data-lucide="terminal"></i>
+                <span>Zsh CLI</span>
+              </div>
             </div>
 
-            <div class="card-code">
-              <div class="code-line"><span class="c-keyword">class</span> <span class="c-class">Engineer</span>:</div>
-              <div class="code-line indent"><span class="c-keyword">def</span> <span class="c-func">__init__</span>(self):</div>
-              <div class="code-line indent-2">self.name = <span class="c-str">"Nitesh Kumar"</span></div>
-              <div class="code-line indent-2">self.college = <span class="c-str">"NST Pune"</span></div>
-              <div class="code-line indent-2">self.cohort = <span class="c-str">"Batch of 2026"</span></div>
-              <div class="code-line indent-2">self.major = <span class="c-str">"CSE (AI &amp; ML)"</span></div>
-              <div class="code-line indent-2">self.core_tools = [<span class="c-str">"Python"</span>, <span class="c-str">"CLI"</span>, <span class="c-str">"Git"</span>]</div>
-              <div class="code-line indent"><span class="c-keyword">def</span> <span class="c-func">status</span>(self):</div>
-              <div class="code-line indent-2"><span class="c-keyword">return</span> <span class="c-str">"Learning, building, and shipping."</span></div>
+            <!-- Main Isometric Room SVG (Parallax Layer 2: mid) -->
+            <div class="room-layer layer-mid" data-depth="0.08">
+              <svg class="room-svg" viewBox="0 0 740 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Glow Filters -->
+                  <filter id="neon-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="neon-glow-purple" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="7" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#020408" flood-opacity="0.85"/>
+                  </filter>
+
+                  <!-- Gradients -->
+                  <linearGradient id="wall-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#121829" />
+                    <stop offset="100%" stop-color="#090d18" />
+                  </linearGradient>
+                  <linearGradient id="floor-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#151b2e" />
+                    <stop offset="100%" stop-color="#0d1220" />
+                  </linearGradient>
+                  <linearGradient id="desk-top-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1e263d" />
+                    <stop offset="100%" stop-color="#141a2c" />
+                  </linearGradient>
+                  <linearGradient id="desk-front-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#101524" />
+                    <stop offset="100%" stop-color="#080b14" />
+                  </linearGradient>
+                  <linearGradient id="led-strip-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#00f0ff" />
+                    <stop offset="50%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#8b5cf6" />
+                  </linearGradient>
+                  <linearGradient id="screen-left-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090e1c" />
+                    <stop offset="100%" stop-color="#040710" />
+                  </linearGradient>
+                  <linearGradient id="screen-right-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b1020" />
+                    <stop offset="100%" stop-color="#050814" />
+                  </linearGradient>
+                  <linearGradient id="hoodie-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2a3554" />
+                    <stop offset="100%" stop-color="#141b2e" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Isometric Floor Platform -->
+                <g filter="url(#soft-shadow)">
+                  <!-- Isometric tile base -->
+                  <polygon points="370,140 680,290 370,470 60,320" fill="url(#floor-grad)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                  <!-- Isometric floor thickness -->
+                  <polygon points="60,320 370,470 370,495 60,345" fill="#090d16" />
+                  <polygon points="370,470 680,290 680,315 370,495" fill="#060910" />
+                  
+                  <!-- Floor grid tiles accent lines -->
+                  <line x1="215" y1="230" x2="525" y2="380" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                  <line x1="525" y1="215" x2="215" y2="395" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                  <line x1="138" y1="275" x2="448" y2="425" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                  
+                  <!-- Rug under desk -->
+                  <polygon points="370,260 550,350 370,440 190,350" fill="#13192c" stroke="rgba(0,240,255,0.15)" stroke-width="1" stroke-dasharray="4 4" />
+                </g>
+
+                <!-- Back Isometric Walls -->
+                <polygon points="60,320 370,140 370,30 60,190" fill="url(#wall-grad)" stroke="rgba(255,255,255,0.05)" />
+                <polygon points="370,140 680,290 680,160 370,30" fill="#0d1222" stroke="rgba(255,255,255,0.05)" />
+
+                <!-- Wall Poster (NST Pune / Code & Coffee) -->
+                <g transform="translate(140, 160)">
+                  <polygon points="0,0 80,-40 80,40 0,80" fill="#182035" stroke="rgba(59,130,246,0.3)" stroke-width="1" />
+                  <text x="14" y="22" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" transform="skewY(-26)">NST '26</text>
+                  <text x="14" y="38" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="6.5" transform="skewY(-26)">AI &amp; ML LAB</text>
+                </g>
+
+                <!-- Wall Bookshelf / Pegboard on right wall -->
+                <g transform="translate(460, 120)">
+                  <polygon points="0,0 90,45 90,52 0,7" fill="#202942" stroke="rgba(255,255,255,0.08)" />
+                  <rect x="25" y="10" width="12" height="22" fill="#3b82f6" transform="skewY(26)" rx="1" />
+                  <rect x="42" y="18" width="10" height="26" fill="#8b5cf6" transform="skewY(26)" rx="1" />
+                  <rect x="56" y="26" width="14" height="20" fill="#00f5a0" transform="skewY(26)" rx="1" />
+                </g>
+
+                <!-- Desk Base / Legs -->
+                <g id="desk-group">
+                  <!-- Back LED Strip Glow -->
+                  <polygon points="230,210 510,345 506,350 226,215" fill="url(#led-strip-grad)" filter="url(#neon-glow-cyan)" opacity="0.85" />
+                  
+                  <!-- Left Leg -->
+                  <path d="M 235 240 L 250 248 L 250 370 L 235 362 Z" fill="#0c101c" stroke="rgba(255,255,255,0.06)" />
+                  <!-- Right Leg -->
+                  <path d="M 495 370 L 510 378 L 510 420 L 495 412 Z" fill="#0c101c" stroke="rgba(255,255,255,0.06)" />
+
+                  <!-- Desk Top (Spanning width) -->
+                  <polygon points="220,215 520,360 480,410 180,265" fill="url(#desk-top-grad)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+                  <!-- Desk Front Rim -->
+                  <polygon points="180,265 480,410 480,422 180,277" fill="url(#desk-front-grad)" />
+                  <polygon points="480,410 520,360 520,372 480,422" fill="#080b14" />
+                </g>
+
+                <!-- Desk Lamp (Isometric Left Corner) -->
+                <g id="desk-lamp" transform="translate(205, 185)">
+                  <!-- Base -->
+                  <ellipse cx="25" cy="40" rx="12" ry="6" fill="#141a2c" stroke="#3b82f6" stroke-width="1" />
+                  <!-- Stem -->
+                  <path d="M 25 40 L 28 15 L 42 10" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                  <!-- Shade -->
+                  <polygon points="38,6 54,2 48,16 34,14" fill="#00f0ff" filter="url(#neon-glow-cyan)" />
+                  <!-- Warm/Cool Lamp Light Cone on desk -->
+                  <polygon points="42,12 85,75 25,60" fill="rgba(0,240,255,0.09)" />
+                </g>
+
+                <!-- Steaming Coffee Mug (Desk front left) -->
+                <g id="coffee-mug" transform="translate(230, 275)">
+                  <!-- Mug body -->
+                  <ellipse cx="14" cy="20" rx="9" ry="5" fill="#1f2942" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" />
+                  <path d="M 5 20 L 5 32 C 5 37 23 37 23 32 L 23 20 Z" fill="#1a2238" />
+                  <!-- Mug handle -->
+                  <path d="M 23 22 C 28 22 28 30 23 30" stroke="#38bdf8" stroke-width="1.8" fill="none" />
+                  <!-- Coffee Liquid -->
+                  <ellipse cx="14" cy="20" rx="7.5" ry="3.8" fill="#5c3826" />
+                  
+                  <!-- Steam Trails (Animated via CSS) -->
+                  <path class="steam-trail steam-1" d="M 12 16 C 10 11 15 8 13 3" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                  <path class="steam-trail steam-2" d="M 16 16 C 18 12 14 9 17 4" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- Desk Potted Plant (Desk right corner) -->
+                <g id="desk-plant" transform="translate(485, 335)">
+                  <!-- Pot -->
+                  <polygon points="6,24 24,24 21,38 9,38" fill="#e07a5f" stroke="#3d1d14" stroke-width="0.8" />
+                  <!-- Soil -->
+                  <ellipse cx="15" cy="24" rx="9" ry="3" fill="#2d1b14" />
+                  <!-- Leaves -->
+                  <path d="M 15 24 Q 5 12 4 4 Q 14 12 15 24" fill="#10b981" />
+                  <path d="M 15 24 Q 24 10 26 2 Q 20 12 15 24" fill="#34d399" />
+                  <path d="M 15 24 Q 16 8 15 0 Q 18 10 15 24" fill="#059669" />
+                </g>
+
+                <!-- Left Monitor (Code Editor with typing Python) -->
+                <g id="monitor-left" transform="translate(250, 160)">
+                  <!-- Monitor Stand -->
+                  <polygon points="50,130 75,130 65,110 58,110" fill="#121828" />
+                  <rect x="60" y="70" width="6" height="42" fill="#1e273e" />
+                  
+                  <!-- Monitor Frame -->
+                  <rect x="0" y="0" width="135" height="92" rx="4" fill="#0d111c" stroke="#2a3552" stroke-width="1.5" filter="url(#soft-shadow)" />
+                  <!-- Monitor Screen Glass -->
+                  <rect x="4" y="4" width="127" height="84" rx="2" fill="url(#screen-left-grad)" stroke="rgba(0,240,255,0.3)" stroke-width="0.8" />
+                  <!-- Top Bar with Traffic Dots -->
+                  <rect x="4" y="4" width="127" height="10" fill="#0d1322" />
+                  <circle cx="11" cy="9" r="2" fill="#ef4444" />
+                  <circle cx="17" cy="9" r="2" fill="#f59e0b" />
+                  <circle cx="23" cy="9" r="2" fill="#10b981" />
+                  <text x="32" y="11.5" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="5.5">engineer.py</text>
+
+                  <!-- Live Typing Code Lines in Screen (Managed by JS) -->
+                  <g id="svg-typing-code" transform="translate(8, 20)">
+                    <text class="code-svg-line line-1" x="0" y="0" fill="#f43f5e" font-family="'JetBrains Mono', monospace" font-size="5.5" font-weight="600">class Engineer:</text>
+                    <text class="code-svg-line line-2" x="6" y="8" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="5">def __init__(self):</text>
+                    <text class="code-svg-line line-3" x="12" y="16" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="4.8">self.name = <tspan fill="#fde047">"Nitesh"</tspan></text>
+                    <text class="code-svg-line line-4" x="12" y="24" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="4.8">self.college = <tspan fill="#fde047">"NST"</tspan></text>
+                    <text class="code-svg-line line-5" x="12" y="32" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="4.8">self.batch = <tspan fill="#fde047">"2026"</tspan></text>
+                    <text class="code-svg-line line-6" x="12" y="40" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="4.8">self.stack = [<tspan fill="#fde047">"Python"</tspan>]</text>
+                    <text class="code-svg-line line-7" x="6" y="49" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="5">def build(self):</text>
+                    <text class="code-svg-line line-8" x="12" y="57" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="4.8">return "Ship clean code"</text>
+                    <!-- Blinking Editor Cursor -->
+                    <rect id="svg-cursor" x="80" y="52" width="3" height="6" fill="#00f0ff" />
+                  </g>
+                </g>
+
+                <!-- Right Monitor (Mini Interactive Terminal) -->
+                <g id="monitor-right" transform="translate(395, 185)">
+                  <!-- Monitor Stand -->
+                  <polygon points="45,120 70,120 60,105 52,105" fill="#121828" />
+                  <rect x="55" y="65" width="6" height="42" fill="#1e273e" />
+                  
+                  <!-- Frame -->
+                  <rect x="0" y="0" width="115" height="82" rx="4" fill="#0d111c" stroke="#2a3552" stroke-width="1.5" filter="url(#soft-shadow)" />
+                  <!-- Screen -->
+                  <rect x="4" y="4" width="107" height="74" rx="2" fill="url(#screen-right-grad)" stroke="rgba(139,92,246,0.3)" stroke-width="0.8" />
+                  <!-- Top bar -->
+                  <rect x="4" y="4" width="107" height="9" fill="#0c101c" />
+                  <circle cx="10" cy="8.5" r="1.8" fill="#ef4444" />
+                  <circle cx="15" cy="8.5" r="1.8" fill="#f59e0b" />
+                  <circle cx="20" cy="8.5" r="1.8" fill="#10b981" />
+                  <text x="28" y="10.8" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="5">zsh — nst:~$</text>
+
+                  <!-- Terminal Feed Content -->
+                  <g transform="translate(8, 19)">
+                    <text x="0" y="0" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="4.8">nitesh@nst:~$ git status</text>
+                    <text x="0" y="8" fill="#60a5fa" font-family="'JetBrains Mono', monospace" font-size="4.5">On branch main</text>
+                    <text x="0" y="16" fill="#a78bfa" font-family="'JetBrains Mono', monospace" font-size="4.5">✓ working tree clean</text>
+                    <text x="0" y="25" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="4.8">nitesh@nst:~$ python</text>
+                    <text x="0" y="33" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="4.5">&gt;&gt;&gt; import nst_ai</text>
+                    <text x="0" y="41" fill="#fde047" font-family="'JetBrains Mono', monospace" font-size="4.5">Ready for scale ✨</text>
+                    <text x="0" y="49" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="4.8">nitesh@nst:~$ _</text>
+                  </g>
+                </g>
+
+                <!-- Keyboard (RGB Underglow + Angled Isometric) -->
+                <g id="rgb-keyboard" transform="translate(305, 305)">
+                  <!-- RGB Glow Under Keyboard -->
+                  <polygon points="5,15 95,-10 135,15 45,40" fill="url(#led-strip-grad)" filter="url(#neon-glow-cyan)" opacity="0.6" class="rgb-keyboard-glow" />
+                  <!-- Keyboard Frame -->
+                  <polygon points="10,12 90,-10 130,12 50,34" fill="#121728" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" />
+                  
+                  <!-- Key Caps Matrix Grid -->
+                  <g fill="#1f2740" opacity="0.9">
+                    <polygon points="20,12 32,8 36,11 24,15" fill="#38bdf8" />
+                    <polygon points="36,7 48,3 52,6 40,10" fill="#818cf8" />
+                    <polygon points="52,2 64,-2 68,1 56,5" fill="#c084fc" />
+                    <polygon points="68,-3 80,-7 84,-4 72,0" fill="#f472b6" />
+                    <!-- Second row -->
+                    <polygon points="26,17 40,13 44,16 30,20" />
+                    <polygon points="44,12 58,8 62,11 48,15" />
+                    <polygon points="62,7 76,3 80,6 66,10" />
+                    <polygon points="78,2 92,-2 96,1 82,5" />
+                    <!-- Spacebar -->
+                    <polygon points="45,24 85,12 90,15 50,27" fill="#00f0ff" opacity="0.8" />
+                  </g>
+                </g>
+
+                <!-- Mouse + Mousepad -->
+                <g transform="translate(440, 335)">
+                  <!-- Mat -->
+                  <polygon points="0,0 45,15 25,35 -20,20" fill="#13182a" stroke="rgba(0,240,255,0.2)" stroke-width="0.6" />
+                  <!-- Mouse with RGB scroll wheel -->
+                  <ellipse cx="12" cy="17" rx="6" ry="10" fill="#1e263d" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" transform="rotate(-15 12 17)" />
+                  <line x1="12" y1="12" x2="12" y2="16" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round" />
+                </g>
+
+                <!-- Ergonomic Mesh Chair Base -->
+                <g id="chair-base" transform="translate(340, 360)">
+                  <!-- Chair column -->
+                  <rect x="28" y="45" width="8" height="35" fill="#0b0e17" />
+                  <!-- 5-star castor base -->
+                  <path d="M 32 80 L 10 95 M 32 80 L 54 95 M 32 80 L 32 105 M 32 80 L 8 75 M 32 80 L 56 75" stroke="#1c2438" stroke-width="3" stroke-linecap="round" />
+                  <!-- Seat Cushion -->
+                  <polygon points="10,35 55,20 65,42 20,57" fill="#182035" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                </g>
+
+                <!-- Illustrated Developer Character (Hoodie, Headphones, Typing, Head-Bobbing, Blinking) -->
+                <g id="dev-character" class="dev-character-group" transform="translate(330, 240)">
+                  
+                  <!-- Character Shadow -->
+                  <ellipse cx="40" cy="180" rx="35" ry="14" fill="rgba(0,0,0,0.5)" filter="url(#soft-shadow)" />
+
+                  <!-- Torso & Hoodie (Animated subtle breathing) -->
+                  <g class="dev-body-anim">
+                    <path d="M 22 75 C 10 95 12 150 14 165 L 72 165 C 74 150 76 95 64 75 Z" fill="url(#hoodie-grad)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                    <!-- Hoodie strings & pocket -->
+                    <path d="M 36 78 L 36 98 M 48 78 L 48 98" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
+                    <path d="M 24 135 Q 42 145 60 135" stroke="#1a233a" stroke-width="2" fill="none" />
+                  </g>
+
+                  <!-- Arms & Hands Typing (Animated typing alternation) -->
+                  <g id="dev-arms">
+                    <!-- Left Arm reaching toward keyboard -->
+                    <path class="arm-left-anim" d="M 22 82 L 0 108 L 18 116" stroke="#2a3554" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    <!-- Left Hand -->
+                    <circle class="hand-left-anim" cx="18" cy="116" r="5" fill="#f6d5b8" />
+
+                    <!-- Right Arm reaching toward keyboard -->
+                    <path class="arm-right-anim" d="M 64 82 L 72 108 L 52 118" stroke="#202a44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    <!-- Right Hand -->
+                    <circle class="hand-right-anim" cx="52" cy="118" r="5" fill="#f6d5b8" />
+                  </g>
+
+                  <!-- Head, Face, Headphones (Animated Head-Bobbing Loop) -->
+                  <g id="dev-head-group" class="dev-head-anim">
+                    <!-- Neck -->
+                    <rect x="36" y="55" width="12" height="15" fill="#e5b896" />
+
+                    <!-- Hoodie Collar -->
+                    <path d="M 26 68 Q 42 78 58 68" stroke="#3b82f6" stroke-width="3" fill="none" />
+
+                    <!-- Head Shape (Facing forward-left toward screen) -->
+                    <ellipse cx="42" cy="42" rx="17" ry="20" fill="#f6d5b8" />
+
+                    <!-- Hair / Cap / Hoodie back -->
+                    <path d="M 25 36 C 25 18 59 18 59 36 C 59 28 50 20 42 20 C 34 20 25 28 25 36 Z" fill="#1e293b" />
+                    
+                    <!-- Eyes (With Blinking Animation) -->
+                    <g class="dev-eyes-anim">
+                      <ellipse cx="36" cy="40" rx="2" ry="2.2" fill="#0f172a" class="eye-left" />
+                      <ellipse cx="46" cy="40" rx="2" ry="2.2" fill="#0f172a" class="eye-right" />
+                      <!-- Eyebrows -->
+                      <path d="M 33 35 Q 36 33 39 35" stroke="#1e293b" stroke-width="1.2" fill="none" />
+                      <path d="M 43 35 Q 46 33 49 35" stroke="#1e293b" stroke-width="1.2" fill="none" />
+                    </g>
+
+                    <!-- Glasses frame (Developer vibe) -->
+                    <rect x="32" y="36" width="9" height="8" rx="2" fill="none" stroke="#00f0ff" stroke-width="1" />
+                    <rect x="42" y="36" width="9" height="8" rx="2" fill="none" stroke="#00f0ff" stroke-width="1" />
+                    <line x1="41" y1="40" x2="42" y2="40" stroke="#00f0ff" stroke-width="1" />
+
+                    <!-- Smile -->
+                    <path d="M 38 48 Q 42 51 46 48" stroke="#c28b6a" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+                    <!-- Over-Ear Headphones -->
+                    <!-- Headband -->
+                    <path d="M 23 42 C 23 18 61 18 61 42" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                    <path d="M 25 40 C 25 22 59 22 59 40" stroke="#00f0ff" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    <!-- Ear Cups (Left & Right with LED ring) -->
+                    <rect x="20" y="34" width="7" height="16" rx="3.5" fill="#1e293b" stroke="#00f0ff" stroke-width="1" filter="url(#neon-glow-cyan)" />
+                    <rect x="57" y="34" width="7" height="16" rx="3.5" fill="#1e293b" stroke="#8b5cf6" stroke-width="1" filter="url(#neon-glow-purple)" />
+                  </g>
+                </g>
+              </svg>
             </div>
 
-            <div class="quick-booking-prompt">
-              <div class="prompt-text">
-                <i data-lucide="sparkles" class="text-accent"></i>
-                <span>Want to collaborate or discuss a project?</span>
+            <!-- Foreground Floating UI Depth Layer (Parallax Layer 3: fastest) -->
+            <div class="room-layer layer-front" data-depth="0.14">
+              <div class="room-status-badge">
+                <span class="status-live-dot"></span>
+                <span>Live Coding @ NST Pune</span>
               </div>
-              <button class="btn btn-sm btn-accent open-booking-trigger">
-                <span>Book 15-min Slot</span>
-                <i data-lucide="chevron-right"></i>
-              </button>
             </div>
+
           </div>
         </div>
 
@@ -339,7 +661,7 @@
             <button class="btn-clear-term" id="btn-clear-term" title="Clear terminal">clear</button>
           </div>
 
-          <div class="terminal-shell-body" id="terminal-output">
+          <div class="terminal-shell-body" id="terminal-output" data-lenis-prevent>
             <div class="term-line">
               <span class="term-welcome">Welcome to Nitesh Kumar's interactive shell. Type <strong class="text-accent">help</strong> or click quick suggestions below.</span>
             </div>
@@ -638,7 +960,7 @@
        BOOK APPOINTMENT MODAL (Dedicated Interactive Feature)
        ========================================================= -->
   <div class="modal-overlay" id="appointment-modal" aria-hidden="true">
-    <div class="modal-card">
+    <div class="modal-card" data-lenis-prevent>
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="modal-icon"><i data-lucide="calendar"></i></div>

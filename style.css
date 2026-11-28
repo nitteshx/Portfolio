@@ -36,10 +36,27 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth REMOVED for Lenis integration */
   scroll-padding-top: 5.5rem;
   font-size: 16px;
   background-color: var(--bg-dark);
+}
+
+/* Lenis essential styling */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
 body {
@@ -443,100 +460,294 @@ a {
   background: var(--border-light);
 }
 
-/* Hero Code Card */
+/* ===================================================================
+   HERO DEVELOPER ROOM (ISOMETRIC SVG & PARALLAX)
+   =================================================================== */
 .hero-visual {
   width: 100%;
-}
-
-.code-terminal-card {
-  background: rgba(15, 20, 32, 0.85);
-  border: 1px solid var(--border-light);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s var(--ease-smooth), border-color 0.3s ease;
-}
-
-.code-terminal-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 246, 0.4);
-}
-
-.card-topbar {
+  position: relative;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.1rem;
-  background: rgba(10, 14, 24, 0.9);
-  border-bottom: 1px solid var(--border-light);
 }
 
-.window-dots {
-  display: flex;
-  gap: 6px;
+.developer-room-container {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 740 / 600;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+.room-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0.2, 1);
 }
 
-.dot.red { background: #ef4444; }
-.dot.yellow { background: #f59e0b; }
-.dot.green { background: #10b981; }
-
-.card-filename {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
+.room-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-.status-online {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent-green);
-  background: rgba(16, 185, 129, 0.12);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-}
-
-.card-code {
-  padding: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.6;
-  background: #090c15;
-}
-
-.indent { padding-left: 1.25rem; }
-.indent-2 { padding-left: 2.25rem; }
-
-.c-keyword { color: #f43f5e; font-weight: 600; }
-.c-class { color: #38bdf8; }
-.c-func { color: #34d399; }
-.c-str { color: #fde047; }
-
-.quick-booking-prompt {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.85rem 1.1rem;
-  background: rgba(59, 130, 246, 0.08);
-  border-top: 1px solid var(--border-light);
-  gap: 1rem;
-}
-
-.prompt-text {
-  display: flex;
+/* Floating Badges in Background Layer - Zero backdrop-filter blur for max 60FPS animation */
+.floating-badge {
+  position: absolute;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(14, 18, 30, 0.92);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  will-change: transform;
 }
 
-.text-accent {
+.floating-badge i {
+  width: 15px;
+  height: 15px;
+}
+
+.badge-python {
+  top: 6%;
+  left: 8%;
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+  animation: floatDrift1 6s ease-in-out infinite alternate;
+}
+
+.badge-git {
+  top: 14%;
+  right: 6%;
+  color: #f97316;
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 10px 25px rgba(249, 115, 22, 0.15);
+  animation: floatDrift2 7.5s ease-in-out infinite alternate;
+}
+
+.badge-terminal {
+  bottom: 12%;
+  left: 2%;
   color: var(--accent-cyan);
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.15);
+  animation: floatDrift3 8s ease-in-out infinite alternate;
+}
+
+.room-status-badge {
+  position: absolute;
+  bottom: 2%;
+  right: 6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  background: rgba(15, 20, 34, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 240, 255, 0.1);
+  pointer-events: auto;
+  animation: floatDrift1 5.5s ease-in-out infinite alternate;
+}
+
+.status-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulseLive 1.8s infinite;
+}
+
+/* ===================================================================
+   ROOM ANIMATIONS (ONLY TRANSFORM & OPACITY)
+   =================================================================== */
+
+/* Floating Drift Animations */
+@keyframes floatDrift1 {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+  100% { transform: translate3d(0, 2px, 0); }
+}
+
+@keyframes floatDrift2 {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -11px, 0); }
+  100% { transform: translate3d(0, 3px, 0); }
+}
+
+@keyframes floatDrift3 {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+  100% { transform: translate3d(0, 1px, 0); }
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+/* Developer Head-Bob Loop (Grooving / thinking with headphones) */
+.dev-head-anim {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: headBob 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes headBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(0.5px, 2px, 0) rotate(1.2deg); }
+  50% { transform: translate3d(0, 0.5px, 0) rotate(-0.8deg); }
+  75% { transform: translate3d(-0.5px, 2.4px, 0) rotate(-1.5deg); }
+}
+
+/* Developer Body Breathing / Posture subtle sway */
+.dev-body-anim {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bodyBreathing 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes bodyBreathing {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012, 1.018); }
+}
+
+/* Developer Arms Typing Loop (Left & Right alternating strokes) */
+.arm-left-anim, .hand-left-anim {
+  transform-box: fill-box;
+  transform-origin: right top;
+  animation: typingLeft 0.32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.arm-right-anim, .hand-right-anim {
+  transform-box: fill-box;
+  transform-origin: left top;
+  animation: typingRight 0.28s ease-in-out infinite alternate 0.08s;
+  will-change: transform;
+}
+
+@keyframes typingLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0.8px, -2.5px, 0); }
+}
+
+@keyframes typingRight {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-0.8px, -2.8px, 0); }
+}
+
+/* Developer Eyes Blinking (Natural 4.5s cycle) */
+.dev-eyes-anim {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: eyesBlink 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes eyesBlink {
+  0%, 94%, 98%, 100% { transform: scaleY(1); opacity: 1; }
+  96% { transform: scaleY(0.08); opacity: 0.6; }
+}
+
+/* RGB Keyboard Glow Animation */
+.rgb-keyboard-glow {
+  animation: rgbGlowShift 4s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes rgbGlowShift {
+  0% { opacity: 0.45; }
+  50% { opacity: 0.75; }
+  100% { opacity: 0.55; }
+}
+
+/* Coffee Steam Trails (Only transform and opacity) */
+.steam-trail {
+  will-change: transform, opacity;
+}
+
+.steam-1 {
+  transform-origin: 14px 20px;
+  animation: steamRise1 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.steam-2 {
+  transform-origin: 16px 20px;
+  animation: steamRise2 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.7s;
+}
+
+@keyframes steamRise1 {
+  0% { transform: translate3d(0, 0, 0) scaleY(0.7); opacity: 0; }
+  35% { opacity: 0.7; }
+  100% { transform: translate3d(-2px, -14px, 0) scaleY(1.3); opacity: 0; }
+}
+
+@keyframes steamRise2 {
+  0% { transform: translate3d(0, 0, 0) scaleY(0.7); opacity: 0; }
+  40% { opacity: 0.6; }
+  100% { transform: translate3d(3px, -16px, 0) scaleY(1.4); opacity: 0; }
+}
+
+/* Typing Code Cursor Blink in SVG */
+#svg-cursor {
+  animation: cursorBlink 0.85s step-end infinite;
+  will-change: opacity;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Paused Class (Toggled by IntersectionObserver when off-screen) */
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .room-layer {
+    transition: none !important;
+    transform: none !important;
+  }
+  .dev-head-anim,
+  .dev-body-anim,
+  .arm-left-anim,
+  .arm-right-anim,
+  .hand-left-anim,
+  .hand-right-anim,
+  .dev-eyes-anim,
+  .steam-trail,
+  .floating-badge,
+  .room-status-badge,
+  .rgb-keyboard-glow,
+  #svg-cursor {
+    animation: none !important;
+  }
 }
 
 /* ===================================================================
@@ -589,13 +800,14 @@ a {
   border: 1px solid var(--border-light);
   border-radius: 20px;
   padding: 2rem;
-  transition: all 0.25s var(--ease-smooth);
+  /* Optimized: never transition 'all' to prevent fighting GSAP frame-by-frame transforms */
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, translate 0.25s var(--ease-smooth);
 }
 
 .glass-card:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-hover);
-  transform: translateY(-3px);
+  translate: 0 -4px; /* Uses independent translate to avoid clobbering GSAP inline transform */
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
@@ -1349,6 +1561,15 @@ a {
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* GSAP / ScrollTrigger Reveal Initial Classes */
+.gsap-reveal-section {
+  will-change: transform, opacity;
+}
+
+.gsap-reveal-card {
+  will-change: transform, opacity;
+}
+
 /* ===================================================================
    RESPONSIVE DESIGN
    =================================================================== */
@@ -1365,6 +1586,27 @@ a {
 }
 
 @media (max-width: 768px) {
+  /* Mobile Developer Room Simplification */
+  .developer-room-container {
+    max-width: 100%;
+    transform: none !important;
+  }
+  .room-layer {
+    transform: none !important;
+    transition: none !important;
+  }
+  .layer-back .floating-badge {
+    display: none !important; /* Hide floating badges on mobile */
+  }
+  .layer-front .room-status-badge {
+    bottom: -15px;
+    right: 50%;
+    transform: translateX(50%) !important;
+    animation: none;
+    font-size: 0.7rem;
+    padding: 0.35rem 0.75rem;
+  }
+
   .nav-links {
     display: none;
     position: absolute;

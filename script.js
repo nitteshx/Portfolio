@@ -1,23 +1,133 @@
 /**
  * Modern High-Performance Scripts — Nitesh Kumar
- * Smooth scrolling, Interactive Appointment Booking Modal, Terminal & Toast
+ * - Lenis Smooth Scroll + GSAP ScrollTrigger
+ * - Animated Isometric Developer Room (Typing code, Parallax, Off-screen Pause)
+ * - Interactive Appointment Booking Modal & Terminal
  */
 
+let lenisInstance = null;
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons
+  // 1. Initialize Lucide Icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
 
+  // 2. Initialize Lenis Smooth Scroll + GSAP ScrollTrigger
+  initLenisAndGSAP();
+
+  // 3. Navigation & Anchor Scroll via Lenis
   initNavigation();
+
+  // 4. Hero Developer Room Interactive Effects (Typing, Parallax, Visibility Pause)
+  initDeveloperRoom();
+
+  // 5. Dedicated Appointment Booking Modal
   initAppointmentBooking();
+
+  // 6. Interactive CLI Terminal
   initInteractiveTerminal();
+
+  // 7. Contact Form Handler
   initContactForm();
+
+  // 8. Scroll Progress Bar
   initScrollProgressBar();
 });
 
 /* ===================================================================
-   1. NAVIGATION & SMOOTH SCROLL (INSTANT & ZERO-LAG)
+   1. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER REVEALS
+   =================================================================== */
+function initLenisAndGSAP() {
+  // Check if Lenis is available
+  if (typeof Lenis !== 'undefined') {
+    lenisInstance = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2
+    });
+
+    // Connect Lenis to GSAP ScrollTrigger if present
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      lenisInstance.on('scroll', ScrollTrigger.update);
+
+      gsap.ticker.add((time) => {
+        lenisInstance.raf(time * 1000);
+      });
+
+      gsap.ticker.lagSmoothing(0);
+
+      // Section Fade + Slide-up Reveal
+      initGSAPScrollAnimations();
+    } else {
+      // Standalone requestAnimationFrame loop for Lenis
+      function raf(time) {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+  }
+}
+
+function initGSAPScrollAnimations() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  // Check prefers-reduced-motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  // Section reveals
+  const sections = document.querySelectorAll('section.section');
+  sections.forEach((sec) => {
+    gsap.fromTo(
+      sec,
+      { opacity: 0, y: 35 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        }
+      }
+    );
+
+    // Stagger for cards inside this section with clearProps so CSS hover translate works cleanly
+    const glassCards = sec.querySelectorAll('.glass-card, .stack-card');
+    if (glassCards.length > 0) {
+      gsap.fromTo(
+        glassCards,
+        { opacity: 0, y: 25 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 78%',
+            toggleActions: 'play none none none'
+          }
+        }
+      );
+    }
+  });
+}
+
+/* ===================================================================
+   2. NAVIGATION & LENIS ANCHOR SCROLLING (85px Offset)
    =================================================================== */
 function initNavigation() {
   const mobileToggle = document.getElementById('mobile-toggle');
@@ -46,7 +156,7 @@ function initNavigation() {
     });
   }
 
-  // Smooth scroll with proper fixed navbar offset (85px)
+  // Anchor Links via lenis.scrollTo (with 85px offset)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -56,7 +166,7 @@ function initNavigation() {
       if (targetEl) {
         e.preventDefault();
 
-        // Close mobile drawer
+        // Close mobile drawer if active
         if (navLinksContainer && navLinksContainer.classList.contains('active')) {
           navLinksContainer.classList.remove('active');
           if (mobileToggle) {
@@ -65,13 +175,19 @@ function initNavigation() {
           }
         }
 
-        const navOffset = 85;
-        const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navOffset;
+        const navOffset = -85;
 
-        window.scrollTo({
-          top: targetPos,
-          behavior: 'smooth'
-        });
+        if (lenisInstance) {
+          lenisInstance.scrollTo(targetEl, {
+            offset: navOffset,
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+          });
+        } else {
+          // Fallback if Lenis failed to load
+          const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - 85;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        }
 
         if (history.pushState) {
           history.pushState(null, null, targetId);
@@ -99,7 +215,167 @@ function initNavigation() {
 }
 
 /* ===================================================================
-   2. DEDICATED BOOK APPOINTMENT MODAL SYSTEM
+   3. HERO DEVELOPER ROOM INTERACTIVITY
+   =================================================================== */
+function initDeveloperRoom() {
+  const roomContainer = document.getElementById('developer-room');
+  const heroSection = document.getElementById('hero');
+  if (!roomContainer) return;
+
+  const layers = roomContainer.querySelectorAll('.room-layer');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A. Mouse Parallax (Layers move 5-15px based on data-depth, disabled on mobile/reduced motion)
+  if (!prefersReduced && window.innerWidth >= 768) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      const { innerWidth, innerHeight } = window;
+      mouseX = (e.clientX / innerWidth - 0.5) * 2; // -1 to 1
+      mouseY = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function renderParallax() {
+      currentX += (mouseX - currentX) * 0.08;
+      currentY += (mouseY - currentY) * 0.08;
+
+      layers.forEach((layer) => {
+        const depth = parseFloat(layer.getAttribute('data-depth')) || 0.08;
+        // Range: 5px to 15px
+        const moveX = (currentX * depth * 80).toFixed(2);
+        const moveY = (currentY * depth * 60).toFixed(2);
+        layer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+      });
+
+      requestAnimationFrame(renderParallax);
+    }
+    renderParallax();
+  }
+
+  // B. Auto-typing Python Code on Left Monitor (Reusing Engineer class)
+  initLeftMonitorCodeTyping();
+
+  // C. Pause animations when off-screen via IntersectionObserver
+  if ('IntersectionObserver' in window && heroSection) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            roomContainer.classList.remove('animations-paused');
+          } else {
+            roomContainer.classList.add('animations-paused');
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(heroSection);
+  }
+}
+
+function initLeftMonitorCodeTyping() {
+  const typingGroup = document.getElementById('svg-typing-code');
+  if (!typingGroup) return;
+
+  const lines = [
+    { text: 'class Engineer:', color: '#f43f5e', x: 0, y: 0, font: '600 5.5px' },
+    { text: '  def __init__(self):', color: '#38bdf8', x: 0, y: 8, font: '5px' },
+    { text: '    self.name = "Nitesh"', color: '#cbd5e1', x: 0, y: 16, font: '4.8px' },
+    { text: '    self.college = "NST"', color: '#cbd5e1', x: 0, y: 24, font: '4.8px' },
+    { text: '    self.cohort = "2026"', color: '#cbd5e1', x: 0, y: 32, font: '4.8px' },
+    { text: '    self.tools = ["Python"]', color: '#cbd5e1', x: 0, y: 40, font: '4.8px' },
+    { text: '  def status(self):', color: '#38bdf8', x: 0, y: 49, font: '5px' },
+    { text: '    return "Ready ✨"', color: '#34d399', x: 0, y: 57, font: '4.8px' }
+  ];
+
+  let currentLineIndex = 0;
+  let currentCharIndex = 0;
+  let isDeleting = false;
+  let pauseCounter = 0;
+
+  // Pre-created text elements inside SVG
+  const textElements = [];
+  typingGroup.innerHTML = '';
+
+  lines.forEach((item, idx) => {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', item.x);
+    t.setAttribute('y', item.y);
+    t.setAttribute('fill', item.color);
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('font-size', item.font.split(' ').pop());
+    if (item.font.includes('600')) t.setAttribute('font-weight', '600');
+    t.textContent = '';
+    typingGroup.appendChild(t);
+    textElements.push(t);
+  });
+
+  // Cursor element
+  const cursor = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  cursor.setAttribute('id', 'svg-cursor');
+  cursor.setAttribute('x', '0');
+  cursor.setAttribute('y', '-5');
+  cursor.setAttribute('width', '2.5');
+  cursor.setAttribute('height', '5.5');
+  cursor.setAttribute('fill', '#00f0ff');
+  typingGroup.appendChild(cursor);
+
+  function stepTyping() {
+    // If animations are paused on room, skip
+    const roomContainer = document.getElementById('developer-room');
+    if (roomContainer && roomContainer.classList.contains('animations-paused')) {
+      setTimeout(stepTyping, 200);
+      return;
+    }
+
+    if (!isDeleting) {
+      if (currentLineIndex < lines.length) {
+        const lineData = lines[currentLineIndex];
+        const fullText = lineData.text;
+
+        if (currentCharIndex <= fullText.length) {
+          textElements[currentLineIndex].textContent = fullText.slice(0, currentCharIndex);
+          // Position cursor
+          const charWidth = 2.8;
+          cursor.setAttribute('x', lineData.x + currentCharIndex * charWidth);
+          cursor.setAttribute('y', lineData.y - 4.5);
+          currentCharIndex++;
+          setTimeout(stepTyping, 35 + Math.random() * 40);
+        } else {
+          currentLineIndex++;
+          currentCharIndex = 0;
+          setTimeout(stepTyping, 120);
+        }
+      } else {
+        // Finished all lines, pause before clearing
+        pauseCounter++;
+        if (pauseCounter > 40) { // ~3.5s pause
+          isDeleting = true;
+          pauseCounter = 0;
+        }
+        setTimeout(stepTyping, 90);
+      }
+    } else {
+      // Clear and restart
+      textElements.forEach((el) => { el.textContent = ''; });
+      currentLineIndex = 0;
+      currentCharIndex = 0;
+      isDeleting = false;
+      cursor.setAttribute('x', '0');
+      cursor.setAttribute('y', '-4.5');
+      setTimeout(stepTyping, 400);
+    }
+  }
+
+  // Kick off after initial render
+  setTimeout(stepTyping, 500);
+}
+
+/* ===================================================================
+   4. DEDICATED BOOK APPOINTMENT MODAL SYSTEM
    =================================================================== */
 function initAppointmentBooking() {
   const modal = document.getElementById('appointment-modal');
@@ -121,6 +397,7 @@ function initAppointmentBooking() {
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (lenisInstance) lenisInstance.stop(); // Stop scroll when modal open
   }
 
   function closeModal() {
@@ -128,6 +405,7 @@ function initAppointmentBooking() {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lenisInstance) lenisInstance.start(); // Resume scroll
   }
 
   triggers.forEach((btn) => btn.addEventListener('click', (e) => {
@@ -177,7 +455,6 @@ function initAppointmentBooking() {
       closeModal();
       showToast(`Appointment details prepared! Opening email client...`, 'success');
 
-      // Dispatch mailto
       setTimeout(() => {
         window.location.href = `mailto:niteshh.kumar@icloud.com?subject=${subject}&body=${body}`;
       }, 400);
@@ -186,7 +463,7 @@ function initAppointmentBooking() {
 }
 
 /* ===================================================================
-   3. INTERACTIVE CLI TERMINAL (Instant & responsive)
+   5. INTERACTIVE CLI TERMINAL (Instant & responsive)
    =================================================================== */
 function initInteractiveTerminal() {
   const input = document.getElementById('terminal-input');
@@ -306,7 +583,7 @@ function escapeHtml(text) {
 }
 
 /* ===================================================================
-   4. CONTACT FORM DISPATCHER
+   6. CONTACT FORM DISPATCHER
    =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -330,23 +607,33 @@ function initContactForm() {
 }
 
 /* ===================================================================
-   5. TOP PROGRESS BAR
+   7. TOP PROGRESS BAR (LENIS SYNCED)
    =================================================================== */
 function initScrollProgressBar() {
   const bar = document.getElementById('scroll-progress');
   if (!bar) return;
 
-  window.addEventListener('scroll', () => {
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    if (total > 0) {
-      const p = (window.pageYOffset / total) * 100;
+  function updateBar(scroll, max) {
+    if (max > 0) {
+      const p = Math.min(100, Math.max(0, (scroll / max) * 100));
       bar.style.width = `${p}%`;
     }
-  }, { passive: true });
+  }
+
+  if (lenisInstance) {
+    lenisInstance.on('scroll', (e) => {
+      updateBar(e.scroll, e.limit);
+    });
+  } else {
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      updateBar(window.pageYOffset, total);
+    }, { passive: true });
+  }
 }
 
 /* ===================================================================
-   6. TOAST SYSTEM
+   8. TOAST SYSTEM
    =================================================================== */
 function showToast(message, type = 'info') {
   const container = document.getElementById('toast-container');
