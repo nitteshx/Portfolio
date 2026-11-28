@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitesh Kumar — CSE (AI & ML) @ NST Pune</title>
+  <meta name="description" content="Nitesh Kumar — First-year CSE (AI & ML) student at Newton School of Technology, Pune. Software developer, Python, Git & CLI enthusiast.">
+  <meta name="author" content="Nitesh Kumar">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Clean, fast, modern fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (pinned version) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Lenis Smooth Scroll (pinned) + GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <!-- Day-to-Night Ambient Overlays -->
+  <div class="sky-tint-evening" aria-hidden="true"></div>
+  <div class="sky-tint-night" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <!-- Ambient Light Orbs -->
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+  <!-- Ultra Modern Floating Glass Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      <a href="#hero" class="brand-logo" aria-label="Home">
+        <span class="logo-badge">NK</span>
+        <span class="logo-text">nitesh<span class="accent-dot">.dev</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#terminal" class="nav-item">CLI <span class="pulse-indicator"></span></a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#glossary" class="nav-item">Stack</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Dedicated Book Appointment Button -->
+        <button class="btn btn-book" id="open-appointment-btn" aria-label="Book an Appointment">
+          <i data-lucide="calendar"></i>
+          <span>Book Call</span>
+        </button>
+
+        <!-- Let's Talk CTA button (Opens Quick Chat / Direct Mail) -->
+        <a href="mailto:niteshh.kumar@icloud.com" class="btn btn-cta" id="nav-lets-talk">
+          <i data-lucide="message-square"></i>
+          <span>Let's Talk</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section id="hero" class="hero-section room-zone" data-zone="workstation">
+      <div class="container hero-container">
+        
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Available for Collaborations • <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="link-highlight">NST Pune '26</a></span>
+          </div>
+
+          <h1 class="hero-title">
+            Engineering Code,<br>
+            <span class="gradient-text">Command Line</span> &amp; AI.
+          </h1>
+
+          <p class="hero-desc">
+            Hi, I'm <strong>Nitesh Kumar</strong> — a first-year Computer Science student specializing in AI &amp; ML at <a href="#about" class="text-link">NST Pune</a>. I focus on clean <a href="#skills" class="text-link">Python</a> architecture, Unix terminal automation, and modern software tooling.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+
+            <!-- Opens Interactive Booking Modal directly -->
+            <button class="btn btn-secondary open-booking-trigger">
+              <i data-lucide="calendar-check"></i>
+              <span>Book Appointment</span>
+            </button>
+
+            <a href="#terminal" class="btn btn-ghost">
+              <i data-lucide="terminal"></i>
+              <span>Interactive CLI</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-number">2026</span>
+              <span class="stat-label">NST Pune Cohort</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-number">1st</span>
+              <span class="stat-label">Year B.Tech CSE</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-number">AI&amp;ML</span>
+              <span class="stat-label">Specialization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium 3D-style Developer Workspace Hero Background -->
+        <div class="hero-visual" id="hero-visual-wrapper" aria-hidden="true">
+          <div class="hero-image-plane" id="hero-image-plane">
+            <div class="hero-image-inner" id="hero-image-inner">
+              <img
+                src="assets/developer-workspace.png"
+                alt=""
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="hero-ambient-glow"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="about" class="section room-zone" data-zone="bookshelf">
+      <div class="workspace-landing" aria-label="Developer workspace transition">
+        <div class="workspace-landing-screen" id="workspace-landing-screen">
+          <div class="workspace-screen-top"><span></span><span></span><span></span><b>WORKSPACE / 01</b></div>
+          <img src="assets/developer-workspace.png" alt="Developer workspace" loading="lazy" />
+          <div class="workspace-screen-caption">FROM IDEAS TO INTERFACES</div>
+        </div>
+      </div>
+    <svg class="zone-props zone-props-about" viewBox="0 0 240 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+    <linearGradient id="ab-wood" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="ab-brass" x2="1" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    </defs>
+    <g id="wall-clock" transform="translate(120, 52)">
+    <circle cx="0" cy="0" r="34" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="0" y1="-26" x2="0" y2="-21" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="26" y1="0" x2="21" y2="0" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="0" y1="26" x2="0" y2="21" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="-26" y1="0" x2="-21" y2="0" stroke="#0f172a" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="2.5" fill="#0891b2"/>
+    <g class="hand-hour"><line x1="0" y1="0" x2="0" y2="-14" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="hand-minute"><line x1="0" y1="0" x2="0" y2="-19" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g class="hand-second"><line x1="0" y1="4" x2="0" y2="-22" stroke="#db2777" stroke-width="1" stroke-linecap="round"/></g>
+    </g>
+    <g class="ceiling-fan" transform="translate(210, 18)">
+    <circle cx="0" cy="0" r="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <ellipse cx="-18" cy="-4" rx="14" ry="3" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.8" transform="rotate(15 -18 -4)"/>
+    <ellipse cx="18" cy="4" rx="14" ry="3" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.8" transform="rotate(15 18 4)"/>
+    </g>
+    <g transform="translate(30, 105)">
+    <rect x="0" y="0" width="62" height="44" rx="2" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="5" y="5" width="52" height="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+    <polygon points="31,14 43,20 31,26 19,20" fill="#7c3aed"/>
+    <line x1="43" y1="20" x2="43" y2="28" stroke="#db2777" stroke-width="1.5"/>
+    <circle cx="43" cy="29" r="1.5" fill="#db2777"/>
+    <rect x="18" y="31" width="26" height="2" fill="#d97706" rx="0.5"/>
+    </g>
+    <g transform="translate(20, 170)">
+    <rect x="0" y="0" width="200" height="340" rx="4" fill="url(#ab-wood)" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="8" y="8" width="184" height="95" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="8" y="110" width="184" height="105" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="8" y="222" width="184" height="110" fill="#f8fafc" stroke="#e2e8f0"/>
+    <g transform="translate(20, 72)">
+    <path d="M0,18 L18,22 L72,22 L82,14 L68,14 L0,18 Z" fill="#64748b" stroke="#475569" stroke-width="0.8"/>
+    <rect x="24" y="6" width="24" height="8" fill="#94a3b8"/>
+    <rect x="30" y="1" width="10" height="5" fill="#cbd5e1"/>
+    <line x1="35" y1="1" x2="35" y2="-4" stroke="#64748b" stroke-width="1"/>
+    <line x1="16" y1="16" x2="28" y2="16" stroke="#0891b2" stroke-width="1"/>
+    </g>
+    <g transform="translate(120, 60)">
+    <polygon points="50,15 15,22 0,22 10,17 0,8 14,8 30,12" fill="#475569" stroke="#0891b2" stroke-width="0.8"/>
+    <polygon points="28,12 36,0 42,12" fill="#64748b"/>
+    <polygon points="8,8 12,0 16,8" fill="#94a3b8"/>
+    <line x1="48" y1="15" x2="56" y2="15" stroke="#db2777" stroke-width="1"/>
+    </g>
+    <g transform="translate(18, 142)">
+    <rect x="0" y="0" width="13" height="65" rx="1.5" fill="#2563eb"/>
+    <rect x="15" y="8" width="11" height="57" rx="1.5" fill="#7c3aed"/>
+    <rect x="28" y="4" width="14" height="61" rx="1.5" fill="#db2777"/>
+    <rect x="44" y="12" width="10" height="53" rx="1.5" fill="#0891b2"/>
+    <rect x="56" y="2" width="16" height="63" rx="1.5" fill="#059669"/>
+    <rect x="74" y="10" width="12" height="55" rx="1.5" fill="#d97706"/>
+    <g transform="translate(92, 25) rotate(14)"><rect x="0" y="0" width="12" height="44" rx="1.5" fill="#6366f1"/></g>
+    <g transform="translate(110, 29) rotate(22)"><rect x="0" y="0" width="11" height="44" rx="1.5" fill="#0284c7"/></g>
+    <polygon points="145,65 165,65 160,40 150,40" fill="url(#ab-brass)"/>
+    <circle cx="155" cy="35" r="8" fill="url(#ab-brass)"/>
+    </g>
+    <g transform="translate(18, 260)">
+    <rect x="0" y="8" width="18" height="64" rx="1.5" fill="#cbd5e1" stroke="#0891b2" stroke-width="1"/>
+    <rect x="20" y="4" width="16" height="68" rx="1.5" fill="#312e81" stroke="#7c3aed" stroke-width="1"/>
+    <rect x="38" y="12" width="15" height="60" rx="1.5" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <polygon points="130,72 154,72 150,52 134,52" fill="#ea580c"/>
+    <ellipse cx="142" cy="52" rx="8" ry="2" fill="#451a03"/>
+    <circle cx="138" cy="44" r="6" fill="#10b981"/>
+    <circle cx="146" cy="44" r="6" fill="#059669"/>
+    <circle cx="142" cy="38" r="5" fill="#059669"/>
+    </g>
+    </g>
+    </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="user"></i>
+          <span>ABOUT ME</span>
+        </div>
+        <h2 class="section-title">Background &amp; <span class="gradient-text">Education</span></h2>
+        <p class="section-subtitle">A quick introduction to what I'm studying and what excites me about technology.</p>
+
+        <div class="about-grid">
+          <div class="glass-card about-card-main">
+            <h3>B.Tech Computer Science &amp; Engineering</h3>
+            <p class="lead-text">
+              I am pursuing my engineering degree at <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="text-link">Newton School of Technology (NST), Pune</a> with an honors specialization in <strong>Artificial Intelligence &amp; Machine Learning</strong>.
+            </p>
+            <p>
+              My goal is to develop deep foundational knowledge in data structures, algorithms, and applied machine learning, while adopting industry-standard developer habits: test-driven iterations, atomic git commits, and keyboard-centric terminal workflows.
+            </p>
+
+            <div class="highlights-row">
+              <div class="highlight-pill">
+                <i data-lucide="map-pin" class="text-accent"></i>
+                <span>Pune, Maharashtra, India</span>
+              </div>
+              <div class="highlight-pill">
+                <i data-lucide="graduation-cap" class="text-accent"></i>
+                <span>Class of 2026 (1st Year)</span>
+              </div>
+              <div class="highlight-pill">
+                <i data-lucide="terminal" class="text-accent"></i>
+                <span>Linux &amp; Shell Scripting</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-card-side">
+            <h3>Quick Actions</h3>
+            <p class="text-muted">Choose how you'd like to reach out or connect:</p>
+            
+            <div class="quick-contact-actions">
+              <button class="action-tile open-booking-trigger">
+                <div class="tile-icon-circle blue">
+                  <i data-lucide="calendar"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>Book an Appointment</strong>
+                  <span>Schedule a 15-minute voice/video chat</span>
+                </div>
+                <i data-lucide="arrow-right" class="tile-arrow"></i>
+              </button>
+
+              <a href="mailto:niteshh.kumar@icloud.com" class="action-tile">
+                <div class="tile-icon-circle purple">
+                  <i data-lucide="mail"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>Direct Email</strong>
+                  <span>niteshh.kumar@icloud.com</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="action-tile">
+                <div class="tile-icon-circle green">
+                  <i data-lucide="linkedin"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>LinkedIn</strong>
+                  <span>Connect professionally</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS SECTION
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="skills" class="section room-zone" data-zone="whiteboard">
+    <svg class="zone-props zone-props-skills" viewBox="0 0 240 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+    <linearGradient id="sk-board" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="sk-peg" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <pattern id="sk-hole" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="2.2" fill="#cbd5e1"/></pattern>
+    </defs>
+    <g transform="translate(15, 20)">
+    <rect x="0" y="0" width="210" height="170" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <rect x="8" y="8" width="194" height="154" rx="4" fill="url(#sk-board)" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="40" y="164" width="130" height="5" rx="2" fill="#cbd5e1"/>
+    <rect x="60" y="161" width="22" height="3" rx="1" fill="#0891b2"/>
+    <rect x="90" y="161" width="22" height="3" rx="1" fill="#db2777"/>
+    <rect x="120" y="161" width="22" height="3" rx="1" fill="#059669"/>
+    <text x="20" y="32" fill="#0f172a" font-size="9" font-family="monospace" font-weight="bold">ARCH // SPRINT 42</text>
+    <line x1="20" y1="38" x2="190" y2="38" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <g transform="translate(22, 50) rotate(-3)">
+    <rect x="0" y="0" width="50" height="48" rx="2" fill="#fef08a" opacity="0.95"/>
+    <rect x="0" y="0" width="50" height="7" fill="#f59e0b"/>
+    <text x="8" y="22" fill="#78350f" font-size="8.5" font-family="sans-serif" font-weight="bold">Python</text>
+    <text x="8" y="34" fill="#92400e" font-size="6.5" font-family="monospace">async/def</text>
+    <line x1="8" y1="40" x2="38" y2="40" stroke="#b45309" stroke-width="1"/>
+    </g>
+    <g transform="translate(82, 52) rotate(4)">
+    <rect x="0" y="0" width="48" height="48" rx="2" fill="#fbcfe8" opacity="0.95"/>
+    <rect x="0" y="0" width="48" height="7" fill="#f472b6"/>
+    <text x="8" y="22" fill="#831843" font-size="9" font-family="sans-serif" font-weight="bold">Git</text>
+    <text x="8" y="34" fill="#9d174d" font-size="6.5" font-family="monospace">rebase -i</text>
+    <line x1="8" y1="40" x2="38" y2="40" stroke="#be185d" stroke-width="1"/>
+    </g>
+    <g transform="translate(140, 50) rotate(-2)">
+    <rect x="0" y="0" width="48" height="48" rx="2" fill="#cffafe" opacity="0.95"/>
+    <rect x="0" y="0" width="48" height="7" fill="#22d3ee"/>
+    <text x="7" y="22" fill="#164e63" font-size="8.5" font-family="sans-serif" font-weight="bold">Linux</text>
+    <text x="7" y="34" fill="#155e75" font-size="6.5" font-family="monospace">systemd</text>
+    <line x1="7" y1="40" x2="38" y2="40" stroke="#0891b2" stroke-width="1"/>
+    </g>
+    <rect x="26" y="115" width="38" height="24" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="32" y="130" fill="#7c3aed" font-size="6.5" font-family="monospace" font-weight="600">FastAPI</text>
+    <path d="M64,127 L88,127" stroke="#0284c7" stroke-width="1.2"/>
+    <rect x="88" y="115" width="38" height="24" rx="3" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+    <text x="95" y="130" fill="#059669" font-size="6.5" font-family="monospace" font-weight="600">Worker</text>
+    <path d="M126,127 L150,127" stroke="#0284c7" stroke-width="1.2"/>
+    <circle cx="166" cy="127" r="12" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+    <text x="158" y="130" fill="#d97706" font-size="6" font-family="monospace" font-weight="600">Redis</text>
+    </g>
+    <g transform="translate(15, 210)">
+    <rect x="0" y="0" width="210" height="240" rx="6" fill="url(#sk-peg)" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="8" y="8" width="194" height="224" fill="url(#sk-hole)"/>
+    <g transform="translate(35, 30)">
+    <rect x="-4" y="0" width="8" height="28" rx="3" fill="#ef4444" stroke="#b91c1c" stroke-width="1"/>
+    <rect x="-1.5" y="28" width="3" height="42" fill="#94a3b8"/>
+    <polygon points="-2,70 2,70 1,75 -1,75" fill="#475569"/>
+    <circle cx="0" cy="-5" r="2" fill="#64748b"/>
+    </g>
+    <g transform="translate(85, 35)">
+    <rect x="-3" y="15" width="6" height="60" rx="2" fill="#94a3b8" stroke="#64748b" stroke-width="0.8"/>
+    <path d="M-10,15 C-10,3 10,3 10,15 C5,18 -5,18 -10,15 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.8"/>
+    <circle cx="0" cy="70" r="5" fill="none" stroke="#64748b" stroke-width="2"/>
+    <circle cx="0" cy="-5" r="2" fill="#64748b"/>
+    </g>
+    <g transform="translate(145, 30)">
+    <rect x="-3" y="20" width="6" height="55" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>
+    <rect x="-14" y="8" width="28" height="12" rx="3" fill="#cbd5e1"/>
+    <circle cx="0" cy="-5" r="2" fill="#64748b"/>
+    </g>
+    </g>
+    </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="code"></i>
+          <span>CORE PROFICIENCIES</span>
+        </div>
+        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Real technologies I actively study and use for coursework, scripts, and personal projects.</p>
+
+        <div class="cards-grid">
+          
+          <div class="glass-card skill-card">
+            <div class="card-icon blue"><i data-lucide="code-2"></i></div>
+            <h3>Python 3.x</h3>
+            <p>My primary language for programming, problem-solving, and data manipulation. Currently learning object-oriented architecture and fundamental ML libraries.</p>
+            <div class="badge-cluster">
+              <span>Python OOP</span>
+              <span>NumPy</span>
+              <span>Pandas</span>
+              <span>PyTorch (Basics)</span>
+              <span>Data Structures</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon purple"><i data-lucide="terminal"></i></div>
+            <h3>Unix &amp; Terminal CLI</h3>
+            <p>Daily driver environment. Confident navigating Unix filesystems, writing bash shell scripts, configuring aliases, and managing background processes.</p>
+            <div class="badge-cluster">
+              <span>Zsh / Bash</span>
+              <span>Linux CLI</span>
+              <span>Neovim</span>
+              <span>tmux</span>
+              <span>POSIX Utilities</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon green"><i data-lucide="git-branch"></i></div>
+            <h3>Git &amp; Version Control</h3>
+            <p>Strong understanding of atomic commits, semantic commit messages, branching strategies, merge conflict resolution, and collaborative GitHub workflows.</p>
+            <div class="badge-cluster">
+              <span>Branching</span>
+              <span>Merge &amp; Rebase</span>
+              <span>Pull Requests</span>
+              <span>GitHub Actions</span>
+              <span>SSH Keys</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon pink"><i data-lucide="cpu"></i></div>
+            <h3>AI &amp; Data Science (In Progress)</h3>
+            <p>Academic focus at NST Pune. Studying linear algebra, probability, loss function gradient descent, neural network basics, and model evaluation.</p>
+            <div class="badge-cluster">
+              <span>Neural Nets</span>
+              <span>Hugging Face</span>
+              <span>Jupyter Labs</span>
+              <span>OpenCV</span>
+              <span>Scikit-Learn</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE CLI TERMINAL
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="terminal" class="section room-zone" data-zone="second-desk">
+    <svg class="zone-props zone-props-terminal" viewBox="0 0 240 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+    <linearGradient id="tm-desk" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="tm-screen" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="tm-spk" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    </defs>
+    <g transform="translate(30, 25)">
+    <rect x="0" y="20" width="180" height="5" rx="2" fill="#cbd5e1"/>
+    <rect x="20" y="0" width="12" height="20" rx="1" fill="#0891b2"/>
+    <rect x="34" y="3" width="10" height="17" rx="1" fill="#7c3aed"/>
+    <rect x="46" y="-2" width="14" height="22" rx="1" fill="#db2777"/>
+    <rect x="130" y="5" width="25" height="15" rx="2" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+    <text x="134" y="15" fill="#d97706" font-size="6.5" font-family="monospace">CLI</text>
+    </g>
+    <g transform="translate(15, 120)">
+    <polygon points="10,130 200,130 210,145 0,145" fill="url(#tm-desk)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="145" width="210" height="12" fill="#e2e8f0"/>
+    <rect x="15" y="157" width="10" height="170" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="185" y="157" width="10" height="170" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <g transform="translate(15, 45)">
+    <rect x="0" y="0" width="36" height="85" rx="4" fill="url(#tm-spk)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="18" cy="28" r="10" fill="#f8fafc" stroke="#0891b2" stroke-width="1"/>
+    <circle cx="18" cy="28" r="4" fill="#0891b2" opacity="0.8"/>
+    <circle cx="18" cy="60" r="14" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.2"/>
+    <circle cx="18" cy="60" r="6" fill="#7c3aed"/>
+    <circle cx="18" cy="80" r="2" fill="#059669"/>
+    </g>
+    <g transform="translate(65, 48)">
+    <rect x="0" y="0" width="86" height="60" rx="3" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="4" y="4" width="78" height="52" rx="1" fill="url(#tm-screen)"/>
+    <rect x="4" y="4" width="78" height="8" fill="#e2e8f0"/>
+    <circle cx="9" cy="8" r="1.5" fill="#ef4444"/>
+    <circle cx="14" cy="8" r="1.5" fill="#f59e0b"/>
+    <circle cx="19" cy="8" r="1.5" fill="#10b981"/>
+    <text x="8" y="22" fill="#0891b2" font-size="5" font-family="monospace">$ ./dev-server</text>
+    <text x="8" y="30" fill="#059669" font-size="4.5" font-family="monospace">&gt; ready on port 3000</text>
+    <text x="8" y="38" fill="#7c3aed" font-size="4.5" font-family="monospace">&gt; lenis smooth: ok</text>
+    <text x="8" y="46" fill="#d97706" font-size="4.5" font-family="monospace">&gt; room-zones: 7</text>
+    <line x1="8" y1="51" x2="14" y2="51" stroke="#0891b2" stroke-width="1.2"/>
+    <polygon points="-4,60 90,60 96,78 -10,78" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <polygon points="4,63 82,63 86,72 0,72" fill="#cbd5e1"/>
+    <rect x="34" y="73" width="18" height="4" rx="1" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(162, 95)">
+    <ellipse cx="10" cy="15" rx="7" ry="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+    <path d="M3,15 L5,34 C5,37 15,37 15,34 L17,15 Z" fill="#ea580c" stroke="#c2410c" stroke-width="1"/>
+    <ellipse cx="10" cy="15" rx="5.5" ry="2" fill="#78350f"/>
+    <path class="steam-trail" d="M8,11 Q6,5 11,0" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path class="steam-trail" d="M12,11 Q14,6 10,1" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(155, 60)">
+    <path d="M5,18 C5,4 32,4 32,18" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <rect x="0" y="16" width="7" height="15" rx="3" fill="#cbd5e1" stroke="#0891b2" stroke-width="1"/>
+    <rect x="30" y="16" width="7" height="15" rx="3" fill="#cbd5e1" stroke="#7c3aed" stroke-width="1"/>
+    </g>
+    </g>
+    </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="terminal"></i>
+          <span>INTERACTIVE PLAYGROUND</span>
+        </div>
+        <h2 class="section-title">Try The <span class="gradient-text">Terminal</span></h2>
+        <p class="section-subtitle">Type commands like <code class="tag-code">help</code>, <code class="tag-code">book</code>, <code class="tag-code">projects</code>, or <code class="tag-code">skills</code> directly below.</p>
+
+        <div class="terminal-shell">
+          <div class="terminal-shell-header">
+            <div class="window-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">nitesh@nst-pune-workspace (zsh)</span>
+            <button class="btn-clear-term" id="btn-clear-term" title="Clear terminal">clear</button>
+          </div>
+
+          <div class="terminal-shell-body" id="terminal-output" data-lenis-prevent>
+            <div class="term-line">
+              <span class="term-welcome">Welcome to Nitesh Kumar's interactive shell. Type <strong class="text-accent">help</strong> or click quick suggestions below.</span>
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">nitesh@nst:~$</span> <span class="term-cmd">whoami</span>
+            </div>
+            <div class="term-output">
+              Nitesh Kumar — 1st Year CSE (AI &amp; ML) student at NST Pune, Batch of 2026.<br>
+              Focus: Python, Terminal Tools, Version Control &amp; Applied AI.
+            </div>
+          </div>
+
+          <div class="terminal-input-bar">
+            <span class="term-prompt">nitesh@nst:~$</span>
+            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (try: book, skills, projects, contact, help)...">
+            <button id="terminal-submit-btn" class="terminal-send" aria-label="Execute command">
+              <i data-lucide="corner-down-left"></i>
+            </button>
+          </div>
+
+          <div class="terminal-chip-bar">
+            <span class="chip-label">Suggestions:</span>
+            <button class="chip-btn" data-cmd="help">help</button>
+            <button class="chip-btn" data-cmd="book">book</button>
+            <button class="chip-btn" data-cmd="skills">skills</button>
+            <button class="chip-btn" data-cmd="projects">projects</button>
+            <button class="chip-btn" data-cmd="git status">git status</button>
+            <button class="chip-btn" data-cmd="about">about</button>
+            <button class="chip-btn" data-cmd="contact">contact</button>
+            <button class="chip-btn" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="projects" class="section room-zone" data-zone="gallery">
+    <svg class="zone-props zone-props-projects" viewBox="0 0 250 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+    <linearGradient id="pj-tv" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    </defs>
+    <g transform="translate(35, 25)">
+    <rect x="0" y="0" width="180" height="46" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.8" opacity="0.95"/>
+    <rect x="4" y="4" width="172" height="38" rx="6" fill="#f8fafc"/>
+    <text x="32" y="28" fill="#0891b2" font-size="20" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" letter-spacing="2">SHIP IT</text>
+    <path d="M90,46 L90,65 Q90,75 80,75" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+    </g>
+    <g transform="translate(20, 85)">
+    <rect x="0" y="0" width="210" height="125" rx="4" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="6" y="6" width="198" height="113" rx="2" fill="url(#pj-tv)" stroke="#0891b24d" stroke-width="1"/>
+    <text x="16" y="24" fill="#94a3b8" font-size="7.5" font-family="monospace">DEPLOYMENT // PROD 100%</text>
+    <line x1="16" y1="28" x2="192" y2="28" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="22" y="80" width="14" height="30" rx="2" fill="#0891b2" opacity="0.85"/>
+    <rect x="42" y="65" width="14" height="45" rx="2" fill="#3b82f6" opacity="0.85"/>
+    <rect x="62" y="50" width="14" height="60" rx="2" fill="#8b5cf6" opacity="0.85"/>
+    <rect x="82" y="40" width="14" height="70" rx="2" fill="#ec4899" opacity="0.85"/>
+    <rect x="102" y="55" width="14" height="55" rx="2" fill="#10b981" opacity="0.85"/>
+    <path d="M122,85 Q135,60 148,75 T174,50 T194,65" stroke="#0891b2" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="105" cy="121" r="1.5" fill="#10b981"/>
+    </g>
+    <g transform="translate(20, 230)">
+    <rect x="0" y="0" width="62" height="95" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="4" y="4" width="54" height="87" rx="4" fill="#f8fafc"/>
+    <rect x="20" y="6" width="14" height="3" rx="1.5" fill="#cbd5e1"/>
+    <circle cx="31" cy="32" r="12" fill="#0891b218" stroke="#0891b2" stroke-width="1"/>
+    <rect x="10" y="52" width="34" height="4" rx="2" fill="#2563eb"/>
+    <rect x="10" y="60" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+    <rect x="10" y="72" width="42" height="12" rx="3" fill="#7c3aed" opacity="0.8"/>
+    </g>
+    <g transform="translate(94, 230)">
+    <rect x="0" y="0" width="62" height="95" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="4" y="4" width="54" height="87" rx="4" fill="#f8fafc"/>
+    <text x="8" y="16" fill="#7c3aed" font-size="5.5" font-family="monospace" font-weight="600">AI BOT</text>
+    <polyline points="8,45 18,30 28,38 38,22 48,28" stroke="#db2777" stroke-width="1.5" fill="none"/>
+    <rect x="8" y="55" width="46" height="15" rx="2" fill="#f1f5f9" stroke="#7c3aed33" stroke-width="0.8"/>
+    <rect x="8" y="74" width="46" height="12" rx="2" fill="#e0f2fe" stroke="#0891b233" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(168, 230)">
+    <rect x="0" y="0" width="62" height="95" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <rect x="4" y="4" width="54" height="87" rx="4" fill="#f8fafc"/>
+    <text x="8" y="16" fill="#059669" font-size="5.5" font-family="monospace" font-weight="600">$ nst run</text>
+    <text x="8" y="26" fill="#0f172a" font-size="4.5" font-family="monospace">sync 200</text>
+    <text x="8" y="36" fill="#0f172a" font-size="4.5" font-family="monospace">db: live</text>
+    <text x="8" y="46" fill="#d97706" font-size="4.5" font-family="monospace">99.9% up</text>
+    <circle cx="31" cy="70" r="14" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="12 4"/>
+    <text x="24" y="73" fill="#059669" font-size="7" font-family="monospace" font-weight="bold">OK</text>
+    </g>
+    <rect x="20" y="335" width="210" height="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="folder-git-2"></i>
+          <span>FEATURED WORK</span>
+        </div>
+        <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Real projects and utilities built with Python, modern web standards, and shell scripting.</p>
+
+        <div class="cards-grid">
+
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Python &amp; ML Basics</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+            <h3>Number Guesser AI</h3>
+            <p>A smart probability-driven number prediction script that optimizes search spaces based on probabilistic distributions.</p>
+            <div class="card-snippet">
+              <code># Probability Guessing Runtime</code><br>
+              <code>guess = predict_range(history, min=1, max=100)</code><br>
+              <span class="text-success">✓ Solved within 4 iterations</span>
+            </div>
+            <div class="badge-cluster">
+              <span>Python 3</span>
+              <span>Algorithms</span>
+              <span>Statistics</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">CLI &amp; DevOps</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+            <h3>Personal Dotfiles &amp; Automation</h3>
+            <p>Automated Unix developer environment setup script featuring custom Zsh prompt, Neovim configuration, and tmux multiplexer.</p>
+            <div class="card-snippet">
+              <code>$ ./bootstrap.sh --profile nst</code><br>
+              <span class="text-success">✓ Symlinked .zshrc, .config/nvim, .tmux.conf</span><br>
+              <span class="text-accent">→ Workstation ready in 2.8s</span>
+            </div>
+            <div class="badge-cluster">
+              <span>Zsh</span>
+              <span>Bash</span>
+              <span>Neovim</span>
+              <span>tmux</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Python &amp; REST APIs</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+            <h3>Weather CLI Utility</h3>
+            <p>Terminal tool parsing real-time meteorological JSON payloads with Rich formatting and interactive location queries.</p>
+            <div class="card-snippet">
+              <code>$ python weather.py pune --detail</code><br>
+              <span class="text-accent">Pune, IN: 28°C • Humidity: 45%</span><br>
+              <code>Wind: 12 km/h • Condition: Clear Sky</code>
+            </div>
+            <div class="badge-cluster">
+              <span>Python</span>
+              <span>Requests</span>
+              <span>Rich</span>
+              <span>REST APIs</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Web Development</span>
+              <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Repository">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+            <h3>Modern Portfolio Site</h3>
+            <p>High-performance personal web platform crafted with vanilla HTML5, CSS3, and JavaScript — zero dependencies, fast and accessible.</p>
+            <div class="card-snippet">
+              <code>// Native browser performance</code><br>
+              <span class="text-success">100% Vanilla JS + Semantic HTML</span><br>
+              <span class="text-accent">Live at niteshx/Portfolio</span>
+            </div>
+            <div class="badge-cluster">
+              <span>HTML5</span>
+              <span>Modern CSS</span>
+              <span>Vanilla JS</span>
+              <span>Vercel</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TECH STACK DIRECTORY
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="glossary" class="section room-zone" data-zone="shelves">
+    <svg class="zone-props zone-props-glossary" viewBox="0 0 240 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+    <linearGradient id="gl-shelf" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+    <linearGradient id="gl-steel" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    </defs>
+    <g transform="translate(20, 30)">
+    <rect x="0" y="25" width="200" height="8" rx="2" fill="url(#gl-shelf)" stroke="#cbd5e1" stroke-width="1"/>
+    <polygon points="20,33 30,55 35,55 25,33" fill="#94a3b8"/>
+    <polygon points="175,33 165,55 160,55 170,33" fill="#94a3b8"/>
+    <polygon points="25,25 45,25 41,8 29,8" fill="#ea580c" stroke="#c2410c" stroke-width="0.8"/>
+    <path d="M35,8 Q20,-8 15,-2 Q28,5 35,8" fill="#10b981"/>
+    <path d="M35,8 Q45,-12 52,-2 Q42,5 35,8" fill="#059669"/>
+    <path d="M26,25 Q18,45 22,65 Q25,80 18,95" stroke="#059669" stroke-width="1.5" fill="none"/>
+    <circle cx="20" cy="50" r="3" fill="#10b981"/>
+    <circle cx="23" cy="70" r="3.5" fill="#059669"/>
+    <circle cx="19" cy="90" r="2.5" fill="#059669"/>
+    <rect x="135" y="10" width="30" height="15" rx="2" fill="#f8fafc" stroke="#0891b2" stroke-width="1"/>
+    <path d="M142,10 Q140,-15 144,-25 Q147,-10 146,10" fill="#047857"/>
+    <path d="M150,10 Q152,-20 156,-30 Q158,-12 154,10" fill="#10b981"/>
+    <path d="M158,10 Q163,-12 165,-22 Q164,-5 160,10" fill="#059669"/>
+    </g>
+    <g transform="translate(20, 130)">
+    <rect x="0" y="25" width="200" height="8" rx="2" fill="url(#gl-shelf)" stroke="#cbd5e1" stroke-width="1"/>
+    <path d="M30,25 C30,12 45,6 50,0 C55,6 70,12 70,25 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+    <ellipse cx="50" cy="22" rx="16" ry="3" fill="#7c3aed" opacity="0.4"/>
+    <path class="steam-trail" d="M50,0 Q45,-12 52,-22 Q58,-32 50,-40" stroke="#7c3aed88" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    <rect x="110" y="17" width="65" height="8" rx="1" fill="#0891b2" opacity="0.85"/>
+    <rect x="115" y="9" width="58" height="8" rx="1" fill="#db2777" opacity="0.85"/>
+    <rect x="122" y="1" width="48" height="8" rx="1" fill="#d97706" opacity="0.85"/>
+    </g>
+    <g transform="translate(20, 240)">
+    <polygon points="10,40 190,40 200,52 0,52" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="0" y="52" width="200" height="10" fill="#f8fafc"/>
+    <rect x="15" y="62" width="8" height="95" fill="#94a3b8"/>
+    <rect x="175" y="62" width="8" height="95" fill="#94a3b8"/>
+    <g transform="translate(30, 8)">
+    <ellipse cx="20" cy="32" rx="18" ry="5" fill="#e2e8f0"/>
+    <path d="M5,32 C5,15 35,15 35,32 Z" fill="url(#gl-steel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="16" y="10" width="8" height="5" fill="#64748b"/>
+    <path d="M8,12 C8,0 32,0 32,12" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>
+    <path d="M32,22 Q42,16 40,10" stroke="#64748b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path class="steam-trail" d="M40,10 Q45,2 42,-8" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(95, 20)">
+    <rect x="0" y="18" width="45" height="3" fill="#cbd5e1"/>
+    <rect x="5" y="6" width="8" height="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.8" rx="1"/>
+    <rect x="18" y="6" width="8" height="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.8" rx="1"/>
+    <rect x="31" y="6" width="8" height="12" fill="#fef3c7" stroke="#d97706" stroke-width="0.8" rx="1"/>
+    </g>
+    </g>
+    <g transform="translate(40, 395)">
+    <g transform="rotate(-12)">
+    <rect x="0" y="10" width="12" height="28" rx="3" fill="#cbd5e1" stroke="#0891b2" stroke-width="1.5"/>
+    <rect x="12" y="20" width="42" height="8" fill="#94a3b8" stroke="#64748b" stroke-width="0.8"/>
+    <rect x="54" y="10" width="12" height="28" rx="3" fill="#cbd5e1" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="2" y="26" fill="#0891b2" font-size="6" font-family="monospace">12</text>
+    </g>
+    <g transform="translate(65, 8) rotate(15)">
+    <rect x="0" y="10" width="10" height="24" rx="2.5" fill="#cbd5e1" stroke="#7c3aed" stroke-width="1.2"/>
+    <rect x="10" y="18" width="36" height="7" fill="#94a3b8"/>
+    <rect x="46" y="10" width="10" height="24" rx="2.5" fill="#cbd5e1" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="1" y="25" fill="#7c3aed" font-size="6" font-family="monospace">8</text>
+    </g>
+    </g>
+    </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="layers"></i>
+          <span>ECOSYSTEM DIRECTORY</span>
+        </div>
+        <h2 class="section-title">Ecosystem &amp; <span class="gradient-text">Tools</span></h2>
+        <p class="section-subtitle">Click on any technology tile to read the official technical documentation.</p>
+
+        <div class="stack-grid">
+          
+          <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="code-2"></i></div>
+            <div class="stack-info">
+              <strong>Python 3.12</strong>
+              <span>Core Language &amp; OOP</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="terminal"></i></div>
+            <div class="stack-info">
+              <strong>Unix POSIX CLI</strong>
+              <span>Shell, Pipes &amp; Scripts</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="git-branch"></i></div>
+            <div class="stack-info">
+              <strong>Git Version Control</strong>
+              <span>Atomic Commits &amp; Rebasing</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="flame"></i></div>
+            <div class="stack-info">
+              <strong>PyTorch</strong>
+              <span>Deep Learning Framework</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="binary"></i></div>
+            <div class="stack-info">
+              <strong>NumPy &amp; Pandas</strong>
+              <span>Data Analysis &amp; Matrices</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="file-code"></i></div>
+            <div class="stack-info">
+              <strong>Neovim &amp; tmux</strong>
+              <span>Modal Editor &amp; Multiplexer</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION (With Dedicated Form)
+         ========================================================= -->
+    <div class="room-divider" aria-hidden="true"></div>
+    <section id="contact" class="section room-zone" data-zone="balcony">
+      <svg class="zone-props zone-props-balcony" viewBox="0 0 320 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+  <linearGradient id="bc-sky" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient>
+  <linearGradient id="bc-bld1" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+  <linearGradient id="bc-bld2" x2="0" y2="1"><stop offset="0" stop-color="#d5deea"/><stop offset="1" stop-color="#e9eef5"/></linearGradient>
+  </defs>
+  <rect x="10" y="10" width="300" height="460" rx="4" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+  <rect x="16" y="16" width="288" height="448" fill="url(#bc-sky)"/>
+  <line x1="160" y1="16" x2="160" y2="464" stroke="#cbd5e1" stroke-width="3"/>
+  <g class="curtain">
+  <path d="M16 16Q34 136 24 256Q16 376 22 464H16Z" fill="#e2e8f0" opacity="0.85"/>
+  <path d="M304 16Q286 136 296 256Q304 376 298 464H304Z" fill="#e2e8f0" opacity="0.85"/>
+  </g>
+  <g transform="translate(40, 35)">
+  <path d="M30 5C30 19 19 30 5 30C3 30 2 29.8 0 29.5C8 27 14 19 14 10C14 6 12.5 2.5 10 0C21 0 30 2.2 30 5Z" fill="#fbbf24" opacity="0.9"/>
+  <path class="cloud" d="M90 30Q98 18 114 22Q125 12 140 20Q150 18 155 26Q160 35 145 36L85 36Q82 30 90 30Z" fill="#cbd5e1" opacity="0.45"/>
+  <g class="star" fill="#fff">
+  <circle cx="50" cy="8" r="1.2" opacity="0.8"/><circle cx="95" cy="12" r="1" opacity="0.9"/><circle cx="170" cy="15" r="1.5" opacity="0.85"/><circle cx="220" cy="22" r="1" opacity="0.7"/>
+  </g>
+  </g>
+  <g class="string-light" transform="translate(25, 20)">
+  <path d="M0 5Q35 22 70 8Q105 22 140 8Q175 22 210 8Q245 22 270 5" stroke="#94a3b8" stroke-width="1.2" fill="none"/>
+  <circle cx="35" cy="14" r="3.5" fill="#fbbf24" opacity="0.95"/>
+  <circle cx="70" cy="8" r="3.5" fill="#0891b2" opacity="0.95"/>
+  <circle cx="105" cy="14" r="3.5" fill="#ec4899" opacity="0.95"/>
+  <circle cx="140" cy="8" r="3.5" fill="#8b5cf6" opacity="0.95"/>
+  <circle cx="175" cy="14" r="3.5" fill="#fbbf24" opacity="0.95"/>
+  <circle cx="210" cy="8" r="3.5" fill="#0891b2" opacity="0.95"/>
+  <circle cx="245" cy="14" r="3.5" fill="#34d399" opacity="0.95"/>
+  </g>
+  <g transform="translate(20, 100)">
+  <rect x="10" y="60" width="45" height="200" fill="url(#bc-bld1)"/>
+  <rect x="60" y="30" width="55" height="230" fill="url(#bc-bld2)"/>
+  <polygon points="60,30 87,5 115,30" fill="#cbd5e1"/>
+  <line x1="87" y1="5" x2="87" y2="-15" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="87" cy="-15" r="1.5" fill="#ef4444"/>
+  <rect x="120" y="80" width="40" height="180" fill="url(#bc-bld1)"/>
+  <rect x="165" y="45" width="50" height="215" fill="url(#bc-bld2)"/>
+  <rect x="220" y="90" width="50" height="170" fill="url(#bc-bld1)"/>
+  <g class="city-window cw-1" opacity="0.85">
+  <path d="M16 75h4v5h-4zM24 75h4v5h-4zM32 75h4v5h-4zM32 90h4v5h-4zM32 105h4v5h-4z" fill="#fbbf24"/>
+  <path d="M16 90h4v5h-4zM24 105h4v5h-4z" fill="#0891b2"/>
+  </g>
+  <g class="city-window cw-2" opacity="0.85">
+  <path d="M68 45h5v6h-5zM78 45h5v6h-5zM98 45h5v6h-5zM88 60h5v6h-5zM98 60h5v6h-5zM78 75h5v6h-5z" fill="#fbbf24"/>
+  <path d="M88 45h5v6h-5zM68 60h5v6h-5zM88 75h5v6h-5z" fill="#0891b2"/>
+  </g>
+  <g class="city-window cw-3" opacity="0.85">
+  <path d="M68 90h5v6h-5zM78 90h5v6h-5zM98 90h5v6h-5zM88 105h5v6h-5zM78 120h5v6h-5z" fill="#fbbf24"/>
+  <path d="M68 105h5v6h-5zM98 120h5v6h-5z" fill="#0891b2"/>
+  </g>
+  <g class="city-window cw-4" opacity="0.85">
+  <path d="M175 65h4v6h-4zM195 65h4v6h-4zM175 80h4v6h-4zM195 80h4v6h-4zM195 95h4v6h-4zM175 110h4v6h-4zM185 110h4v6h-4zM238 105h4v5h-4zM248 105h4v5h-4zM228 120h4v5h-4zM248 120h4v5h-4z" fill="#fbbf24"/>
+  <path d="M185 65h4v6h-4zM185 95h4v6h-4zM228 105h4v5h-4z" fill="#0891b2"/>
+  </g>
+  </g>
+  <g transform="translate(16, 320)">
+  <rect x="0" y="0" width="288" height="8" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="30" y1="8" x2="30" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="90" y1="8" x2="90" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="150" y1="8" x2="150" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="210" y1="8" x2="210" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="270" y1="8" x2="270" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="0" y="60" width="288" height="4" fill="#e2e8f0"/>
+  </g>
+  <polygon points="16,420 304,420 304,464 16,464" fill="#f1f5f9" stroke="#cdb690" stroke-width="1"/>
+  <g transform="translate(55, 345)">
+  <ellipse cx="35" cy="35" rx="35" ry="8" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+  <line x1="35" y1="43" x2="35" y2="95" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="20,33 46,33 50,40 16,40" fill="#e2e8f0"/>
+  <rect x="22" y="16" width="24" height="17" rx="1" fill="#0d111c" stroke="#0891b2" stroke-width="0.8"/>
+  <rect x="25" y="19" width="18" height="11" fill="#0891b233"/>
+  </g>
+  <g transform="translate(135, 340)">
+  <ellipse cx="25" cy="52" rx="22" ry="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+  <line x1="8" y1="55" x2="5" y2="115" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="42" y1="55" x2="45" y2="115" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 50Q25 8 40 50" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M16 46Q25 18 34 46" stroke="#7c3aed" stroke-width="1.5" fill="none"/>
+  </g>
+  <g transform="translate(20, 385)">
+  <polygon points="5,35 25,35 22,55 8,55" fill="#ea580c"/>
+  <ellipse cx="15" cy="35" rx="10" ry="3" fill="#451a03"/>
+  <path d="M15 35Q5 15 12 0Q18 18 15 35" fill="#10b981"/>
+  <path d="M15 35Q28 15 22 2Q16 20 15 35" fill="#34d399"/>
+  </g>
+  <g transform="translate(255, 385)">
+  <polygon points="5,30 25,30 22,55 8,55" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+  <ellipse cx="15" cy="30" rx="10" ry="3" fill="#451a03"/>
+  <path d="M15 30Q3 10 0 -2Q14 14 15 30" fill="#34d399"/>
+  <path d="M15 30Q26 8 30 -5Q22 14 15 30" fill="#10b981"/>
+  </g>
+  </svg>
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="send"></i>
+          <span>SEND INQUIRY</span>
+        </div>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-subtitle">Send a direct message or schedule a live video/voice appointment below.</p>
+
+        <div class="contact-split-box">
+          <div class="contact-info-panel">
+            <h3>Let's collaborate on something great.</h3>
+            <p>
+              Whether you are an engineer looking to collaborate on hackathons, a student, or want to discuss AI coursework at NST Pune, my inbox is always open.
+            </p>
+
+            <div class="contact-methods-list">
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="mail"></i></div>
+                <div>
+                  <span class="method-label">Official Email</span>
+                  <a href="mailto:niteshh.kumar@icloud.com" class="method-val">niteshh.kumar@icloud.com</a>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="calendar"></i></div>
+                <div>
+                  <span class="method-label">Prefer a quick meeting?</span>
+                  <button class="link-btn open-booking-trigger">Open Appointment Scheduler</button>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="linkedin"></i></div>
+                <div>
+                  <span class="method-label">Professional Network</span>
+                  <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="method-val">linkedin.com/in/nitesh-kumar-nst</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-panel glass-card">
+            <h4>Send Direct Message</h4>
+            <form id="contact-form" class="modern-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" placeholder="E.g. Alex Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" placeholder="alex@domain.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Topic / Subject</label>
+                <input type="text" id="contact-subject" placeholder="Project Inquiry / Hackathon / Mentorship">
+              </div>
+
+              <div class="form-group">
+                <label for="contact-msg">Message</label>
+                <textarea id="contact-msg" rows="4" placeholder="Hi Nitesh, I wanted to reach out regarding..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <i data-lucide="send"></i>
+                <span>Send to niteshh.kumar@icloud.com</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BOOK APPOINTMENT MODAL (Dedicated Interactive Feature)
+       ========================================================= -->
+  <div class="modal-overlay" id="appointment-modal" aria-hidden="true">
+    <div class="modal-card" data-lenis-prevent>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon"><i data-lucide="calendar"></i></div>
+          <div>
+            <h3>Book an Appointment</h3>
+            <span class="modal-subtitle">15-minute 1-on-1 with Nitesh Kumar</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="booking-field-row">
+          <div class="booking-field">
+            <label for="book-name">Your Full Name</label>
+            <input type="text" id="book-name" placeholder="John Doe" required>
+          </div>
+          <div class="booking-field">
+            <label for="book-email">Email Address</label>
+            <input type="email" id="book-email" placeholder="john@example.com" required>
+          </div>
+        </div>
+
+        <div class="booking-field-row">
+          <div class="booking-field">
+            <label for="book-date">Preferred Date</label>
+            <input type="date" id="book-date" required>
+          </div>
+          <div class="booking-field">
+            <label for="book-time">Preferred Time Slot (IST)</label>
+            <select id="book-time" required>
+              <option value="" disabled selected>Select slot</option>
+              <option value="11:00 AM - 11:30 AM">11:00 AM – 11:30 AM</option>
+              <option value="02:00 PM - 02:30 PM">02:00 PM – 02:30 PM</option>
+              <option value="05:00 PM - 05:30 PM">05:00 PM – 05:30 PM</option>
+              <option value="07:30 PM - 08:00 PM">07:30 PM – 08:00 PM</option>
+              <option value="09:00 PM - 09:30 PM">09:00 PM – 09:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-field">
+          <label for="book-topic">Meeting Agenda / Topic</label>
+          <select id="book-topic" required>
+            <option value="Project Collaboration">Project Collaboration</option>
+            <option value="AI / ML Discussion">AI / ML Discussion</option>
+            <option value="NST Pune Academic Chat">NST Pune Academic Chat</option>
+            <option value="Open Source & Git">Open Source &amp; Git</option>
+            <option value="General Tech Catchup">General Tech Catchup</option>
+          </select>
+        </div>
+
+        <div class="booking-field">
+          <label for="book-note">Brief note (Optional)</label>
+          <textarea id="book-note" rows="2" placeholder="Tell me what you'd like to discuss..."></textarea>
+        </div>
+
+        <div class="booking-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-booking-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="check-circle"></i>
+            <span>Confirm &amp; Send Invite</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo-badge">NK</span>
+        <span>© 2026 Nitesh Kumar • Newton School of Technology (NST Pune)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:niteshh.kumar@icloud.com">Email</a>
+        <a href="#hero" class="back-to-top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

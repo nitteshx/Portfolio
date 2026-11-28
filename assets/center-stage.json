@@ -1,0 +1,156 @@
+{
+  "app": "center-stage",
+  "version": 1,
+  "shot": {
+    "devices": [
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "black",
+        "layer": "set",
+        "pick": 0,
+        "scroll": 0
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "silver",
+        "layer": "set",
+        "pick": 1,
+        "scroll": 0.5
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "black",
+        "layer": "set",
+        "pick": 2,
+        "scroll": 1
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "silver",
+        "layer": "set",
+        "pick": 3,
+        "scroll": 0.25
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "black",
+        "layer": "set",
+        "pick": 4,
+        "scroll": 0.75
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "silver",
+        "layer": "set",
+        "pick": 5,
+        "scroll": 0
+      },
+      {
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "scale": 1,
+        "type": "tablet",
+        "finish": "black",
+        "layer": "set",
+        "pick": 6,
+        "scroll": 0.5
+      }
+    ],
+    "camera": {
+      "rx": 6,
+      "fov": 30,
+      "pad": 0.02,
+      "frame": [
+        5.6,
+        2.8
+      ],
+      "frameCenter": [
+        0,
+        0,
+        0
+      ]
+    },
+    "depth": {
+      "amount": 0.18,
+      "focus": {
+        "device": 4,
+        "u": 0.825,
+        "v": 0.554
+      }
+    },
+    "background": {
+      "colors": [
+        "#0d0d10",
+        "#1f1f25",
+        "#000000",
+        "#000000"
+      ],
+      "spot": 0.14
+    },
+    "light": {
+      "shadow": 0,
+      "softness": 0.8
+    },
+    "motion": {
+      "kind": "coverflow",
+      "duration": 16
+    },
+    "finish": {
+      "grain": 0.1,
+      "vignette": 0.3
+    }
+  }
+}
