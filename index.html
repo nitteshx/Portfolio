@@ -4,435 +4,427 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nitesh Kumar — CSE (AI & ML) @ NST Pune</title>
-  <meta name="description" content="Nitesh Kumar — first-year CSE (AI & ML) student at Newton School of Technology, Pune. Learning Python, Git, and building things from the terminal.">
+  <meta name="description" content="Nitesh Kumar — First-year CSE (AI & ML) student at Newton School of Technology, Pune. Software developer, Python, Git & CLI enthusiast.">
   <meta name="author" content="Nitesh Kumar">
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 
-  <!-- Editorial Serif + Clean Sans + Mono Fonts -->
+  <!-- Clean, fast, modern fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Lucide Icons + Three.js (3D WebGL) -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dark-theme">
 
-  <!-- Smooth Scroll Progress Line -->
+  <!-- Reading Progress Bar -->
   <div class="scroll-progress-bar" id="scroll-progress"></div>
 
-  <!-- Silk Page Transition Overlay (for nav jumps) -->
-  <div class="page-curtain" id="page-curtain" aria-hidden="true">
-    <div class="curtain-inner">
-      <span class="curtain-label" id="curtain-label">NITESH.DEV</span>
-    </div>
-  </div>
+  <!-- Ambient Light Orbs -->
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
 
-  <!-- Architectural Left Ruler Rail (Desktop) -->
-  <aside class="arch-ruler" aria-hidden="true">
-    <div class="ruler-ticks">
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="ruler-section-indicator" id="ruler-indicator">00 — INTRO</div>
-  </aside>
-
-  <!-- Minimal Editorial Header -->
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#hero" class="brand-wordmark" aria-label="Home">
-        <span class="brand-dot"></span>
-        <span>nitesh.dev</span>
+  <!-- Ultra Modern Floating Glass Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      <a href="#hero" class="brand-logo" aria-label="Home">
+        <span class="logo-badge">NK</span>
+        <span class="logo-text">nitesh<span class="accent-dot">.dev</span></span>
       </a>
 
-      <nav class="header-nav" id="header-nav" aria-label="Primary">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#terminal" class="nav-link">CLI</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#glossary" class="nav-link">Stack</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+      <div class="nav-links" id="nav-links">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#terminal" class="nav-item">CLI <span class="pulse-indicator"></span></a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#glossary" class="nav-item">Stack</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </div>
 
-      <div class="header-actions">
-        <a href="#contact" class="pill-cta">
-          <span>LET'S TALK</span>
-          <span class="pill-dot"></span>
+      <div class="nav-actions">
+        <!-- Dedicated Book Appointment Button -->
+        <button class="btn btn-book" id="open-appointment-btn" aria-label="Book an Appointment">
+          <i data-lucide="calendar"></i>
+          <span>Book Call</span>
+        </button>
+
+        <!-- Let's Talk CTA button (Opens Quick Chat / Direct Mail) -->
+        <a href="mailto:niteshh.kumar@icloud.com" class="btn btn-cta" id="nav-lets-talk">
+          <i data-lucide="message-square"></i>
+          <span>Let's Talk</span>
         </a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
-          <span>MENU</span>
-          <span class="pill-dot"></span>
+
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main id="smooth-main">
-
+  <main>
     <!-- =========================================================
-         00. HERO — COBALT BLUE + 3D WEBGL SCENE
+         HERO SECTION
          ========================================================= -->
-    <section id="hero" class="band band-cobalt hero-band" data-label="00 — INTRO" data-theme="cobalt">
-      <!-- Three.js 3D WebGL Canvas -->
-      <canvas id="hero-webgl" aria-hidden="true"></canvas>
-
-      <!-- Architectural Hairline Grid -->
-      <div class="arch-grid-overlay" aria-hidden="true">
-        <span class="crosshair ch-tl">✦</span>
-        <span class="crosshair ch-bl">✦</span>
-      </div>
-
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="micro-tag reveal-item">
-            <span class="micro-dot"></span>
-            <span>B.TECH CSE (AI & ML) • <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer">NST PUNE '26</a></span>
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Available for Collaborations • <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="link-highlight">NST Pune '26</a></span>
           </div>
 
-          <h1 class="editorial-h1 reveal-item">
-            Nitesh builds<br>
-            with <em>code &amp; CLI.</em>
+          <h1 class="hero-title">
+            Engineering Code,<br>
+            <span class="gradient-text">Command Line</span> &amp; AI.
           </h1>
 
-          <p class="hero-lead reveal-item">
-            First-year CSE student at <a href="#about" class="inline-ref">NST Pune</a>. Writing <a href="#skills" class="inline-ref">Python</a>, learning <a href="#skills" class="inline-ref">Git</a>, and living inside the <a href="#terminal" class="inline-ref">terminal</a>.
+          <p class="hero-desc">
+            Hi, I'm <strong>Nitesh Kumar</strong> — a first-year Computer Science student specializing in AI &amp; ML at <a href="#about" class="text-link">NST Pune</a>. I focus on clean <a href="#skills" class="text-link">Python</a> architecture, Unix terminal automation, and modern software tooling.
           </p>
 
-          <div class="hero-cta-row reveal-item">
-            <a href="#projects" class="pill-cta pill-cta-lg">
-              <span>EXPLORE PROJECTS</span>
-              <span class="pill-dot"></span>
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <i data-lucide="arrow-right"></i>
             </a>
-            <a href="#terminal" class="pill-outline">
-              <span>LAUNCH TERMINAL</span>
-              <i data-lucide="terminal"></i>
-            </a>
-            <button class="text-action copy-email-btn" data-email="niteshh.kumar@icloud.com">
-              <i data-lucide="copy"></i>
-              <span>Copy Email</span>
+
+            <!-- Opens Interactive Booking Modal directly -->
+            <button class="btn btn-secondary open-booking-trigger">
+              <i data-lucide="calendar-check"></i>
+              <span>Book Appointment</span>
             </button>
-          </div>
-        </div>
 
-        <!-- Editorial Bottom-Split Footer Bar inside Hero -->
-        <div class="hero-bottom-bar reveal-item">
-          <div class="bottom-bar-left">
-            <span class="micro-pill">AT YOUR TERMINAL</span>
-          </div>
-          <div class="bottom-bar-right">
-            <p>
-              Currently in my first year (2026 batch) figuring out Python, Linux, version control, and the math behind machine learning — one commit at a time.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         01. ABOUT — WARM IVORY / CREAM EDITORIAL BAND
-         ========================================================= -->
-    <section id="about" class="band band-ivory about-band" data-label="01 — ABOUT" data-theme="ivory">
-      <div class="arch-grid-overlay arch-grid-dark" aria-hidden="true">
-        <span class="crosshair ch-tl">✦</span>
-        <span class="crosshair ch-tr">✦</span>
-      </div>
-
-      <div class="container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">01 — ABOUT ME</span>
-          <span class="micro-label">PUNE, INDIA</span>
-        </div>
-
-        <div class="about-editorial-grid">
-          <div class="about-left reveal-item">
-            <h2 class="editorial-h2">
-              First-year student,<br>
-              figuring things out<br>
-              <em>one commit at a time.</em>
-            </h2>
-            <div class="about-meta-pills">
-              <span class="ivory-pill">Newton School of Technology</span>
-              <span class="ivory-pill">Batch of 2026</span>
-              <span class="ivory-pill">CSE (AI &amp; ML)</span>
-            </div>
-          </div>
-
-          <div class="about-right reveal-item">
-            <p class="editorial-body">
-              I'm pursuing my <strong>B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</strong> at <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="underline-link">Newton School of Technology, Pune</a>. Started in 2026, so I'm still early in my journey.
-            </p>
-            <p class="editorial-body">
-              Right now I'm focused on fundamentals — Python OOP, data structures, how Git works under the hood, and getting faster in the Unix shell. I prefer keyboard-driven workflows over GUIs whenever possible.
-            </p>
-
-            <div class="pillars-editorial">
-              <div class="pillar-item">
-                <span class="pillar-num">01</span>
-                <div>
-                  <strong>Terminal &amp; CLI</strong>
-                  <p>Bash, Zsh, pipes, and doing everyday dev work from the command line.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-num">02</span>
-                <div>
-                  <strong>Git &amp; Version Control</strong>
-                  <p>Clean commits, branching, pull requests, and collaborating on GitHub.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-num">03</span>
-                <div>
-                  <strong>Python &amp; AI Basics</strong>
-                  <p>Writing scripts, learning NumPy/Pandas, and exploring ML foundations.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         02. SKILLS — COBALT BLUE ARCHITECTURAL GRID
-         ========================================================= -->
-    <section id="skills" class="band band-cobalt skills-band" data-label="02 — SKILLS" data-theme="cobalt">
-      <div class="arch-grid-overlay" aria-hidden="true">
-        <span class="crosshair ch-bl">✦</span>
-      </div>
-
-      <div class="container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">02 — WHAT I WORK WITH</span>
-          <span class="micro-label">DAILY TOOLKIT</span>
-        </div>
-
-        <h2 class="editorial-h2 text-white reveal-item">
-          Tools I use <em>every day.</em>
-        </h2>
-        <p class="editorial-subtext reveal-item">
-          Still learning, no inflated percentages — just an honest look at what I'm comfortable with right now.
-        </p>
-
-        <div class="editorial-cards-grid">
-          <!-- Python -->
-          <article class="arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">01 / LANGUAGE</span>
-              <i data-lucide="code-2"></i>
-            </div>
-            <h3><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python 3.x</a></h3>
-            <p>My go-to language for assignments, small automation scripts, and data experiments. Currently learning OOP and libraries like NumPy &amp; Pandas.</p>
-            <div class="arch-tags">
-              <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Python OOP</a>
-              <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer">NumPy</a>
-              <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer">Pandas</a>
-              <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer">PyTorch</a>
-              <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer">Scikit-Learn</a>
-            </div>
-            <div class="arch-meter">
-              <div class="arch-meter-bar"><span style="width: 55%"></span></div>
-              <span class="arch-meter-label">Comfortable — learning daily</span>
-            </div>
-          </article>
-
-          <!-- CLI -->
-          <article class="arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">02 / ENVIRONMENT</span>
+            <a href="#terminal" class="btn btn-ghost">
               <i data-lucide="terminal"></i>
-            </div>
-            <h3><a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer">Terminal / CLI</a></h3>
-            <p>I prefer the terminal over GUIs for file navigation, running scripts, and managing packages. Faster once you build the muscle memory.</p>
-            <div class="arch-tags">
-              <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener noreferrer">Bash</a>
-              <a href="https://www.zsh.org/" target="_blank" rel="noopener noreferrer">Zsh</a>
-              <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Linux</a>
-              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer">Neovim</a>
-              <a href="https://github.com/tmux/tmux" target="_blank" rel="noopener noreferrer">tmux</a>
-            </div>
-            <div class="arch-meter">
-              <div class="arch-meter-bar"><span style="width: 50%"></span></div>
-              <span class="arch-meter-label">Getting faster every day</span>
-            </div>
-          </article>
+              <span>Interactive CLI</span>
+            </a>
+          </div>
 
-          <!-- Git -->
-          <article class="arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">03 / VERSIONING</span>
-              <i data-lucide="git-merge"></i>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-number">2026</span>
+              <span class="stat-label">NST Pune Cohort</span>
             </div>
-            <h3><a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">Git &amp; GitHub</a></h3>
-            <p>Used across all my college and side projects. Comfortable with commits, branching, merging, and PRs; still learning interactive rebase.</p>
-            <div class="arch-tags">
-              <a href="https://git-scm.com/docs/git-branch" target="_blank" rel="noopener noreferrer">Branches</a>
-              <a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer">Rebase</a>
-              <a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer">Actions</a>
-              <a href="https://docs.github.com/en/pull-requests" target="_blank" rel="noopener noreferrer">Pull Requests</a>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-number">1st</span>
+              <span class="stat-label">Year B.Tech CSE</span>
             </div>
-            <div class="arch-meter">
-              <div class="arch-meter-bar"><span style="width: 60%"></span></div>
-              <span class="arch-meter-label">Solid basics</span>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-number">AI&amp;ML</span>
+              <span class="stat-label">Specialization</span>
             </div>
-          </article>
+          </div>
+        </div>
 
-          <!-- AI & ML -->
-          <article class="arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">04 / SPECIALIZATION</span>
-              <i data-lucide="brain"></i>
+        <!-- Hero Interactive Visual Card -->
+        <div class="hero-visual">
+          <div class="code-terminal-card" id="hero-card">
+            <div class="card-topbar">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="card-filename">developer_profile.py</span>
+              <span class="status-online">ACTIVE</span>
             </div>
-            <h3><a href="https://en.wikipedia.org/wiki/Artificial_intelligence" target="_blank" rel="noopener noreferrer">AI &amp; Machine Learning</a></h3>
-            <p>My major at NST Pune. Just getting started with linear algebra, probability, neural network basics, and experimenting in Jupyter notebooks.</p>
-            <div class="arch-tags">
-              <a href="https://en.wikipedia.org/wiki/Neural_network" target="_blank" rel="noopener noreferrer">Neural Nets</a>
-              <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-              <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">OpenCV</a>
-              <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer">Jupyter</a>
+
+            <div class="card-code">
+              <div class="code-line"><span class="c-keyword">class</span> <span class="c-class">Engineer</span>:</div>
+              <div class="code-line indent"><span class="c-keyword">def</span> <span class="c-func">__init__</span>(self):</div>
+              <div class="code-line indent-2">self.name = <span class="c-str">"Nitesh Kumar"</span></div>
+              <div class="code-line indent-2">self.college = <span class="c-str">"NST Pune"</span></div>
+              <div class="code-line indent-2">self.cohort = <span class="c-str">"Batch of 2026"</span></div>
+              <div class="code-line indent-2">self.major = <span class="c-str">"CSE (AI &amp; ML)"</span></div>
+              <div class="code-line indent-2">self.core_tools = [<span class="c-str">"Python"</span>, <span class="c-str">"CLI"</span>, <span class="c-str">"Git"</span>]</div>
+              <div class="code-line indent"><span class="c-keyword">def</span> <span class="c-func">status</span>(self):</div>
+              <div class="code-line indent-2"><span class="c-keyword">return</span> <span class="c-str">"Learning, building, and shipping."</span></div>
             </div>
-            <div class="arch-meter">
-              <div class="arch-meter-bar"><span style="width: 30%"></span></div>
-              <span class="arch-meter-label">Just getting started</span>
+
+            <div class="quick-booking-prompt">
+              <div class="prompt-text">
+                <i data-lucide="sparkles" class="text-accent"></i>
+                <span>Want to collaborate or discuss a project?</span>
+              </div>
+              <button class="btn btn-sm btn-accent open-booking-trigger">
+                <span>Book 15-min Slot</span>
+                <i data-lucide="chevron-right"></i>
+              </button>
             </div>
-          </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+         ========================================================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="user"></i>
+          <span>ABOUT ME</span>
+        </div>
+        <h2 class="section-title">Background &amp; <span class="gradient-text">Education</span></h2>
+        <p class="section-subtitle">A quick introduction to what I'm studying and what excites me about technology.</p>
+
+        <div class="about-grid">
+          <div class="glass-card about-card-main">
+            <h3>B.Tech Computer Science &amp; Engineering</h3>
+            <p class="lead-text">
+              I am pursuing my engineering degree at <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="text-link">Newton School of Technology (NST), Pune</a> with an honors specialization in <strong>Artificial Intelligence &amp; Machine Learning</strong>.
+            </p>
+            <p>
+              My goal is to develop deep foundational knowledge in data structures, algorithms, and applied machine learning, while adopting industry-standard developer habits: test-driven iterations, atomic git commits, and keyboard-centric terminal workflows.
+            </p>
+
+            <div class="highlights-row">
+              <div class="highlight-pill">
+                <i data-lucide="map-pin" class="text-accent"></i>
+                <span>Pune, Maharashtra, India</span>
+              </div>
+              <div class="highlight-pill">
+                <i data-lucide="graduation-cap" class="text-accent"></i>
+                <span>Class of 2026 (1st Year)</span>
+              </div>
+              <div class="highlight-pill">
+                <i data-lucide="terminal" class="text-accent"></i>
+                <span>Linux &amp; Shell Scripting</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-card-side">
+            <h3>Quick Actions</h3>
+            <p class="text-muted">Choose how you'd like to reach out or connect:</p>
+            
+            <div class="quick-contact-actions">
+              <button class="action-tile open-booking-trigger">
+                <div class="tile-icon-circle blue">
+                  <i data-lucide="calendar"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>Book an Appointment</strong>
+                  <span>Schedule a 15-minute voice/video chat</span>
+                </div>
+                <i data-lucide="arrow-right" class="tile-arrow"></i>
+              </button>
+
+              <a href="mailto:niteshh.kumar@icloud.com" class="action-tile">
+                <div class="tile-icon-circle purple">
+                  <i data-lucide="mail"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>Direct Email</strong>
+                  <span>niteshh.kumar@icloud.com</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="action-tile">
+                <div class="tile-icon-circle green">
+                  <i data-lucide="linkedin"></i>
+                </div>
+                <div class="tile-text">
+                  <strong>LinkedIn</strong>
+                  <span>Connect professionally</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         03. INTERACTIVE TERMINAL — WARM IVORY BAND
+         SKILLS SECTION
          ========================================================= -->
-    <section id="terminal" class="band band-ivory terminal-band" data-label="03 — TERMINAL" data-theme="ivory">
-      <div class="arch-grid-overlay arch-grid-dark" aria-hidden="true">
-        <span class="crosshair ch-tr">✦</span>
-      </div>
-
+    <section id="skills" class="section">
       <div class="container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">03 — INTERACTIVE SHELL</span>
-          <span class="micro-label">ZSH EMULATOR</span>
+        <div class="section-badge">
+          <i data-lucide="code"></i>
+          <span>CORE PROFICIENCIES</span>
         </div>
+        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Real technologies I actively study and use for coursework, scripts, and personal projects.</p>
 
-        <div class="terminal-split-head reveal-item">
-          <h2 class="editorial-h2">
-            Try the <em>terminal.</em>
-          </h2>
-          <p class="editorial-body">
-            Type <code class="inline-code">help</code>, <code class="inline-code">skills</code>, <code class="inline-code">projects</code>, or <code class="inline-code">about</code> below.
-          </p>
+        <div class="cards-grid">
+          
+          <div class="glass-card skill-card">
+            <div class="card-icon blue"><i data-lucide="code-2"></i></div>
+            <h3>Python 3.x</h3>
+            <p>My primary language for programming, problem-solving, and data manipulation. Currently learning object-oriented architecture and fundamental ML libraries.</p>
+            <div class="badge-cluster">
+              <span>Python OOP</span>
+              <span>NumPy</span>
+              <span>Pandas</span>
+              <span>PyTorch (Basics)</span>
+              <span>Data Structures</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon purple"><i data-lucide="terminal"></i></div>
+            <h3>Unix &amp; Terminal CLI</h3>
+            <p>Daily driver environment. Confident navigating Unix filesystems, writing bash shell scripts, configuring aliases, and managing background processes.</p>
+            <div class="badge-cluster">
+              <span>Zsh / Bash</span>
+              <span>Linux CLI</span>
+              <span>Neovim</span>
+              <span>tmux</span>
+              <span>POSIX Utilities</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon green"><i data-lucide="git-branch"></i></div>
+            <h3>Git &amp; Version Control</h3>
+            <p>Strong understanding of atomic commits, semantic commit messages, branching strategies, merge conflict resolution, and collaborative GitHub workflows.</p>
+            <div class="badge-cluster">
+              <span>Branching</span>
+              <span>Merge &amp; Rebase</span>
+              <span>Pull Requests</span>
+              <span>GitHub Actions</span>
+              <span>SSH Keys</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="card-icon pink"><i data-lucide="cpu"></i></div>
+            <h3>AI &amp; Data Science (In Progress)</h3>
+            <p>Academic focus at NST Pune. Studying linear algebra, probability, loss function gradient descent, neural network basics, and model evaluation.</p>
+            <div class="badge-cluster">
+              <span>Neural Nets</span>
+              <span>Hugging Face</span>
+              <span>Jupyter Labs</span>
+              <span>OpenCV</span>
+              <span>Scikit-Learn</span>
+            </div>
+          </div>
+
         </div>
+      </div>
+    </section>
 
-        <div class="terminal-window reveal-item">
-          <div class="terminal-topbar">
-            <div class="terminal-dots">
+    <!-- =========================================================
+         INTERACTIVE CLI TERMINAL
+         ========================================================= -->
+    <section id="terminal" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="terminal"></i>
+          <span>INTERACTIVE PLAYGROUND</span>
+        </div>
+        <h2 class="section-title">Try The <span class="gradient-text">Terminal</span></h2>
+        <p class="section-subtitle">Type commands like <code class="tag-code">help</code>, <code class="tag-code">book</code>, <code class="tag-code">projects</code>, or <code class="tag-code">skills</code> directly below.</p>
+
+        <div class="terminal-shell">
+          <div class="terminal-shell-header">
+            <div class="window-dots">
               <span class="dot red"></span>
               <span class="dot yellow"></span>
               <span class="dot green"></span>
             </div>
-            <div class="terminal-title">nitesh@nst-pune:~ (zsh)</div>
-            <button class="terminal-clear-btn" id="btn-clear-term">clear</button>
+            <span class="terminal-title">nitesh@nst-pune-workspace (zsh)</span>
+            <button class="btn-clear-term" id="btn-clear-term" title="Clear terminal">clear</button>
           </div>
 
-          <div class="terminal-body" id="terminal-output">
+          <div class="terminal-shell-body" id="terminal-output">
             <div class="term-line">
-              <span class="term-greeting">Welcome to Nitesh's portfolio shell. Type <strong class="term-cmd-highlight">help</strong> to see commands.</span>
+              <span class="term-welcome">Welcome to Nitesh Kumar's interactive shell. Type <strong class="text-accent">help</strong> or click quick suggestions below.</span>
             </div>
             <div class="term-line">
               <span class="term-prompt">nitesh@nst:~$</span> <span class="term-cmd">whoami</span>
             </div>
-            <div class="term-result">
-              Nitesh Kumar — 1st year CSE (AI &amp; ML) student at NST Pune, Batch 2026.<br>
-              Learning: Python, Git, CLI, and machine learning basics.
+            <div class="term-output">
+              Nitesh Kumar — 1st Year CSE (AI &amp; ML) student at NST Pune, Batch of 2026.<br>
+              Focus: Python, Terminal Tools, Version Control &amp; Applied AI.
             </div>
           </div>
 
-          <div class="terminal-input-row">
+          <div class="terminal-input-bar">
             <span class="term-prompt">nitesh@nst:~$</span>
-            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (help, skills, projects, git status)...">
-            <button class="terminal-submit-btn" id="terminal-submit-btn" aria-label="Run command">
+            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (try: book, skills, projects, contact, help)...">
+            <button id="terminal-submit-btn" class="terminal-send" aria-label="Execute command">
               <i data-lucide="corner-down-left"></i>
             </button>
           </div>
 
-          <div class="terminal-quick-chips">
-            <span class="quick-chip-label">Quick:</span>
-            <button class="quick-cmd" data-cmd="help">help</button>
-            <button class="quick-cmd" data-cmd="skills">skills</button>
-            <button class="quick-cmd" data-cmd="projects">projects</button>
-            <button class="quick-cmd" data-cmd="git status">git status</button>
-            <button class="quick-cmd" data-cmd="python --version">python --version</button>
-            <button class="quick-cmd" data-cmd="about">about</button>
-            <button class="quick-cmd" data-cmd="contact">contact</button>
-            <button class="quick-cmd" data-cmd="clear">clear</button>
+          <div class="terminal-chip-bar">
+            <span class="chip-label">Suggestions:</span>
+            <button class="chip-btn" data-cmd="help">help</button>
+            <button class="chip-btn" data-cmd="book">book</button>
+            <button class="chip-btn" data-cmd="skills">skills</button>
+            <button class="chip-btn" data-cmd="projects">projects</button>
+            <button class="chip-btn" data-cmd="git status">git status</button>
+            <button class="chip-btn" data-cmd="about">about</button>
+            <button class="chip-btn" data-cmd="contact">contact</button>
+            <button class="chip-btn" data-cmd="clear">clear</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         04. PROJECTS — COBALT BLUE BAND
+         PROJECTS SECTION
          ========================================================= -->
-    <section id="projects" class="band band-cobalt projects-band" data-label="04 — PROJECTS" data-theme="cobalt">
-      <div class="arch-grid-overlay" aria-hidden="true">
-        <span class="crosshair ch-tl">✦</span>
-      </div>
-
+    <section id="projects" class="section">
       <div class="container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">04 — SELECTED WORK</span>
-          <span class="micro-label">EXPERIMENTS &amp; LEARNING</span>
+        <div class="section-badge">
+          <i data-lucide="folder-git-2"></i>
+          <span>FEATURED WORK</span>
         </div>
+        <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Real projects and utilities built with Python, modern web standards, and shell scripting.</p>
 
-        <h2 class="editorial-h2 text-white reveal-item">
-          What I've been <em>working on.</em>
-        </h2>
-        <p class="editorial-subtext reveal-item">
-          Small projects and experiments as I learn — nothing overhyped, just real code I wrote while figuring things out.
-        </p>
+        <div class="cards-grid">
 
-        <div class="editorial-cards-grid">
-          <!-- Project 1 -->
-          <article class="arch-card project-arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">01 • PYTHON</span>
-              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="arch-ext-link" title="GitHub">
-                <i data-lucide="arrow-up-right"></i>
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Python &amp; ML Basics</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
               </a>
             </div>
             <h3>Number Guesser AI</h3>
-            <p>A simple Python script using basic probability to guess numbers. My first attempt at writing something adaptive.</p>
-            <div class="arch-code-snippet">
-              <code># guess between 1-100</code><br>
-              <code>guess = predict(history, range="1-100")</code>
+            <p>A smart probability-driven number prediction script that optimizes search spaces based on probabilistic distributions.</p>
+            <div class="card-snippet">
+              <code># Probability Guessing Runtime</code><br>
+              <code>guess = predict_range(history, min=1, max=100)</code><br>
+              <span class="text-success">✓ Solved within 4 iterations</span>
             </div>
-            <div class="arch-tags">
+            <div class="badge-cluster">
               <span>Python 3</span>
-              <span>random</span>
-              <span>statistics</span>
+              <span>Algorithms</span>
+              <span>Statistics</span>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article class="arch-card project-arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">02 • CLI / BASH</span>
-              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="arch-ext-link" title="GitHub">
-                <i data-lucide="arrow-up-right"></i>
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">CLI &amp; DevOps</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
               </a>
             </div>
-            <h3>dotfiles</h3>
-            <p>My personal terminal setup — Zsh config, aliases, Neovim settings, and a quick symlink script for fresh machines.</p>
-            <div class="arch-code-snippet">
-              <code>$ ./setup.sh</code><br>
-              <code>✓ Symlinked .zshrc, .vimrc, .tmux.conf</code>
+            <h3>Personal Dotfiles &amp; Automation</h3>
+            <p>Automated Unix developer environment setup script featuring custom Zsh prompt, Neovim configuration, and tmux multiplexer.</p>
+            <div class="card-snippet">
+              <code>$ ./bootstrap.sh --profile nst</code><br>
+              <span class="text-success">✓ Symlinked .zshrc, .config/nvim, .tmux.conf</span><br>
+              <span class="text-accent">→ Workstation ready in 2.8s</span>
             </div>
-            <div class="arch-tags">
+            <div class="badge-cluster">
               <span>Zsh</span>
               <span>Bash</span>
               <span>Neovim</span>
@@ -440,201 +432,295 @@
             </div>
           </article>
 
-          <!-- Project 3 -->
-          <article class="arch-card project-arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">03 • PYTHON / API</span>
-              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="arch-ext-link" title="GitHub">
-                <i data-lucide="arrow-up-right"></i>
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Python &amp; REST APIs</span>
+              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View on GitHub">
+                <i data-lucide="github"></i>
               </a>
             </div>
-            <h3>Weather CLI</h3>
-            <p>A terminal app that fetches live weather data from a REST API and formats it cleanly in the shell.</p>
-            <div class="arch-code-snippet">
-              <code>$ python weather.py pune</code><br>
-              <code>Pune: 28°C • Clear Sky • Wind 12 km/h</code>
+            <h3>Weather CLI Utility</h3>
+            <p>Terminal tool parsing real-time meteorological JSON payloads with Rich formatting and interactive location queries.</p>
+            <div class="card-snippet">
+              <code>$ python weather.py pune --detail</code><br>
+              <span class="text-accent">Pune, IN: 28°C • Humidity: 45%</span><br>
+              <code>Wind: 12 km/h • Condition: Clear Sky</code>
             </div>
-            <div class="arch-tags">
+            <div class="badge-cluster">
               <span>Python</span>
-              <span>requests</span>
+              <span>Requests</span>
               <span>Rich</span>
+              <span>REST APIs</span>
             </div>
           </article>
 
-          <!-- Project 4 -->
-          <article class="arch-card project-arch-card reveal-item" data-tilt-3d>
-            <div class="arch-card-top">
-              <span class="arch-index">04 • WEBGL / VANILLA</span>
-              <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="arch-ext-link" title="View Repo">
-                <i data-lucide="arrow-up-right"></i>
+          <article class="glass-card project-card">
+            <div class="project-card-header">
+              <span class="project-tag">Web Development</span>
+              <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Repository">
+                <i data-lucide="github"></i>
               </a>
             </div>
-            <h3>This Portfolio</h3>
-            <p>Hand-coded with vanilla HTML, CSS, JavaScript, and Three.js WebGL — no React, no Tailwind, no templates.</p>
-            <div class="arch-code-snippet">
-              <code>// Pure HTML + CSS + JS + Three.js</code><br>
-              <code>→ You're looking at it right now</code>
+            <h3>Modern Portfolio Site</h3>
+            <p>High-performance personal web platform crafted with vanilla HTML5, CSS3, and JavaScript — zero dependencies, fast and accessible.</p>
+            <div class="card-snippet">
+              <code>// Native browser performance</code><br>
+              <span class="text-success">100% Vanilla JS + Semantic HTML</span><br>
+              <span class="text-accent">Live at niteshx/Portfolio</span>
             </div>
-            <div class="arch-tags">
+            <div class="badge-cluster">
               <span>HTML5</span>
-              <span>CSS3</span>
-              <span>Three.js</span>
+              <span>Modern CSS</span>
+              <span>Vanilla JS</span>
+              <span>Vercel</span>
             </div>
           </article>
+
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         05. TECH STACK DIRECTORY — WARM IVORY BAND
+         TECH STACK DIRECTORY
          ========================================================= -->
-    <section id="glossary" class="band band-ivory stack-band" data-label="05 — TECH STACK" data-theme="ivory">
+    <section id="glossary" class="section">
       <div class="container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">05 — TECH DIRECTORY</span>
-          <span class="micro-label">CLICK TO EXPLORE DOCS</span>
+        <div class="section-badge">
+          <i data-lucide="layers"></i>
+          <span>ECOSYSTEM DIRECTORY</span>
         </div>
+        <h2 class="section-title">Ecosystem &amp; <span class="gradient-text">Tools</span></h2>
+        <p class="section-subtitle">Click on any technology tile to read the official technical documentation.</p>
 
-        <h2 class="editorial-h2 reveal-item">
-          The stack &amp; <em>ecosystem.</em>
-        </h2>
-
-        <div class="stack-directory-grid">
-          <div class="stack-group reveal-item">
-            <h3 class="stack-group-title">Core &amp; Systems</h3>
-            <div class="stack-links-list">
-              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Python 3.12</span>
-                <span class="stack-desc">Core Language &amp; OOP</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Unix / POSIX CLI</span>
-                <span class="stack-desc">Shell &amp; Pipes</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Git SCM</span>
-                <span class="stack-desc">Version Control</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Neovim / tmux</span>
-                <span class="stack-desc">Terminal Workflow</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
+        <div class="stack-grid">
+          
+          <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="code-2"></i></div>
+            <div class="stack-info">
+              <strong>Python 3.12</strong>
+              <span>Core Language &amp; OOP</span>
             </div>
-          </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
 
-          <div class="stack-group reveal-item">
-            <h3 class="stack-group-title">AI &amp; Data Learning</h3>
-            <div class="stack-links-list">
-              <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">PyTorch</span>
-                <span class="stack-desc">Deep Learning</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">NumPy &amp; Pandas</span>
-                <span class="stack-desc">Matrices &amp; DataFrames</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Scikit-Learn</span>
-                <span class="stack-desc">Classical ML</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="stack-row">
-                <span class="stack-name">Hugging Face</span>
-                <span class="stack-desc">Open Models</span>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
+          <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="terminal"></i></div>
+            <div class="stack-info">
+              <strong>Unix POSIX CLI</strong>
+              <span>Shell, Pipes &amp; Scripts</span>
             </div>
-          </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="git-branch"></i></div>
+            <div class="stack-info">
+              <strong>Git Version Control</strong>
+              <span>Atomic Commits &amp; Rebasing</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="flame"></i></div>
+            <div class="stack-info">
+              <strong>PyTorch</strong>
+              <span>Deep Learning Framework</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="binary"></i></div>
+            <div class="stack-info">
+              <strong>NumPy &amp; Pandas</strong>
+              <span>Data Analysis &amp; Matrices</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
+          <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="stack-card">
+            <div class="stack-icon-wrap"><i data-lucide="file-code"></i></div>
+            <div class="stack-info">
+              <strong>Neovim &amp; tmux</strong>
+              <span>Modal Editor &amp; Multiplexer</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="stack-arrow"></i>
+          </a>
+
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         06. CONTACT — COBALT BLUE + CONSTELLATION CANVAS
+         CONTACT SECTION (With Dedicated Form)
          ========================================================= -->
-    <section id="contact" class="band band-cobalt contact-band" data-label="06 — CONTACT" data-theme="cobalt">
-      <!-- Interactive Constellation Canvas (like the video's final section) -->
-      <canvas id="constellation-canvas" aria-hidden="true"></canvas>
-
-      <div class="container contact-container">
-        <div class="section-header-row reveal-item">
-          <span class="micro-label">06 — THE APPLICATION</span>
-          <span class="micro-label">OPEN TO COLLABORATE</span>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <i data-lucide="send"></i>
+          <span>SEND INQUIRY</span>
         </div>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-subtitle">Send a direct message or schedule a live video/voice appointment below.</p>
 
-        <div class="contact-split-grid">
-          <div class="contact-left reveal-item">
-            <h2 class="editorial-h2 text-white">
-              Let's build something<br>
-              <em>worth shipping.</em>
-            </h2>
-            <p class="editorial-subtext">
-              Want to collaborate on a college project, hackathon, or just talk code? Drop a message — I reply fast.
+        <div class="contact-split-box">
+          <div class="contact-info-panel">
+            <h3>Let's collaborate on something great.</h3>
+            <p>
+              Whether you are an engineer looking to collaborate on hackathons, a student, or want to discuss AI coursework at NST Pune, my inbox is always open.
             </p>
 
-            <div class="contact-direct-links">
-              <a href="mailto:niteshh.kumar@icloud.com" class="direct-row">
-                <span>EMAIL</span>
-                <strong>niteshh.kumar@icloud.com</strong>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="direct-row">
-                <span>LINKEDIN</span>
-                <strong>linkedin.com/in/nitesh-kumar-nst</strong>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
-              <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer" class="direct-row">
-                <span>GITHUB</span>
-                <strong>github.com/nitteshx</strong>
-                <i data-lucide="arrow-up-right"></i>
-              </a>
+            <div class="contact-methods-list">
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="mail"></i></div>
+                <div>
+                  <span class="method-label">Official Email</span>
+                  <a href="mailto:niteshh.kumar@icloud.com" class="method-val">niteshh.kumar@icloud.com</a>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="calendar"></i></div>
+                <div>
+                  <span class="method-label">Prefer a quick meeting?</span>
+                  <button class="link-btn open-booking-trigger">Open Appointment Scheduler</button>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon"><i data-lucide="linkedin"></i></div>
+                <div>
+                  <span class="method-label">Professional Network</span>
+                  <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="method-val">linkedin.com/in/nitesh-kumar-nst</a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="contact-form-glass reveal-item">
-            <form id="contact-form" class="constellation-form">
-              <div class="c-form-row">
-                <div class="c-field">
-                  <label for="sender-name">Your name</label>
-                  <input type="text" id="sender-name" placeholder="Nitesh..." required>
+          <div class="contact-form-panel glass-card">
+            <h4>Send Direct Message</h4>
+            <form id="contact-form" class="modern-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" placeholder="E.g. Alex Sharma" required>
                 </div>
-                <div class="c-field">
-                  <label for="sender-email">Your email</label>
-                  <input type="email" id="sender-email" placeholder="you@example.com" required>
+                <div class="form-group">
+                  <label for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" placeholder="alex@domain.com" required>
                 </div>
               </div>
-              <div class="c-field">
-                <label for="sender-msg">What do you want to build?</label>
-                <textarea id="sender-msg" rows="4" placeholder="Hey Nitesh, wanted to connect about..." required></textarea>
+
+              <div class="form-group">
+                <label for="contact-subject">Topic / Subject</label>
+                <input type="text" id="contact-subject" placeholder="Project Inquiry / Hackathon / Mentorship">
               </div>
-              <div class="c-form-actions">
-                <button type="submit" class="pill-cta pill-cta-lg">
-                  <span>SEND THE MESSAGE</span>
-                  <span class="pill-dot"></span>
-                </button>
+
+              <div class="form-group">
+                <label for="contact-msg">Message</label>
+                <textarea id="contact-msg" rows="4" placeholder="Hi Nitesh, I wanted to reach out regarding..." required></textarea>
               </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <i data-lucide="send"></i>
+                <span>Send to niteshh.kumar@icloud.com</span>
+              </button>
             </form>
           </div>
         </div>
+
       </div>
     </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Nitesh Kumar • CSE (AI &amp; ML) @ NST Pune</span>
+  <!-- =========================================================
+       BOOK APPOINTMENT MODAL (Dedicated Interactive Feature)
+       ========================================================= -->
+  <div class="modal-overlay" id="appointment-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon"><i data-lucide="calendar"></i></div>
+          <div>
+            <h3>Book an Appointment</h3>
+            <span class="modal-subtitle">15-minute 1-on-1 with Nitesh Kumar</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="booking-field-row">
+          <div class="booking-field">
+            <label for="book-name">Your Full Name</label>
+            <input type="text" id="book-name" placeholder="John Doe" required>
+          </div>
+          <div class="booking-field">
+            <label for="book-email">Email Address</label>
+            <input type="email" id="book-email" placeholder="john@example.com" required>
+          </div>
+        </div>
+
+        <div class="booking-field-row">
+          <div class="booking-field">
+            <label for="book-date">Preferred Date</label>
+            <input type="date" id="book-date" required>
+          </div>
+          <div class="booking-field">
+            <label for="book-time">Preferred Time Slot (IST)</label>
+            <select id="book-time" required>
+              <option value="" disabled selected>Select slot</option>
+              <option value="11:00 AM - 11:30 AM">11:00 AM – 11:30 AM</option>
+              <option value="02:00 PM - 02:30 PM">02:00 PM – 02:30 PM</option>
+              <option value="05:00 PM - 05:30 PM">05:00 PM – 05:30 PM</option>
+              <option value="07:30 PM - 08:00 PM">07:30 PM – 08:00 PM</option>
+              <option value="09:00 PM - 09:30 PM">09:00 PM – 09:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-field">
+          <label for="book-topic">Meeting Agenda / Topic</label>
+          <select id="book-topic" required>
+            <option value="Project Collaboration">Project Collaboration</option>
+            <option value="AI / ML Discussion">AI / ML Discussion</option>
+            <option value="NST Pune Academic Chat">NST Pune Academic Chat</option>
+            <option value="Open Source & Git">Open Source &amp; Git</option>
+            <option value="General Tech Catchup">General Tech Catchup</option>
+          </select>
+        </div>
+
+        <div class="booking-field">
+          <label for="book-note">Brief note (Optional)</label>
+          <textarea id="book-note" rows="2" placeholder="Tell me what you'd like to discuss..."></textarea>
+        </div>
+
+        <div class="booking-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-booking-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="check-circle"></i>
+            <span>Confirm &amp; Send Invite</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo-badge">NK</span>
+        <span>© 2026 Nitesh Kumar • Newton School of Technology (NST Pune)</span>
+      </div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/nitteshx" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:niteshh.kumar@icloud.com">Email</a>
-        <a href="#hero" class="back-top">Top ↑</a>
+        <a href="#hero" class="back-to-top">Top ↑</a>
       </div>
     </div>
   </footer>
