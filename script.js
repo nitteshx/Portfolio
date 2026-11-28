@@ -1,233 +1,422 @@
 /**
  * Portfolio Interactive Scripts — Nitesh Kumar
+ * Three.js 3D WebGL Hero, Constellation Canvas, Silk Transitions & Terminal
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
 
-  // 1. Ambient Particle Canvas Background
-  initAmbientCanvas();
-
-  // 2. Text Scramble Effect
-  initTextScramble();
-
-  // 3. 3D Card Perspective Tilt Effect
-  init3DTilt();
-
-  // 4. Interactive CLI Terminal Playground
+  initHeroWebGL();
+  initConstellationCanvas();
+  initSmoothTransitions();
+  initScrollReveals();
+  init3DTiltCards();
   initInteractiveTerminal();
-
-  // 5. Copy Email Action & Toast System
   initEmailCopy();
-
-  // 6. Direct Contact Form Dispatcher
   initContactForm();
-
-  // 7. Clickable Words Handler
-  initClickableWords();
-
-  // 8. Navigation & Smooth Scroll (Desktop & Mobile)
-  initNavigation();
-
-  // 9. Scroll-Driven Reveal & Landing Effects
-  initScrollAnimations();
-
-  // 10. Magnetic Physics Elements
-  initMagneticElements();
 });
 
 /* ===================================================================
-   1. AMBIENT PARTICLE CANVAS
+   1. THREE.JS 3D WEBGL HERO SCENE (Interactive Geometry + Starfield)
    =================================================================== */
-function initAmbientCanvas() {
-  const canvas = document.getElementById('ambient-canvas');
+function initHeroWebGL() {
+  const canvas = document.getElementById('hero-webgl');
+  if (!canvas || !window.THREE) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    canvas.clientWidth / (canvas.clientHeight || window.innerHeight),
+    0.1,
+    100
+  );
+  camera.position.set(0, 0, 8);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.parentElement.clientWidth, canvas.parentElement.clientHeight);
+
+  // Group positioned on the right side (editorial balance)
+  const sculptureGroup = new THREE.Group();
+  sculptureGroup.position.set(2.3, 0.1, 0);
+  scene.add(sculptureGroup);
+
+  // 1. Inner faceted glass/metallic core
+  const coreGeo = new THREE.IcosahedronGeometry(1.55, 1);
+  const coreMat = new THREE.MeshStandardMaterial({
+    color: 0x3b82f6,
+    emissive: 0x0b4ec2,
+    emissiveIntensity: 0.45,
+    roughness: 0.25,
+    metalness: 0.8,
+    flatShading: true,
+    transparent: true,
+    opacity: 0.9
+  });
+  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  sculptureGroup.add(coreMesh);
+
+  // 2. Outer crisp wireframe cage
+  const wireGeo = new THREE.IcosahedronGeometry(1.88, 1);
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.28
+  });
+  const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+  sculptureGroup.add(wireMesh);
+
+  // 3. Orbital architectural rings
+  const ringGeo = new THREE.TorusGeometry(2.45, 0.012, 16, 120);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.35
+  });
+  const ring1 = new THREE.Mesh(ringGeo, ringMat);
+  ring1.rotation.x = Math.PI / 2.6;
+  ring1.rotation.y = 0.3;
+  sculptureGroup.add(ring1);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.85, 0.008, 16, 120),
+    new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.25 })
+  );
+  ring2.rotation.x = -Math.PI / 3;
+  ring2.rotation.z = 0.5;
+  sculptureGroup.add(ring2);
+
+  // 4. Subtle 3D dust / star particles
+  const particleCount = 160;
+  const pPositions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    pPositions[i * 3] = (Math.random() - 0.5) * 16;
+    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+    pPositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+  const pMat = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.04,
+    transparent: true,
+    opacity: 0.55
+  });
+  const stars = new THREE.Points(pGeo, pMat);
+  scene.add(stars);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+  keyLight.position.set(5, 5, 5);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0x93c5fd, 2.2, 20);
+  rimLight.position.set(-4, -2, 3);
+  scene.add(rimLight);
+
+  // Responsive layout adjustment
+  function updateLayout() {
+    const w = canvas.parentElement.clientWidth;
+    const h = canvas.parentElement.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+
+    if (w < 900) {
+      sculptureGroup.position.set(0, -0.5, -1.8);
+      sculptureGroup.scale.set(0.75, 0.75, 0.75);
+    } else {
+      sculptureGroup.position.set(2.3, 0.1, 0);
+      sculptureGroup.scale.set(1, 1, 1);
+    }
+  }
+  updateLayout();
+  window.addEventListener('resize', updateLayout);
+
+  // Mouse & Scroll inertia
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  window.addEventListener('mousemove', (e) => {
+    pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointer.ty = -(e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    const t = clock.getElapsedTime();
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+    const scrollFactor = window.scrollY * 0.0015;
+
+    coreMesh.rotation.y = t * 0.18 + pointer.x * 0.4 + scrollFactor;
+    coreMesh.rotation.x = t * 0.12 + pointer.y * 0.3;
+
+    wireMesh.rotation.y = -t * 0.1 + pointer.x * 0.25;
+    wireMesh.rotation.z = t * 0.08;
+
+    ring1.rotation.z = t * 0.15;
+    ring2.rotation.y = -t * 0.12;
+
+    sculptureGroup.position.y =
+      (window.innerWidth < 900 ? -0.5 : 0.1) + Math.sin(t * 0.9) * 0.14 - scrollFactor * 1.2;
+
+    stars.rotation.y = t * 0.02 + pointer.x * 0.04;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* ===================================================================
+   2. CONSTELLATION CANVAS (Contact Section — Glowing Nodes & Lines)
+   =================================================================== */
+function initConstellationCanvas() {
+  const canvas = document.getElementById('constellation-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let w = 0;
+  let h = 0;
+  const nodes = [];
+  const count = 42;
+  const mouse = { x: -999, y: -999 };
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+  function resize() {
+    w = canvas.width = canvas.parentElement.clientWidth;
+    h = canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-  const mouse = { x: width / 2, y: height / 2, targetX: width / 2, targetY: height / 2 };
-  window.addEventListener('mousemove', (e) => {
-    mouse.targetX = e.clientX;
-    mouse.targetY = e.clientY;
-  });
-
-  // Particle network
-  const particleCount = Math.min(Math.floor((width * height) / 22000), 55);
-  const particles = [];
-
-  for (let i = 0; i < particleCount; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 1.8 + 0.6,
-      color: Math.random() > 0.5 ? 'rgba(0, 240, 255, ' : 'rgba(139, 92, 246, '
+  for (let i = 0; i < count; i++) {
+    nodes.push({
+      x: Math.random() * (w || 1200),
+      y: Math.random() * (h || 700),
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.8 + 1.1,
+      glow: Math.random() > 0.65
     });
   }
 
-  function render() {
-    ctx.clearRect(0, 0, width, height);
+  canvas.parentElement.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
 
-    // Smooth mouse inertia
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
 
-    // Draw and connect particles
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
 
-      // Wrap around edges
-      if (p.x < 0) p.x = width;
-      if (p.x > width) p.x = 0;
-      if (p.y < 0) p.y = height;
-      if (p.y > height) p.y = 0;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
 
-      // Mouse attraction
-      const dxMouse = mouse.x - p.x;
-      const dyMouse = mouse.y - p.y;
-      const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-      if (distMouse < 180) {
-        p.x -= (dxMouse / distMouse) * 0.6;
-        p.y -= (dyMouse / distMouse) * 0.6;
+      // Subtle mouse attraction
+      const dxm = mouse.x - n.x;
+      const dym = mouse.y - n.y;
+      const dm = Math.sqrt(dxm * dxm + dym * dym);
+      if (dm < 180 && dm > 1) {
+        n.x += (dxm / dm) * 0.25;
+        n.y += (dym / dm) * 0.25;
+      }
+
+      // Draw star glow
+      if (n.glow) {
+        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 14);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 14, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = p.color + '0.6)';
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
       ctx.fill();
 
-      // Connections between nearby particles
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
+      // Constellation lines
+      for (let j = i + 1; j < nodes.length; j++) {
+        const n2 = nodes[j];
+        const dx = n.x - n2.x;
+        const dy = n.y - n2.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 130) {
+        if (dist < 155) {
           ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          const alpha = (1 - dist / 130) * 0.18;
-          ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(n2.x, n2.y);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 155) * 0.24})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
       }
     }
 
-    requestAnimationFrame(render);
+    requestAnimationFrame(draw);
   }
-
-  render();
+  draw();
 }
 
 /* ===================================================================
-   2. KINETIC TEXT SCRAMBLER / DECODER EFFECT
+   3. ULTRA-SMOOTH SECTION TRANSITIONS, CURTAIN & THEME OBSERVER
    =================================================================== */
-function initTextScramble() {
-  const chars = 'ABCDEF0123456789!<>-_\\/[]{}—=+*^?#________';
-  const scrambleElements = document.querySelectorAll('.scramble-hover');
+function initSmoothTransitions() {
+  const header = document.getElementById('site-header');
+  const nav = document.getElementById('header-nav');
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const curtain = document.getElementById('page-curtain');
+  const curtainLabel = document.getElementById('curtain-label');
+  const rulerIndicator = document.getElementById('ruler-indicator');
+  const progressBar = document.getElementById('scroll-progress');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const bands = document.querySelectorAll('section.band');
 
-  scrambleElements.forEach((el) => {
-    const originalText = el.getAttribute('data-original') || el.innerText;
-    let interval = null;
+  // Mobile menu toggle
+  if (mobileToggle && nav) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nav.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !mobileToggle.contains(e.target)) {
+        nav.classList.remove('open');
+      }
+    });
+  }
 
-    function scramble() {
-      let iteration = 0;
-      clearInterval(interval);
+  // Smooth silk curtain transition when clicking any section anchor
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
 
-      interval = setInterval(() => {
-        el.innerText = originalText
-          .split('')
-          .map((char, index) => {
-            if (char === ' ') return ' ';
-            if (index < iteration) {
-              return originalText[index];
-            }
-            return chars[Math.floor(Math.random() * chars.length)];
-          })
-          .join('');
+      e.preventDefault();
+      if (nav) nav.classList.remove('open');
 
-        if (iteration >= originalText.length) {
-          clearInterval(interval);
+      const label = targetEl.getAttribute('data-label') || 'NITESH.DEV';
+      if (curtain && curtainLabel) {
+        curtainLabel.textContent = label;
+        curtain.classList.remove('leaving');
+        curtain.classList.add('entering');
+
+        setTimeout(() => {
+          const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 60;
+          window.scrollTo({ top, behavior: 'auto' });
+
+          curtain.classList.remove('entering');
+          curtain.classList.add('leaving');
+
+          setTimeout(() => {
+            curtain.classList.remove('leaving');
+          }, 550);
+        }, 320);
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Scroll tracking: header state, progress bar, active section & Ivory/Cobalt theme switch
+  function onScroll() {
+    const y = window.scrollY;
+    if (header) {
+      header.classList.toggle('scrolled', y > 40);
+    }
+
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if (total > 0 && progressBar) {
+      progressBar.style.width = `${(y / total) * 100}%`;
+    }
+
+    const checkPoint = y + window.innerHeight * 0.38;
+    bands.forEach((band) => {
+      const top = band.offsetTop;
+      const bottom = top + band.offsetHeight;
+      if (checkPoint >= top && checkPoint < bottom) {
+        const id = band.getAttribute('id');
+        const theme = band.getAttribute('data-theme');
+        const label = band.getAttribute('data-label');
+
+        document.body.classList.toggle('on-ivory', theme === 'ivory');
+        if (rulerIndicator && label) rulerIndicator.textContent = label;
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* ===================================================================
+   4. SCROLL REVEAL SYSTEM
+   =================================================================== */
+function initScrollReveals() {
+  const items = document.querySelectorAll('.reveal-item');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
         }
-        iteration += 1 / 2;
-      }, 30);
-    }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
 
-    // Trigger on hover
-    el.addEventListener('mouseenter', scramble);
-
-    // Initial decode for main headline
-    if (el.classList.contains('gradient-text')) {
-      setTimeout(scramble, 300);
+  items.forEach((el, idx) => {
+    const parent = el.parentElement;
+    if (parent && parent.classList.contains('editorial-cards-grid')) {
+      const siblingIdx = Array.from(parent.children).indexOf(el);
+      el.style.transitionDelay = `${siblingIdx * 0.08}s`;
     }
+    observer.observe(el);
   });
 }
 
 /* ===================================================================
-   3. 3D CARD PERSPECTIVE TILT
+   5. SUBTLE 3D TILT ON ARCHITECTURAL CARDS
    =================================================================== */
-function init3DTilt() {
-  const tiltCard = document.getElementById('hero-3d-card');
-  if (tiltCard) {
-    tiltCard.addEventListener('mousemove', (e) => {
-      const rect = tiltCard.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -12;
-      const rotateY = ((x - centerX) / centerX) * 12;
-
-      tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-    });
-
-    tiltCard.addEventListener('mouseleave', () => {
-      tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-  }
-
-  // Tilt on Bento Cards
-  const bentoCards = document.querySelectorAll('.bento-card[data-tilt="true"]');
-  bentoCards.forEach((card) => {
+function init3DTiltCards() {
+  document.querySelectorAll('[data-tilt-3d]').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -4;
-      const rotateY = ((x - centerX) / centerX) * 4;
-
-      card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) translateY(-6px)`;
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
     });
-
     card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      card.style.transform = '';
     });
   });
 }
 
 /* ===================================================================
-   4. INTERACTIVE CLI TERMINAL PLAYGROUND (Git, CLI, Python & More)
+   6. INTERACTIVE CLI TERMINAL
    =================================================================== */
 function initInteractiveTerminal() {
   const input = document.getElementById('terminal-input');
@@ -242,38 +431,35 @@ function initInteractiveTerminal() {
     help: () => `
 <span class="term-greeting">Available Commands:</span><br>
   • <strong class="term-cmd-highlight">whoami</strong>       : Quick intro<br>
-  • <strong class="term-cmd-highlight">about</strong>        : College & what I'm studying<br>
-  • <strong class="term-cmd-highlight">skills</strong>       : Tools & languages I use<br>
+  • <strong class="term-cmd-highlight">about</strong>        : College &amp; what I'm studying<br>
+  • <strong class="term-cmd-highlight">skills</strong>       : Tools &amp; languages I use<br>
   • <strong class="term-cmd-highlight">python</strong>       : Check Python setup<br>
   • <strong class="term-cmd-highlight">git status</strong>   : Check portfolio git status<br>
-  • <strong class="term-cmd-highlight">cli</strong>          : My terminal setup<br>
   • <strong class="term-cmd-highlight">projects</strong>     : Small projects I'm working on<br>
-  • <strong class="term-cmd-highlight">contact</strong>      : Email and LinkedIn<br>
-  • <strong class="term-cmd-highlight">matrix</strong>       : Just for fun<br>
+  • <strong class="term-cmd-highlight">contact</strong>      : Email, GitHub &amp; LinkedIn<br>
   • <strong class="term-cmd-highlight">clear</strong>        : Clear screen
 `,
     whoami: () => `
-Nitesh Kumar — 1st Year CSE (AI & ML) Student<br>
+Nitesh Kumar — 1st Year CSE (AI &amp; ML) Student<br>
 College  : Newton School of Technology (NST), Pune (Batch of 2026)<br>
 Learning : Python, Terminal/CLI, Git, and ML basics<br>
 Location : Pune, India
 `,
     about: () => `
 <span class="m-cyan">=== ABOUT NITESH ===</span><br>
-Started B.Tech in CSE (AI & ML) in 2026 at <a href="https://www.newtonschool.co/" target="_blank" class="glow-link">NST Pune</a>.<br>
-Still early in my journey, mostly learning Python, getting comfortable with the terminal, and building small projects to practice.
+Started B.Tech in CSE (AI &amp; ML) in 2026 at <a href="https://www.newtonschool.co/" target="_blank" class="m-cyan">NST Pune</a>.<br>
+Still early in my journey — mostly learning Python, getting comfortable with the terminal, and building small projects to practice.
 `,
     skills: () => `
 <span class="m-cyan">=== WHAT I USE ===</span><br>
-1. <strong class="text-white">Python 3</strong>   : [██████████░░░░░░░░] Learning OOP, NumPy, Pandas<br>
-2. <strong class="text-white">Unix CLI</strong>   : [█████████░░░░░░░░░] Bash, Zsh, Neovim, tmux<br>
-3. <strong class="text-white">Git/GitHub</strong> : [███████████░░░░░░░] Commits, branches, PRs<br>
-4. <strong class="text-white">AI & ML</strong>    : [█████░░░░░░░░░░░░░] Just getting started (Jupyter, OpenCV)
+1. Python 3   : [██████████░░░░░░░░] Learning OOP, NumPy, Pandas<br>
+2. Unix CLI   : [█████████░░░░░░░░░] Bash, Zsh, Neovim, tmux<br>
+3. Git/GitHub : [███████████░░░░░░░] Commits, branches, PRs<br>
+4. AI &amp; ML    : [█████░░░░░░░░░░░░░] Just getting started (Jupyter, OpenCV)
 `,
     'python --version': () => `Python 3.12.4`,
     python: () => `
 Python 3.12.4 (main)<br>
-Type "help", "copyright", "credits" or "license" for more info.<br>
 >>> <span class="c-var">name</span> = <span class="c-str">"Nitesh Kumar"</span><br>
 >>> <span class="c-var">learning</span> = [<span class="c-str">"Python"</span>, <span class="c-str">"Git"</span>, <span class="c-str">"AI/ML"</span>]<br>
 >>> <span class="c-func">print</span>(<span class="c-str">f"Hey, I'm {name}"</span>)<br>
@@ -282,93 +468,64 @@ Type "help", "copyright", "credits" or "license" for more info.<br>
     'git status': () => `
 On branch <span class="m-cyan">main</span><br>
 Your branch is up to date with 'origin/main'.<br>
-<br>
 nothing to commit, working tree clean.
-`,
-    git: () => `
-git version 2.44.0<br>
-Using Git daily for college work and personal projects.
-`,
-    cli: () => `
-Setup: Zsh + Neovim + tmux.<br>
-Trying to do more from the keyboard and less with the mouse.
 `,
     projects: () => `
 <span class="m-cyan">=== PROJECTS ===</span><br>
 1. <strong>Number Guesser AI</strong> - Simple Python probability guessing script.<br>
-2. <strong>dotfiles</strong>          - My Zsh, Neovim & tmux config files.<br>
+2. <strong>dotfiles</strong>          - My Zsh, Neovim &amp; tmux config files.<br>
 3. <strong>Weather CLI</strong>       - Terminal weather fetcher using Python requests.<br>
-4. <strong>This Portfolio</strong>    - Hand-coded vanilla HTML, CSS & JS.<br>
-Type <strong class="term-cmd-highlight">contact</strong> if you want to collaborate!
+4. <strong>This Portfolio</strong>    - Hand-coded vanilla HTML, CSS, JS &amp; Three.js.
 `,
     contact: () => `
 <span class="m-cyan">=== CONTACT ===</span><br>
-• Email   : <a href="mailto:niteshh.kumar@icloud.com" class="glow-link">niteshh.kumar@icloud.com</a><br>
-• LinkedIn: <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" class="glow-link">linkedin.com/in/nitesh-kumar-nst</a><br>
-• College : Newton School of Technology (NST Pune)
-`,
-    matrix: () => `
-<span style="color: #00f5a0; font-family: monospace;">
-01001110 01001001 01010100 01000101 01010011 01001000<br>
-Wake up, Nitesh... time to study DSA. 🐇
-</span>
+• Email   : <a href="mailto:niteshh.kumar@icloud.com" class="m-cyan">niteshh.kumar@icloud.com</a><br>
+• LinkedIn: <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" class="m-cyan">linkedin.com/in/nitesh-kumar-nst</a><br>
+• GitHub  : <a href="https://github.com/nitteshx" target="_blank" class="m-cyan">github.com/nitteshx</a>
 `
   };
 
-  function executeCommand(rawCmd) {
-    const cmd = rawCmd.trim().toLowerCase();
+  function runCmd(raw) {
+    const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
 
-    // Echo command line
-    const cmdRow = document.createElement('div');
-    cmdRow.className = 'term-line';
-    cmdRow.innerHTML = `<span class="term-prompt">nitesh@nst:~$</span> <span class="term-cmd">${escapeHtml(rawCmd)}</span>`;
-    output.appendChild(cmdRow);
+    const line = document.createElement('div');
+    line.className = 'term-line';
+    line.innerHTML = `<span class="term-prompt">nitesh@nst:~$</span> <span class="term-cmd">${escapeHtml(raw)}</span>`;
+    output.appendChild(line);
 
-    // Process
     if (cmd === 'clear') {
       output.innerHTML = '';
     } else if (commands[cmd]) {
       const res = document.createElement('div');
       res.className = 'term-result';
-      res.innerHTML = typeof commands[cmd] === 'function' ? commands[cmd]() : commands[cmd];
+      res.innerHTML = commands[cmd]();
       output.appendChild(res);
     } else {
       const err = document.createElement('div');
       err.className = 'term-result';
-      err.innerHTML = `<span style="color: #f43f5e;">zsh: command not found: ${escapeHtml(rawCmd)}. Type <strong class="term-cmd-highlight">help</strong> for a list of valid commands.</span>`;
+      err.innerHTML = `<span style="color:#f87171;">zsh: command not found: ${escapeHtml(raw)}. Type <strong class="term-cmd-highlight">help</strong>.</span>`;
       output.appendChild(err);
     }
 
-    // Scroll to bottom
     output.scrollTop = output.scrollHeight;
     input.value = '';
   }
 
-  // Keyboard Enter
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      executeCommand(input.value);
-    }
+    if (e.key === 'Enter') runCmd(input.value);
   });
-
   submitBtn.addEventListener('click', () => {
-    executeCommand(input.value);
+    runCmd(input.value);
     input.focus();
   });
-
   clearBtn.addEventListener('click', () => {
     output.innerHTML = '';
   });
-
-  // Quick suggestions
   quickChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const cmd = chip.getAttribute('data-cmd');
-      if (cmd) {
-        input.value = cmd;
-        executeCommand(cmd);
-      }
+      if (cmd) runCmd(cmd);
     });
   });
 }
@@ -380,55 +537,38 @@ function escapeHtml(text) {
 }
 
 /* ===================================================================
-   5. EMAIL COPY & TOAST NOTIFICATION SYSTEM
+   7. COPY EMAIL & CONTACT FORM
    =================================================================== */
 function initEmailCopy() {
-  const copyButtons = document.querySelectorAll('.copy-email-btn');
-
-  copyButtons.forEach((btn) => {
+  document.querySelectorAll('.copy-email-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const email = btn.getAttribute('data-email') || 'niteshh.kumar@icloud.com';
-
       navigator.clipboard.writeText(email).then(
-        () => {
-          showToast(`Copied to clipboard: ${email}`, 'success');
-        },
-        () => {
-          // Fallback
-          window.location.href = `mailto:${email}`;
-        }
+        () => showToast(`Copied: ${email}`),
+        () => (window.location.href = `mailto:${email}`)
       );
     });
   });
 }
 
-function showToast(message, type = 'info') {
+function showToast(msg) {
   const container = document.getElementById('toast-container');
   if (!container) return;
-
   const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
-  toast.innerHTML = `<i data-lucide="check-circle" style="color: var(--cyan); width: 18px; height: 18px;"></i> <span>${message}</span>`;
-
+  toast.className = 'toast';
+  toast.textContent = `✓ ${msg}`;
   container.appendChild(toast);
-  if (window.lucide) window.lucide.createIcons();
-
   setTimeout(() => {
     toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    toast.style.transition = 'all 0.3s ease';
+    toast.style.transition = 'opacity 0.3s ease';
     setTimeout(() => toast.remove(), 300);
-  }, 3200);
+  }, 2800);
 }
 
-/* ===================================================================
-   6. CONTACT FORM DISPATCHER
-   =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('sender-name').value;
@@ -436,217 +576,8 @@ function initContactForm() {
     const msg = document.getElementById('sender-msg').value;
 
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`Hi Nitesh,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
-
+    const body = encodeURIComponent(`Hi Nitesh,\n\nName: ${name}\nEmail: ${email}\n\n${msg}`);
     window.location.href = `mailto:niteshh.kumar@icloud.com?subject=${subject}&body=${body}`;
-    showToast('Launching email client with pre-filled message...', 'success');
-  });
-}
-
-/* ===================================================================
-   7. CLICKABLE WORDS HANDLER
-   =================================================================== */
-function initClickableWords() {
-  const clickableWords = document.querySelectorAll('.clickable-word');
-  clickableWords.forEach((word) => {
-    word.addEventListener('click', () => {
-      const link = word.getAttribute('data-link');
-      if (link) {
-        window.open(link, '_blank', 'noopener,noreferrer');
-      }
-    });
-  });
-}
-
-/* ===================================================================
-   8. NAVIGATION & SMOOTH SCROLL (Navbar Links & Mobile Drawer)
-   =================================================================== */
-function initNavigation() {
-  const navLinksContainer = document.querySelector('.nav-links');
-  const mobileToggle = document.getElementById('mobile-toggle');
-
-  // Mobile menu toggle
-  if (mobileToggle && navLinksContainer) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navLinksContainer.classList.toggle('active');
-      mobileToggle.innerHTML = isOpen
-        ? '<i data-lucide="x"></i>'
-        : '<i data-lucide="menu"></i>';
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!navLinksContainer.contains(e.target) && !mobileToggle.contains(e.target)) {
-        if (navLinksContainer.classList.contains('active')) {
-          navLinksContainer.classList.remove('active');
-          mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
-          if (window.lucide) window.lucide.createIcons();
-        }
-      }
-    });
-  }
-
-  // Smooth scroll for all hash links with fixed navbar offset
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-
-        // Close mobile menu if open
-        if (navLinksContainer && navLinksContainer.classList.contains('active')) {
-          navLinksContainer.classList.remove('active');
-          if (mobileToggle) {
-            mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
-            if (window.lucide) window.lucide.createIcons();
-          }
-        }
-
-        const navOffset = 85;
-        const targetPosition =
-          targetElement.getBoundingClientRect().top + window.pageYOffset - navOffset;
-
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
-
-        // Trigger cinematic landing pulse effect on targeted section
-        targetElement.classList.remove('section-landed');
-        void targetElement.offsetWidth; // Force CSS reflow
-        targetElement.classList.add('section-landed');
-        setTimeout(() => {
-          targetElement.classList.remove('section-landed');
-        }, 1600);
-
-        // Update URL hash cleanly
-        if (history.pushState) {
-          history.pushState(null, null, targetId);
-        }
-      }
-    });
-  });
-
-  // Active link highlight on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-links .nav-item');
-
-  window.addEventListener('scroll', () => {
-    const scrollPos = window.pageYOffset + 120;
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navItems.forEach((link) => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    });
-  });
-}
-
-/* ===================================================================
-   9. SCROLL-DRIVEN REVEAL, PROGRESS BAR & CARD SPOTLIGHT
-   =================================================================== */
-function initScrollAnimations() {
-  // Elements that reveal as user scrolls
-  const revealElements = document.querySelectorAll(
-    '.section-badge, .section-title, .section-subtitle, .bento-card, .terminal-window, .project-card, .ecosystem-cat-card, .contact-card-glass, .about-highlights, .hero-metrics'
-  );
-
-  revealElements.forEach((el) => {
-    el.classList.add('reveal-on-scroll');
-
-    // Subtle stagger on sibling cards
-    if (el.parentElement) {
-      const siblings = Array.from(el.parentElement.children).filter((c) =>
-        c.classList.contains('reveal-on-scroll')
-      );
-      const idx = siblings.indexOf(el);
-      if (idx > 0) {
-        el.style.transitionDelay = `${(idx * 0.1).toFixed(2)}s`;
-      }
-    }
-  });
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-        }
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
-    }
-  );
-
-  revealElements.forEach((el) => revealObserver.observe(el));
-
-  // Top Scroll Progress Line
-  const progressBar = document.getElementById('scroll-progress');
-  window.addEventListener(
-    'scroll',
-    () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0 && progressBar) {
-        const progress = (window.pageYOffset / totalHeight) * 100;
-        progressBar.style.width = `${progress}%`;
-      }
-    },
-    { passive: true }
-  );
-
-  // Dynamic Mouse Spotlight Illumination on Cards
-  const spotlightCards = document.querySelectorAll(
-    '.bento-card, .glass-3d-card, .terminal-window, .ecosystem-cat-card'
-  );
-  spotlightCards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-  });
-}
-
-/* ===================================================================
-   10. MAGNETIC PHYSICS MICRO-INTERACTIONS
-   =================================================================== */
-function initMagneticElements() {
-  const magnetics = document.querySelectorAll(
-    '.btn-primary, .btn-secondary, .btn-nav-cta, .quick-cmd, .brand-logo, .social-btn'
-  );
-
-  magnetics.forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-      btn.style.transition = 'transform 0.35s var(--ease-spring)';
-      setTimeout(() => {
-        btn.style.transition = '';
-      }, 350);
-    });
+    showToast('Opening your email client...');
   });
 }
