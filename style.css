@@ -1,6 +1,5 @@
 /* ===================================================================
    PORTFOLIO DESIGN SYSTEM — NITESH KUMAR
-   Aesthetics: Noomo Labs (Kinetic Typography) + Newly AI (3D Glassmorphism)
    Pure Vanilla CSS
    =================================================================== */
 
@@ -17,7 +16,7 @@
   --text-faint: #64748b;
   --text-white: #ffffff;
   
-  /* Luminous Accents (Newly AI / Noomo Labs) */
+  /* Luminous Accents */
   --cyan: #00f0ff;
   --cyan-glow: rgba(0, 240, 255, 0.35);
   --violet: #8b5cf6;
@@ -53,6 +52,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   font-size: 16px;
   background-color: var(--bg-dark);
 }
@@ -62,7 +62,7 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
@@ -82,6 +82,19 @@ body {
   background: var(--cyan);
 }
 
+/* Top Reading / Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--violet) 50%, var(--magenta) 100%);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
 /* Ambient Canvas Background */
 #ambient-canvas {
   position: fixed;
@@ -94,7 +107,7 @@ body {
   opacity: 0.8;
 }
 
-/* Glowing Ambient Orbs (Newly AI Style) */
+/* Glowing Ambient Orbs */
 .ambient-glow {
   position: fixed;
   border-radius: 50%;
@@ -175,60 +188,78 @@ a {
 }
 
 /* ===================================================================
-   FLOATING FROSTED GLASS NAVBAR (Newly AI)
+   FLOATING FROSTED GLASS NAVBAR
    =================================================================== */
 .navbar-wrapper {
   position: fixed;
-  top: 1.25rem;
+  top: 1.15rem;
   left: 0;
   right: 0;
   z-index: 100;
   display: flex;
   justify-content: center;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
 }
 
 .navbar {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1040px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.4rem;
-  background: rgba(12, 16, 26, 0.75);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  padding: 0.5rem 0.85rem 0.5rem 1.1rem;
+  background: rgba(10, 14, 24, 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.3s var(--ease-smooth);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 25px rgba(0, 240, 255, 0.04);
+  transition: all 0.35s var(--ease-smooth);
 }
 
 .navbar:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 
+    0 20px 45px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 35px rgba(0, 240, 255, 0.08);
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-weight: 800;
-  font-size: 1.15rem;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 1.05rem;
   letter-spacing: -0.02em;
 }
 
 .logo-symbol {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
-  border-radius: 8px;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000;
-  font-weight: 800;
-  font-size: 0.85rem;
-  box-shadow: 0 0 12px var(--cyan-glow);
+  color: #060810;
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: -0.04em;
+  box-shadow: 0 0 14px var(--cyan-glow);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.brand-logo:hover .logo-symbol {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .text-accent {
@@ -238,29 +269,48 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding: 0.25rem 0.4rem;
+  gap: 0.2rem;
 }
 
 .nav-item {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  transition: all 0.25s var(--ease-smooth);
 }
 
 .nav-item:hover {
-  color: var(--text-white);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-item.active {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.1);
+  font-weight: 600;
 }
 
 .nav-terminal-tag {
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(0, 240, 255, 0.12);
   color: var(--cyan);
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 240, 255, 0.2);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  font-weight: 600;
+}
+
+.nav-terminal-tag:hover {
+  background: rgba(0, 240, 255, 0.2);
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 12px var(--cyan-glow);
 }
 
 .pulse-dot {
@@ -287,18 +337,33 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: linear-gradient(135deg, var(--cyan), #38bdf8);
-  color: #050810;
-  padding: 0.45rem 1.1rem;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(139, 92, 246, 0.16) 100%);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  padding: 0.45rem 1.05rem;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.85rem;
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  font-size: 0.84rem;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
   transition: all 0.3s var(--ease-spring);
 }
+
+.btn-nav-cta i {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
 .btn-nav-cta:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.7);
+  background: linear-gradient(135deg, var(--cyan) 0%, #38bdf8 100%);
+  color: #060913;
+  border-color: var(--cyan);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.55);
+}
+
+.btn-nav-cta:hover i {
+  transform: translateX(2px);
 }
 
 .mobile-menu-btn {
@@ -311,7 +376,7 @@ a {
 }
 
 /* ===================================================================
-   HERO SECTION (Newly AI 3D Layout & Noomo Labs Kinetic Headline)
+   HERO SECTION
    =================================================================== */
 .hero-section {
   min-height: 100vh;
@@ -320,16 +385,22 @@ a {
   align-items: center;
   position: relative;
   z-index: 1;
+  scroll-margin-top: 5.5rem;
 }
 
 .hero-container {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: 3.5rem;
+  gap: 2.25rem;
+  width: 100%;
 }
 
-/* Status Pill (Newly AI) */
+.hero-content {
+  min-width: 0;
+}
+
+/* Status Pill */
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -365,14 +436,15 @@ a {
   text-shadow: 0 0 10px var(--cyan);
 }
 
-/* Noomo Labs Kinetic Headline */
+/* Kinetic Headline */
 .hero-headline {
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
-  line-height: 0.95;
+  font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+  line-height: 1.0;
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 1.75rem;
-  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.035em;
+  word-break: normal;
 }
 
 .headline-line {
@@ -509,15 +581,37 @@ a {
 }
 
 /* ===================================================================
-   HERO 3D CARD (Newly AI Holographic Perspective)
+   HERO 3D CARD
    =================================================================== */
 .hero-visual {
+  min-width: 0;
+  width: 100%;
+  max-width: 470px;
+  justify-self: end;
   perspective: 1200px;
 }
 
 .card-3d-wrapper {
   transform-style: preserve-3d;
-  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  width: 100%;
+  animation: heroCardFloat 7s ease-in-out infinite alternate;
+}
+
+.card-3d-wrapper:hover {
+  animation-play-state: paused;
+}
+
+@keyframes heroCardFloat {
+  0% {
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1200px) rotateX(2.5deg) rotateY(-3deg) translateY(-12px);
+  }
+  100% {
+    transform: perspective(1200px) rotateX(-2deg) rotateY(2.5deg) translateY(-4px);
+  }
 }
 
 .glass-3d-card {
@@ -526,10 +620,12 @@ a {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 28px;
-  padding: 1.75rem;
+  border-radius: 26px;
+  padding: 1.4rem;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .card-head {
@@ -578,13 +674,14 @@ a {
 /* Code Stream Inside Card */
 .code-stream {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.82rem;
+  line-height: 1.55;
   background: rgba(8, 10, 16, 0.85);
-  padding: 1.25rem;
+  padding: 1.1rem;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.04);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
 }
 
 .code-line {
@@ -600,7 +697,7 @@ a {
 .c-str { color: #fde047; }
 .c-comment { color: #64748b; font-style: italic; }
 
-/* Floating Holographic Chips (Newly AI 3D Floating Elements) */
+/* Floating Chips */
 .floating-chip {
   display: flex;
   align-items: center;
@@ -645,7 +742,7 @@ a {
 }
 
 /* ===================================================================
-   KINETIC MARQUEE STRIP (Noomo Labs Ticker)
+   KINETIC MARQUEE STRIP
    =================================================================== */
 .marquee-strip {
   width: 100%;
@@ -702,6 +799,52 @@ a {
   padding: 6.5rem 0;
   position: relative;
   z-index: 1;
+  scroll-margin-top: 5.5rem;
+  transition: background-color 0.6s ease;
+}
+
+/* Cinematic Section Landing Pulse (Triggered on navigation jump) */
+.section.section-landed {
+  animation: sectionLandPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sectionLandPulse {
+  0% {
+    background-color: transparent;
+  }
+  30% {
+    background-color: rgba(0, 240, 255, 0.04);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.section.section-landed .section-badge {
+  animation: badgePop 0.8s var(--ease-spring) forwards;
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); box-shadow: 0 0 25px var(--cyan-glow); }
+  100% { transform: scale(1); }
+}
+
+/* Scroll Reveal & Motion System */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(8px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
 }
 
 .section-badge {
@@ -737,7 +880,7 @@ a {
   margin-bottom: 3.5rem;
 }
 
-/* Bento Card Base (Newly AI) */
+/* Bento Card Base */
 .bento-card {
   background: var(--bg-card);
   backdrop-filter: var(--glass-blur);
@@ -759,6 +902,27 @@ a {
   right: 0;
   height: 1px;
   background: var(--glass-specular);
+}
+
+/* Mouse Spotlight illumination */
+.bento-card::after, .terminal-window::after {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -1000px);
+  left: var(--mouse-x, -1000px);
+  width: 450px;
+  height: 450px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 65%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  border-radius: 50%;
+}
+
+.bento-card:hover::after, .terminal-window:hover::after {
+  opacity: 1;
 }
 
 .bento-card:hover {
@@ -1198,7 +1362,7 @@ a {
 }
 
 /* ===================================================================
-   PROJECTS SECTION (Newly AI Bento Cards)
+   PROJECTS SECTION
    =================================================================== */
 .projects-grid {
   display: grid;
@@ -1311,7 +1475,7 @@ a {
 .m-cyan { color: var(--cyan); }
 
 /* ===================================================================
-   INTERACTIVE CLICKABLE WORDS & GLOSSARY (Requirement Fulfillment)
+   INTERACTIVE CLICKABLE WORDS & GLOSSARY
    =================================================================== */
 .clickable-word {
   cursor: pointer;
@@ -1335,68 +1499,212 @@ a {
   text-shadow: 0 0 12px var(--cyan);
 }
 
-.glossary-card {
-  padding: 2.5rem;
+/* ===================================================================
+   ECOSYSTEM DIRECTORY BENTO GRID
+   =================================================================== */
+.ecosystem-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
 }
 
-.glossary-chips-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-}
-
-.cloud-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.04);
+.ecosystem-cat-card {
+  padding: 1.85rem;
+  background: rgba(13, 17, 27, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--glass-border);
-  padding: 0.55rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-main);
-  transition: all 0.3s var(--ease-spring);
-}
-.cloud-pill:hover {
-  transform: translateY(-3px) scale(1.04);
-  color: #fff;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  border-radius: 24px;
+  transition: all 0.35s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
 }
 
-.cloud-pill i {
-  width: 16px;
-  height: 16px;
+.ecosystem-cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
 }
 
-.cloud-pill.glow-cyan:hover {
+.ecosystem-cat-card:hover {
+  border-color: rgba(0, 240, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 240, 255, 0.05);
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.cat-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cat-icon-badge i {
+  width: 20px;
+  height: 20px;
+}
+
+.cat-icon-badge.glow-cyan {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+}
+
+.cat-icon-badge.glow-pink {
+  color: var(--magenta);
+  background: rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.25);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.18);
+}
+
+.cat-icon-badge.glow-violet {
+  color: var(--violet);
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.18);
+}
+
+.cat-icon-badge.glow-emerald {
+  color: var(--emerald);
+  background: rgba(0, 245, 160, 0.1);
+  border: 1px solid rgba(0, 245, 160, 0.25);
+  box-shadow: 0 0 16px rgba(0, 245, 160, 0.18);
+}
+
+.cat-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: -0.01em;
+}
+
+.cat-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cat-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.tech-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 0.95rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+  text-decoration: none;
+  transition: all 0.25s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-tile:hover {
+  background: rgba(255, 255, 255, 0.07);
   border-color: var(--cyan);
-  box-shadow: 0 0 20px var(--cyan-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 240, 255, 0.12);
 }
-.cloud-pill.glow-violet:hover {
-  border-color: var(--violet);
-  box-shadow: 0 0 20px var(--violet-glow);
+
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
-.cloud-pill.glow-blue:hover {
-  border-color: #38bdf8;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+
+.tile-icon i {
+  width: 18px;
+  height: 18px;
 }
-.cloud-pill.glow-orange:hover {
-  border-color: #f97316;
-  box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+
+.python-color { color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.2); }
+.cli-color { color: var(--cyan); background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.2); }
+.git-color { color: #f97316; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.2); }
+.linux-color { color: #fbbf24; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.2); }
+.nvim-color { color: #34d399; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.2); }
+.tmux-color { color: #a78bfa; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.2); }
+.pytorch-color { color: #f43f5e; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.2); }
+.hf-color { color: #facc15; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.2); }
+.numpy-color { color: #60a5fa; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.2); }
+.pandas-color { color: #ec4899; background: rgba(236, 72, 153, 0.12); border: 1px solid rgba(236, 72, 153, 0.2); }
+.sklearn-color { color: #f59e0b; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.2); }
+.cv-color { color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.2); }
+.fastapi-color { color: #00f0ff; background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.2); }
+.github-color { color: #f1f5f9; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); }
+.onnx-color { color: #818cf8; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.2); }
+.rich-color { color: #fb7185; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.2); }
+.nst-color { color: var(--cyan); background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.2); }
+.linkedin-color { color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.2); }
+.email-color { color: #a855f7; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.2); }
+.term-color { color: var(--emerald); background: rgba(0, 245, 160, 0.12); border: 1px solid rgba(0, 245, 160, 0.2); }
+
+.tile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
 }
-.cloud-pill.glow-pink:hover {
-  border-color: var(--magenta);
-  box-shadow: 0 0 20px var(--magenta-glow);
+
+.tile-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.cloud-pill.glow-yellow:hover {
-  border-color: #eab308;
-  box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+
+.tile-desc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.tile-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--text-faint);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.tech-tile:hover .tile-arrow {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+  opacity: 1;
 }
 
 /* ===================================================================
-   CONTACT SECTION (Newly AI Glassmorphism Card + Direct Links)
+   CONTACT SECTION
    =================================================================== */
 .contact-box-wrapper {
   max-width: 920px;
@@ -1714,14 +2022,15 @@ a {
 /* ===================================================================
    RESPONSIVENESS (Mobile & Tablet)
    =================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .hero-container {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
   .hero-visual {
-    max-width: 600px;
+    max-width: 520px;
     margin: 0 auto;
+    justify-self: center;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -1732,14 +2041,68 @@ a {
   .contact-grid-links {
     grid-template-columns: 1fr;
   }
+  .ecosystem-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cat-tiles-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 1rem;
+    right: 1rem;
+    background: rgba(11, 14, 23, 0.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.25rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    z-index: 105;
+  }
+  .nav-links.active {
+    display: flex;
+    animation: menuSlideDown 0.25s var(--ease-spring) forwards;
+  }
+  .nav-links.active .nav-item {
+    font-size: 1rem;
+    width: 100%;
+    padding: 0.35rem 0;
   }
   .mobile-menu-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+  }
+  .mobile-menu-btn:hover {
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--cyan);
+  }
+  @keyframes menuSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
   .hero-section {
     padding-top: 7rem;

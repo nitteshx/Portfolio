@@ -1,6 +1,5 @@
 /**
  * Portfolio Interactive Scripts — Nitesh Kumar
- * Themes: Noomo Labs (Kinetic Typography) + Newly AI (3D Glassmorphism & Canvas)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,13 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lucide.createIcons();
   }
 
-  // 1. Ambient Neural / Wave Canvas Background (Cogniwave & Newly AI vibe)
+  // 1. Ambient Particle Canvas Background
   initAmbientCanvas();
 
-  // 2. Noomo Labs Style Text Scramble Effect
+  // 2. Text Scramble Effect
   initTextScramble();
 
-  // 3. 3D Card Perspective Tilt Effect (Newly AI)
+  // 3. 3D Card Perspective Tilt Effect
   init3DTilt();
 
   // 4. Interactive CLI Terminal Playground
@@ -29,10 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 7. Clickable Words Handler
   initClickableWords();
+
+  // 8. Navigation & Smooth Scroll (Desktop & Mobile)
+  initNavigation();
+
+  // 9. Scroll-Driven Reveal & Landing Effects
+  initScrollAnimations();
+
+  // 10. Magnetic Physics Elements
+  initMagneticElements();
 });
 
 /* ===================================================================
-   1. AMBIENT NEURAL CANVAS (Newly AI / Cogniwave)
+   1. AMBIENT PARTICLE CANVAS
    =================================================================== */
 function initAmbientCanvas() {
   const canvas = document.getElementById('ambient-canvas');
@@ -127,7 +135,7 @@ function initAmbientCanvas() {
 }
 
 /* ===================================================================
-   2. NOOMO LABS KINETIC TEXT SCRAMBLER / DECODER EFFECT
+   2. KINETIC TEXT SCRAMBLER / DECODER EFFECT
    =================================================================== */
 function initTextScramble() {
   const chars = 'ABCDEF0123456789!<>-_\\/[]{}—=+*^?#________';
@@ -171,7 +179,7 @@ function initTextScramble() {
 }
 
 /* ===================================================================
-   3. 3D CARD PERSPECTIVE TILT (Newly AI)
+   3. 3D CARD PERSPECTIVE TILT
    =================================================================== */
 function init3DTilt() {
   const tiltCard = document.getElementById('hero-3d-card');
@@ -232,74 +240,69 @@ function initInteractiveTerminal() {
 
   const commands = {
     help: () => `
-<span class="term-greeting">Available Interactive Commands:</span><br>
-  • <strong class="term-cmd-highlight">whoami</strong>       : Print developer identity & summary<br>
-  • <strong class="term-cmd-highlight">about</strong>        : Academic background & NST Pune journey<br>
-  • <strong class="term-cmd-highlight">skills</strong>       : Deep breakdown of Git, CLI, Python & AI/ML<br>
-  • <strong class="term-cmd-highlight">python</strong>       : Launch Python 3.12 environment information<br>
-  • <strong class="term-cmd-highlight">git status</strong>   : Inspect current git repo status & branches<br>
-  • <strong class="term-cmd-highlight">cli</strong>          : Terminal philosophy and tooling setup<br>
-  • <strong class="term-cmd-highlight">projects</strong>     : List featured projects and direct repositories<br>
-  • <strong class="term-cmd-highlight">contact</strong>      : Direct email and LinkedIn connection links<br>
-  • <strong class="term-cmd-highlight">matrix</strong>       : Digital neural rain visualizer<br>
-  • <strong class="term-cmd-highlight">clear</strong>        : Clear terminal output screen
+<span class="term-greeting">Available Commands:</span><br>
+  • <strong class="term-cmd-highlight">whoami</strong>       : Quick intro<br>
+  • <strong class="term-cmd-highlight">about</strong>        : College & what I'm studying<br>
+  • <strong class="term-cmd-highlight">skills</strong>       : Tools & languages I use<br>
+  • <strong class="term-cmd-highlight">python</strong>       : Check Python setup<br>
+  • <strong class="term-cmd-highlight">git status</strong>   : Check portfolio git status<br>
+  • <strong class="term-cmd-highlight">cli</strong>          : My terminal setup<br>
+  • <strong class="term-cmd-highlight">projects</strong>     : Small projects I'm working on<br>
+  • <strong class="term-cmd-highlight">contact</strong>      : Email and LinkedIn<br>
+  • <strong class="term-cmd-highlight">matrix</strong>       : Just for fun<br>
+  • <strong class="term-cmd-highlight">clear</strong>        : Clear screen
 `,
     whoami: () => `
-Nitesh Kumar — CSE (AI & ML) Student & Software Engineer<br>
+Nitesh Kumar — 1st Year CSE (AI & ML) Student<br>
 College  : Newton School of Technology (NST), Pune (Batch of 2026)<br>
-Focus    : Python Architecture, Unix/CLI Tooling, Git Versioning, Neural Networks<br>
+Learning : Python, Terminal/CLI, Git, and ML basics<br>
 Location : Pune, India
 `,
     about: () => `
-<span class="m-cyan">=== ABOUT NITESH KUMAR ===</span><br>
+<span class="m-cyan">=== ABOUT NITESH ===</span><br>
 Started B.Tech in CSE (AI & ML) in 2026 at <a href="https://www.newtonschool.co/" target="_blank" class="glow-link">NST Pune</a>.<br>
-Passionate about software craftsmanship, clean terminal architectures, and artificial intelligence.<br>
-Belief: "Code should be as elegant in the terminal as it is in production."
+Still early in my journey, mostly learning Python, getting comfortable with the terminal, and building small projects to practice.
 `,
     skills: () => `
-<span class="m-cyan">=== TECHNICAL SCALE & PROFICIENCY ===</span><br>
-1. <strong class="text-white">Python 3.x</strong> : [████████████████░░] 92% (OOP, PyTorch, NumPy, Pandas, FastAPI)<br>
-2. <strong class="text-white">Unix CLI</strong>   : [██████████████░░░░] 88% (Bash, Zsh, Neovim, tmux, Linux pipes)<br>
-3. <strong class="text-white">Git/GitHub</strong> : [████████████████░░] 90% (Interactive rebase, branching, CI/CD)<br>
-4. <strong class="text-white">AI & ML</strong>    : [█████████████░░░░░] 85% (Transformers, Neural Nets, OpenCV)
+<span class="m-cyan">=== WHAT I USE ===</span><br>
+1. <strong class="text-white">Python 3</strong>   : [██████████░░░░░░░░] Learning OOP, NumPy, Pandas<br>
+2. <strong class="text-white">Unix CLI</strong>   : [█████████░░░░░░░░░] Bash, Zsh, Neovim, tmux<br>
+3. <strong class="text-white">Git/GitHub</strong> : [███████████░░░░░░░] Commits, branches, PRs<br>
+4. <strong class="text-white">AI & ML</strong>    : [█████░░░░░░░░░░░░░] Just getting started (Jupyter, OpenCV)
 `,
-    'python --version': () => `Python 3.12.4 (main, AI & Systems Edition, NST Pune Core)`,
+    'python --version': () => `Python 3.12.4`,
     python: () => `
-Python 3.12.4 (default, 2026)<br>
-[GCC Apple LLVM 15.0] on darwin<br>
+Python 3.12.4 (main)<br>
 Type "help", "copyright", "credits" or "license" for more info.<br>
->>> <span class="c-keyword">import</span> torch, nst_pune<br>
->>> engineer = nst_pune.Engineer(<span class="c-str">"Nitesh Kumar"</span>)<br>
->>> engineer.status()<br>
-<span class="m-success">'Ready to innovate with AI & CLI'</span>
+>>> <span class="c-var">name</span> = <span class="c-str">"Nitesh Kumar"</span><br>
+>>> <span class="c-var">learning</span> = [<span class="c-str">"Python"</span>, <span class="c-str">"Git"</span>, <span class="c-str">"AI/ML"</span>]<br>
+>>> <span class="c-func">print</span>(<span class="c-str">f"Hey, I'm {name}"</span>)<br>
+<span class="m-success">Hey, I'm Nitesh Kumar</span>
 `,
     'git status': () => `
 On branch <span class="m-cyan">main</span><br>
 Your branch is up to date with 'origin/main'.<br>
-Changes committed:<br>
-  <span class="m-success">✓ modified: nitesh_portfolio.html</span><br>
-  <span class="m-success">✓ modified: style.css (Noomo Labs + Newly AI theme)</span><br>
-  <span class="m-success">✓ modified: script.js (Interactive terminal & 3D tilt)</span><br>
+<br>
 nothing to commit, working tree clean.
 `,
     git: () => `
-Git version 2.44.0<br>
-Scale: Advanced git workflows, atomic commits, conventional commit discipline.
+git version 2.44.0<br>
+Using Git daily for college work and personal projects.
 `,
     cli: () => `
-Terminal Stack: Zsh + Starship prompt + Neovim + tmux + fzf.<br>
-Philosophy: The command-line is the most direct interface to system scale.
+Setup: Zsh + Neovim + tmux.<br>
+Trying to do more from the keyboard and less with the mouse.
 `,
     projects: () => `
-<span class="m-cyan">=== FEATURED PROJECTS ===</span><br>
-1. <strong>CogniFlow Agent</strong>   - Autonomous multi-agent pipeline with Python & vector search.<br>
-2. <strong>GitPulse CLI</strong>     - High-velocity terminal Git repository analyzer.<br>
-3. <strong>NeuroVision Edge</strong>  - Real-time computer vision inference engine.<br>
-4. <strong>TermFlow Shell</strong>    - Custom Unix terminal productivity orchestrator.<br>
-Type <strong class="term-cmd-highlight">contact</strong> to collaborate on any of these.
+<span class="m-cyan">=== PROJECTS ===</span><br>
+1. <strong>Number Guesser AI</strong> - Simple Python probability guessing script.<br>
+2. <strong>dotfiles</strong>          - My Zsh, Neovim & tmux config files.<br>
+3. <strong>Weather CLI</strong>       - Terminal weather fetcher using Python requests.<br>
+4. <strong>This Portfolio</strong>    - Hand-coded vanilla HTML, CSS & JS.<br>
+Type <strong class="term-cmd-highlight">contact</strong> if you want to collaborate!
 `,
     contact: () => `
-<span class="m-cyan">=== CONTACT INFORMATION ===</span><br>
+<span class="m-cyan">=== CONTACT ===</span><br>
 • Email   : <a href="mailto:niteshh.kumar@icloud.com" class="glow-link">niteshh.kumar@icloud.com</a><br>
 • LinkedIn: <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" class="glow-link">linkedin.com/in/nitesh-kumar-nst</a><br>
 • College : Newton School of Technology (NST Pune)
@@ -307,8 +310,7 @@ Type <strong class="term-cmd-highlight">contact</strong> to collaborate on any o
     matrix: () => `
 <span style="color: #00f5a0; font-family: monospace;">
 01001110 01001001 01010100 01000101 01010011 01001000<br>
-Wake up, engineer... The terminal has you.<br>
-Follow the white rabbit to NST Pune AI labs. 🐇
+Wake up, Nitesh... time to study DSA. 🐇
 </span>
 `
   };
@@ -452,6 +454,199 @@ function initClickableWords() {
       if (link) {
         window.open(link, '_blank', 'noopener,noreferrer');
       }
+    });
+  });
+}
+
+/* ===================================================================
+   8. NAVIGATION & SMOOTH SCROLL (Navbar Links & Mobile Drawer)
+   =================================================================== */
+function initNavigation() {
+  const navLinksContainer = document.querySelector('.nav-links');
+  const mobileToggle = document.getElementById('mobile-toggle');
+
+  // Mobile menu toggle
+  if (mobileToggle && navLinksContainer) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinksContainer.classList.toggle('active');
+      mobileToggle.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navLinksContainer.contains(e.target) && !mobileToggle.contains(e.target)) {
+        if (navLinksContainer.classList.contains('active')) {
+          navLinksContainer.classList.remove('active');
+          mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+    });
+  }
+
+  // Smooth scroll for all hash links with fixed navbar offset
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+
+        // Close mobile menu if open
+        if (navLinksContainer && navLinksContainer.classList.contains('active')) {
+          navLinksContainer.classList.remove('active');
+          if (mobileToggle) {
+            mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }
+
+        const navOffset = 85;
+        const targetPosition =
+          targetElement.getBoundingClientRect().top + window.pageYOffset - navOffset;
+
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+
+        // Trigger cinematic landing pulse effect on targeted section
+        targetElement.classList.remove('section-landed');
+        void targetElement.offsetWidth; // Force CSS reflow
+        targetElement.classList.add('section-landed');
+        setTimeout(() => {
+          targetElement.classList.remove('section-landed');
+        }, 1600);
+
+        // Update URL hash cleanly
+        if (history.pushState) {
+          history.pushState(null, null, targetId);
+        }
+      }
+    });
+  });
+
+  // Active link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-links .nav-item');
+
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.pageYOffset + 120;
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navItems.forEach((link) => {
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+    });
+  });
+}
+
+/* ===================================================================
+   9. SCROLL-DRIVEN REVEAL, PROGRESS BAR & CARD SPOTLIGHT
+   =================================================================== */
+function initScrollAnimations() {
+  // Elements that reveal as user scrolls
+  const revealElements = document.querySelectorAll(
+    '.section-badge, .section-title, .section-subtitle, .bento-card, .terminal-window, .project-card, .ecosystem-cat-card, .contact-card-glass, .about-highlights, .hero-metrics'
+  );
+
+  revealElements.forEach((el) => {
+    el.classList.add('reveal-on-scroll');
+
+    // Subtle stagger on sibling cards
+    if (el.parentElement) {
+      const siblings = Array.from(el.parentElement.children).filter((c) =>
+        c.classList.contains('reveal-on-scroll')
+      );
+      const idx = siblings.indexOf(el);
+      if (idx > 0) {
+        el.style.transitionDelay = `${(idx * 0.1).toFixed(2)}s`;
+      }
+    }
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    },
+    {
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
+    }
+  );
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+
+  // Top Scroll Progress Line
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener(
+    'scroll',
+    () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0 && progressBar) {
+        const progress = (window.pageYOffset / totalHeight) * 100;
+        progressBar.style.width = `${progress}%`;
+      }
+    },
+    { passive: true }
+  );
+
+  // Dynamic Mouse Spotlight Illumination on Cards
+  const spotlightCards = document.querySelectorAll(
+    '.bento-card, .glass-3d-card, .terminal-window, .ecosystem-cat-card'
+  );
+  spotlightCards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+}
+
+/* ===================================================================
+   10. MAGNETIC PHYSICS MICRO-INTERACTIONS
+   =================================================================== */
+function initMagneticElements() {
+  const magnetics = document.querySelectorAll(
+    '.btn-primary, .btn-secondary, .btn-nav-cta, .quick-cmd, .brand-logo, .social-btn'
+  );
+
+  magnetics.forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+      btn.style.transition = 'transform 0.35s var(--ease-spring)';
+      setTimeout(() => {
+        btn.style.transition = '';
+      }, 350);
     });
   });
 }

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nitesh Kumar | AI & ML Engineer | CSE @ NST Pune</title>
-  <meta name="description" content="Portfolio of Nitesh Kumar — CSE (AI & ML) student at NST Pune, Python engineer, CLI & Git craftsman building next-generation intelligent systems.">
-  <meta name="keywords" content="Nitesh Kumar, AI, ML, Python, CLI, Git, NST Pune, Newton School of Technology, Portfolio, Software Engineer">
+  <title>Nitesh Kumar — CSE (AI & ML) @ NST Pune</title>
+  <meta name="description" content="Nitesh Kumar — first-year CSE (AI & ML) student at Newton School of Technology, Pune. Learning Python, Git, and building things from the terminal.">
+  <meta name="keywords" content="Nitesh Kumar, NST Pune, Python, Git, CLI, AI, ML, student portfolio">
   <meta name="author" content="Nitesh Kumar">
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
   
-  <!-- Premium Fonts: Syne (Noomo Labs style bold grotesque display) + Space Grotesk + JetBrains Mono (CLI) -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
@@ -23,18 +23,21 @@
 </head>
 <body class="dark-theme">
 
-  <!-- Ambient Glowing Background Canvas (Newly AI / Cogniwave Style) -->
+  <!-- Top Reading / Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <!-- Background Canvas -->
   <canvas id="ambient-canvas"></canvas>
   <div class="ambient-glow glow-cyan"></div>
   <div class="ambient-glow glow-purple"></div>
   <div class="ambient-glow glow-blue"></div>
 
-  <!-- Interactive Floating Glass Navbar -->
+  <!-- Navbar -->
   <header class="navbar-wrapper">
     <nav class="navbar" id="navbar">
       <a href="#hero" class="brand-logo" aria-label="Home">
         <span class="logo-symbol">NK</span>
-        <span class="logo-text">nitesh<span class="text-accent">.ai</span></span>
+        <span class="logo-text">nitesh<span class="text-accent">.dev</span></span>
       </a>
 
       <div class="nav-links">
@@ -59,30 +62,29 @@
   </header>
 
   <main>
-    <!-- HERO SECTION (Newly AI 3D Layout + Noomo Labs Kinetic Headline) -->
+    <!-- HERO -->
     <section id="hero" class="hero-section">
       <div class="container hero-container">
         
         <div class="hero-content">
-          <!-- Newly AI style pill badge with pulsing status -->
+          <!-- Status badge -->
           <div class="status-pill" data-scramble="true">
             <span class="status-indicator"></span>
             <span class="status-text">B.Tech CSE (AI & ML) • <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="link-inline glow-link">NST Pune '26</a></span>
             <span class="pill-sparkle">✨</span>
           </div>
 
-          <!-- Noomo Labs Bold Oversized Kinetic Typography -->
           <h1 class="hero-headline">
-            <span class="headline-line">ENGINEERING</span>
-            <span class="headline-line gradient-text scramble-hover" data-original="INTELLIGENCE">INTELLIGENCE</span>
+            <span class="headline-line">I BUILD</span>
+            <span class="headline-line gradient-text scramble-hover" data-original="STUFF">STUFF</span>
             <span class="headline-line flex-line">
-              <span>THROUGH</span>
-              <span class="cli-badge scramble-hover" data-original="CODE & CLI">CODE & CLI</span>
+              <span>WITH</span>
+              <span class="cli-badge scramble-hover" data-original="CODE">CODE</span>
             </span>
           </h1>
 
           <p class="hero-subtext">
-            Hi, I'm <strong class="text-white clickable-word" data-link="https://www.linkedin.com/in/nitesh-kumar-nst/" title="View LinkedIn Profile">Nitesh Kumar</strong> — an AI & Machine Learning engineer starting my journey at <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Newton School of Technology, Pune">NST Pune</a>. Specializing in high-performance <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Python Language & Ecosystem">Python</a>, robust <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Version Control & Collaboration">Git</a> architectures, and sleek terminal <a href="#terminal" class="clickable-term" data-tooltip="Command Line Interface">CLI</a> tooling.
+            Hey, I'm <strong class="text-white clickable-word" data-link="https://www.linkedin.com/in/nitesh-kumar-nst/" title="View LinkedIn Profile">Nitesh Kumar</strong> — a first-year CSE student at <a href="#about" class="clickable-term" data-tooltip="Education at NST Pune">NST Pune</a>, studying AI & ML. I mostly write <a href="#skills" class="clickable-term" data-tooltip="Python stuff">Python</a>, push things to <a href="#skills" class="clickable-term" data-tooltip="Git stuff">Git</a>, and live in the <a href="#terminal" class="clickable-term" data-tooltip="Terminal">terminal</a>. Currently learning, breaking, and fixing things.
           </p>
 
           <div class="hero-cta-group">
@@ -100,77 +102,71 @@
             </button>
           </div>
 
-          <!-- Quick interactive stats / pills -->
           <div class="hero-metrics">
             <div class="metric-item">
               <span class="metric-num scramble-hover" data-original="2026">2026</span>
-              <span class="metric-label">NST Pune Cohort</span>
+              <span class="metric-label">NST Pune Batch</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-item">
-              <span class="metric-num">3+</span>
-              <span class="metric-label">Core Stacks (Git/CLI/Python)</span>
+              <span class="metric-num">1st</span>
+              <span class="metric-label">Year B.Tech CSE</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-item">
-              <span class="metric-num">100%</span>
-              <span class="metric-label">Open Source & AI Focus</span>
+              <span class="metric-num">AI&ML</span>
+              <span class="metric-label">Specialization</span>
             </div>
           </div>
         </div>
 
-        <!-- HERO 3D INTERACTIVE CARD (Newly AI Style 3D floating perspective) -->
+        <!-- HERO CODE CARD -->
         <div class="hero-visual">
           <div class="card-3d-wrapper" id="hero-3d-card">
             <div class="glass-3d-card">
-              <!-- Header bar of the holographic card -->
               <div class="card-head">
                 <div class="traffic-lights">
                   <span class="dot red"></span>
                   <span class="dot yellow"></span>
                   <span class="dot green"></span>
                 </div>
-                <div class="card-title-pill">nitesh_kumar_core.py</div>
+                <div class="card-title-pill">hello.py</div>
                 <div class="card-status-badge">ONLINE</div>
               </div>
 
-              <!-- Visual code & neural pulse inside card -->
               <div class="card-body">
                 <div class="code-stream">
-                  <p class="code-line"><span class="c-keyword">import</span> <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="c-module clickable-term" data-tooltip="Deep Learning Framework">torch</a></p>
-                  <p class="code-line"><span class="c-keyword">from</span> <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="c-module clickable-term" data-tooltip="NST Pune AI Labs">nst_pune</a> <span class="c-keyword">import</span> <span class="c-var">AIMLEngineer</span></p>
-                  <p class="code-line mt-sm"><span class="c-comment"># Initializing developer profile</span></p>
-                  <p class="code-line">nitesh = <span class="c-func">AIMLEngineer</span>(</p>
-                  <p class="code-line indent">name=<span class="c-str">"Nitesh Kumar"</span>,</p>
-                  <p class="code-line indent">institute=<span class="c-str">"NST Pune (2026)"</span>,</p>
-                  <p class="code-line indent">passions=[<span class="c-str">"AI & ML"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"CLI"</span>, <span class="c-str">"Git"</span>],</p>
-                  <p class="code-line indent">email=<a href="mailto:niteshh.kumar@icloud.com" class="c-str clickable-term" data-tooltip="Click to compose email">"niteshh.kumar@icloud.com"</a></p>
-                  <p class="code-line">)</p>
-                  <p class="code-line mt-sm"><span class="c-var">nitesh</span>.<span class="c-func">build_future</span>(scale=<span class="c-str">"high"</span>)</p>
+                  <p class="code-line"><span class="c-comment"># who am i?</span></p>
+                  <p class="code-line"><span class="c-var">name</span> = <span class="c-str">"Nitesh Kumar"</span></p>
+                  <p class="code-line"><span class="c-var">college</span> = <span class="c-str">"NST Pune"</span></p>
+                  <p class="code-line"><span class="c-var">year</span> = <span class="c-str">"1st year, 2026 batch"</span></p>
+                  <p class="code-line"><span class="c-var">branch</span> = <span class="c-str">"CSE (AI & ML)"</span></p>
+                  <p class="code-line mt-sm"><span class="c-var">tools</span> = [<span class="c-str">"python"</span>, <span class="c-str">"git"</span>, <span class="c-str">"terminal"</span>]</p>
+                  <p class="code-line"><span class="c-var">email</span> = <a href="mailto:niteshh.kumar@icloud.com" class="c-str clickable-term" data-tooltip="Click to compose email">"niteshh.kumar@icloud.com"</a></p>
+                  <p class="code-line mt-sm"><span class="c-func">print</span>(<span class="c-str">"let's build something cool"</span>)</p>
                 </div>
 
-                <!-- Floating Holographic Feature Chips (Newly AI 3D floating badges) -->
                 <div class="floating-chip chip-1">
                   <i data-lucide="git-branch" class="chip-icon text-cyan"></i>
                   <div>
-                    <span class="chip-title">Git & Version Control</span>
-                    <span class="chip-sub">Production CI/CD Workflows</span>
+                    <span class="chip-title">Git & GitHub</span>
+                    <span class="chip-sub">Commits, branches, PRs</span>
                   </div>
                 </div>
 
                 <div class="floating-chip chip-2">
                   <i data-lucide="terminal" class="chip-icon text-violet"></i>
                   <div>
-                    <span class="chip-title">Unix / CLI Powerhouse</span>
-                    <span class="chip-sub">Automations & Scripting</span>
+                    <span class="chip-title">Terminal / CLI</span>
+                    <span class="chip-sub">Bash, Zsh, shell scripts</span>
                   </div>
                 </div>
 
                 <div class="floating-chip chip-3">
                   <i data-lucide="cpu" class="chip-icon text-emerald"></i>
                   <div>
-                    <span class="chip-title">Python • AI & ML</span>
-                    <span class="chip-sub">CSE @ NST Pune</span>
+                    <span class="chip-title">Python + AI/ML</span>
+                    <span class="chip-sub">Learning @ NST Pune</span>
                   </div>
                 </div>
               </div>
@@ -186,40 +182,40 @@
       </div>
     </section>
 
-    <!-- KINETIC MARQUEE BANNER (Noomo Labs Style Fast Ticker) -->
+    <!-- MARQUEE BANNER -->
     <div class="marquee-strip">
       <div class="marquee-track">
         <div class="marquee-item"><span>PYTHON DEVELOPER</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>CSE (AI & ML)</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>NST PUNE '26</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>CLI ARCHITECTURE</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>GIT VERSIONING</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>CLI TOOLS</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>GIT WORKFLOWS</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>NEURAL NETWORKS</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>ALGORITHMIC THINKING</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>PROBLEM SOLVING</span> <i data-lucide="sparkle"></i></div>
         <!-- Duplicate for infinite loop -->
         <div class="marquee-item"><span>PYTHON DEVELOPER</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>CSE (AI & ML)</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>NST PUNE '26</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>CLI ARCHITECTURE</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>GIT VERSIONING</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>CLI TOOLS</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>GIT WORKFLOWS</span> <i data-lucide="sparkle"></i></div>
         <div class="marquee-item"><span>NEURAL NETWORKS</span> <i data-lucide="sparkle"></i></div>
-        <div class="marquee-item"><span>ALGORITHMIC THINKING</span> <i data-lucide="sparkle"></i></div>
+        <div class="marquee-item"><span>PROBLEM SOLVING</span> <i data-lucide="sparkle"></i></div>
       </div>
     </div>
 
-    <!-- ABOUT SECTION (Academic & Engineering Foundation) -->
+    <!-- ABOUT SECTION -->
     <section id="about" class="section about-section">
       <div class="container">
         <div class="section-badge">
           <i data-lucide="user-check"></i>
-          <span>BIOGRAPHY & BACKGROUND</span>
+          <span>ABOUT ME</span>
         </div>
         
         <h2 class="section-title">
-          Driven by Curiosity, <span class="gradient-text">Engineered for Scale</span>
+          A Bit About <span class="gradient-text">Who I Am</span>
         </h2>
         <p class="section-subtitle">
-          From crafting CLI automation scripts to mastering deep learning algorithms at NST Pune.
+          First-year student, figuring things out one commit at a time.
         </p>
 
         <div class="about-grid">
@@ -228,12 +224,12 @@
             <div class="card-icon-box">
               <i data-lucide="graduation-cap"></i>
             </div>
-            <h3>Education & Ambition</h3>
+            <h3>Education</h3>
             <p>
-              I am pursuing my <strong>B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence & Machine Learning (CSE AI & ML)</strong> at <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="link-inline glow-link">Newton School of Technology (NST), Pune</a>, having started my engineering in <strong>2026</strong>.
+              I'm doing my <strong>B.Tech in CSE with AI & ML specialization</strong> from <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="link-inline glow-link">Newton School of Technology (NST), Pune</a>. Started in <strong>2026</strong>, so yeah — I'm pretty new to all of this.
             </p>
             <p>
-              My philosophy combines rigorous theoretical computer science with pragmatic hands-on software craft. I believe true engineering power lies at the intersection of <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Explore Python.org">Pythonic systems</a>, the raw speed of the <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Command Line Power">Terminal CLI</a>, and structured version management with <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="clickable-term" data-tooltip="Git Documentation">Git</a>.
+              Right now I'm learning the basics — data structures, Python OOP, how Git actually works under the hood, and trying to get comfortable with the terminal. I spend a lot of time in the shell because it feels faster once you get the hang of it.
             </p>
             
             <div class="about-highlights">
@@ -243,11 +239,11 @@
               </div>
               <div class="highlight-chip">
                 <i data-lucide="book-open" class="text-violet"></i>
-                <span>NST Pune — AI & ML Focus</span>
+                <span>NST Pune — CSE (AI & ML)</span>
               </div>
               <div class="highlight-chip">
                 <i data-lucide="award" class="text-emerald"></i>
-                <span>Class of 2026</span>
+                <span>Batch of 2026 (1st Year)</span>
               </div>
             </div>
           </div>
@@ -258,7 +254,7 @@
               <i data-lucide="send"></i>
             </div>
             <h3>Direct Contact</h3>
-            <p class="text-muted">Reach out directly for AI collaborations, engineering hackathons, or open-source projects.</p>
+            <p class="text-muted">Want to chat, collaborate on a project, or just say hi? Here's how you can reach me.</p>
             
             <div class="contact-pill-list">
               <a href="mailto:niteshh.kumar@icloud.com" class="contact-pill" title="Send email to Nitesh">
@@ -288,32 +284,32 @@
             </div>
           </div>
 
-          <!-- Bento 3: Tech Creed -->
+          <!-- Bento 3: What I'm Learning -->
           <div class="bento-card about-creed-card">
             <div class="card-icon-box">
               <i data-lucide="terminal-square"></i>
             </div>
-            <h3>Core Engineering Pillars</h3>
+            <h3>What I'm Learning</h3>
             <div class="pillars-list">
               <div class="pillar-row">
                 <div class="pillar-bullet text-cyan">01</div>
                 <div>
-                  <strong>Precision Command Line (CLI)</strong>
-                  <p class="text-muted">Mastering Unix pipes, automation flags, and terminal velocity to boost productivity.</p>
+                  <strong>Terminal & CLI</strong>
+                  <p class="text-muted">Getting comfortable with Bash, Zsh, pipes, and doing everything from the command line.</p>
                 </div>
               </div>
               <div class="pillar-row">
                 <div class="pillar-bullet text-violet">02</div>
                 <div>
-                  <strong>Version Integrity (Git)</strong>
-                  <p class="text-muted">Atomic commits, interactive rebases, branching models, and collaborative repo governance.</p>
+                  <strong>Git & Version Control</strong>
+                  <p class="text-muted">Learning proper commit practices, branching, merging, and how to collaborate on GitHub.</p>
                 </div>
               </div>
               <div class="pillar-row">
                 <div class="pillar-bullet text-emerald">03</div>
                 <div>
-                  <strong>Python & Intelligent Models</strong>
-                  <p class="text-muted">Writing idiomatic Python, building mathematical data pipelines, and deploying neural nets.</p>
+                  <strong>Python & AI Basics</strong>
+                  <p class="text-muted">Writing Python scripts, understanding OOP, and starting to explore NumPy and basic ML concepts.</p>
                 </div>
               </div>
             </div>
@@ -323,19 +319,19 @@
       </div>
     </section>
 
-    <!-- CORE SKILLS SECTION (Bento Grid: Git, CLI, Python, AI/ML) -->
+    <!-- SKILLS SECTION -->
     <section id="skills" class="section skills-section">
       <div class="container">
         <div class="section-badge">
           <i data-lucide="layers"></i>
-          <span>TECHNICAL SCALE & PROFICIENCY</span>
+          <span>SKILLS & TOOLS</span>
         </div>
         
         <h2 class="section-title">
-          Mastered Stacks: <span class="gradient-text">Git, CLI & Python</span>
+          Things I <span class="gradient-text">Work With</span>
         </h2>
         <p class="section-subtitle">
-          Every tool is an extension of thought. Click on any skill card or keyword to inspect documentation and live applications.
+          Still learning, but these are the tools and languages I use daily. Click any tag to check out the docs.
         </p>
 
         <div class="skills-bento-grid">
@@ -347,128 +343,122 @@
                 <i data-lucide="code-2"></i>
               </div>
               <div class="skill-meta">
-                <span class="skill-level">Primary Language</span>
+                <span class="skill-level">Main Language</span>
                 <h3><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="title-link">Python 3.x</a></h3>
               </div>
             </div>
             <p class="skill-desc">
-              Writing clean, modular, and performant Python. Building data structures, backend micro-services, algorithmic automation, and AI training pipelines.
+              My go-to language. I use it for pretty much everything — assignments, small scripts, data stuff. Currently learning OOP patterns and trying out libraries like NumPy and Pandas.
             </p>
             <div class="tags-container">
-              <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Core Python 3 Standard Library">Python OOP</a>
+              <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Python 3 Docs">Python OOP</a>
               <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Numerical Computing">NumPy</a>
-              <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Data Analysis & Manipulation">Pandas</a>
+              <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Data Analysis">Pandas</a>
               <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Deep Learning Framework">PyTorch</a>
-              <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="High-Performance Modern APIs">FastAPI</a>
-              <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Machine Learning in Python">Scikit-Learn</a>
+              <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Machine Learning">Scikit-Learn</a>
             </div>
             <div class="skill-progress-bar">
-              <div class="progress-fill fill-cyan" style="width: 92%;"></div>
+              <div class="progress-fill fill-cyan" style="width: 55%;"></div>
             </div>
-            <span class="progress-label">Scale: Advanced Engineering</span>
+            <span class="progress-label">Comfortable — still learning daily</span>
           </div>
 
-          <!-- SKILL 2: CLI (Command Line Interface) -->
+          <!-- SKILL 2: CLI -->
           <div class="bento-card skill-card" data-tilt="true">
             <div class="skill-header">
               <div class="skill-icon cli-glow">
                 <i data-lucide="terminal"></i>
               </div>
               <div class="skill-meta">
-                <span class="skill-level">System & Environment</span>
-                <h3><a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="title-link">Command Line (CLI)</a></h3>
+                <span class="skill-level">Daily Driver</span>
+                <h3><a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="title-link">Terminal / CLI</a></h3>
               </div>
             </div>
             <p class="skill-desc">
-              Operating inside terminal environments with high efficiency. Crafting shell scripts, process orchestration, piped commands, and custom dev-tools.
+              I prefer the terminal over GUIs for most things. File navigation, running scripts, managing packages — it's faster once you get used to it.
             </p>
             <div class="tags-container">
-              <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Bourne Again Shell">Bash Scripting</a>
-              <a href="https://www.zsh.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Z Shell & Custom Oh-My-Zsh">Zsh</a>
-              <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Linux Kernel & System Administration">Linux/Unix Utilities</a>
-              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Hyperextensible Vim-based text editor">Neovim / Vim</a>
+              <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Shell Scripting">Bash</a>
+              <a href="https://www.zsh.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Z Shell">Zsh</a>
+              <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Linux">Linux</a>
+              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Editor">Neovim</a>
               <a href="https://github.com/tmux/tmux" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Terminal Multiplexer">tmux</a>
-              <a href="https://www.ssh.com/academy/ssh" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Secure Shell Remote Sessions">SSH & Remote Ops</a>
             </div>
             <div class="skill-progress-bar">
-              <div class="progress-fill fill-violet" style="width: 88%;"></div>
+              <div class="progress-fill fill-violet" style="width: 50%;"></div>
             </div>
-            <span class="progress-label">Scale: Terminal Native</span>
+            <span class="progress-label">Getting faster every day</span>
           </div>
 
-          <!-- SKILL 3: GIT & VERSION CONTROL -->
+          <!-- SKILL 3: GIT -->
           <div class="bento-card skill-card" data-tilt="true">
             <div class="skill-header">
               <div class="skill-icon git-glow">
                 <i data-lucide="git-merge"></i>
               </div>
               <div class="skill-meta">
-                <span class="skill-level">Version Control & Collaboration</span>
+                <span class="skill-level">Version Control</span>
                 <h3><a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="title-link">Git & GitHub</a></h3>
               </div>
             </div>
             <p class="skill-desc">
-              Robust source code management. Atomic commit hygiene, interactive rebasing, merge conflict resolution, pull request reviews, and GitHub Actions CI/CD.
+              I use Git for all my projects. Can do the basics well — commits, branching, merging, pull requests. Still wrapping my head around rebasing and resolving complex merge conflicts.
             </p>
             <div class="tags-container">
-              <a href="https://git-scm.com/docs/git-branch" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Branch Management & Trunk Flow">Branching Strategies</a>
-              <a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Interactive Commit Cleanups">Interactive Rebase</a>
-              <a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Automated Workflows & Testing">GitHub Actions</a>
-              <a href="https://docs.github.com/en/pull-requests" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Code Review Protocols">PR Workflows</a>
-              <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Pre-commit and Pre-push Scripts">Git Hooks</a>
-              <a href="https://git-lfs.com/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Large File Storage for AI Weights">Git LFS</a>
+              <a href="https://git-scm.com/docs/git-branch" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Branching">Branches</a>
+              <a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Rebasing">Rebase</a>
+              <a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="CI/CD">GitHub Actions</a>
+              <a href="https://docs.github.com/en/pull-requests" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Code Review">Pull Requests</a>
             </div>
             <div class="skill-progress-bar">
-              <div class="progress-fill fill-emerald" style="width: 90%;"></div>
+              <div class="progress-fill fill-emerald" style="width: 60%;"></div>
             </div>
-            <span class="progress-label">Scale: Production Ready</span>
+            <span class="progress-label">Solid basics — exploring advanced workflows</span>
           </div>
 
-          <!-- SKILL 4: AI & MACHINE LEARNING -->
+          <!-- SKILL 4: AI & ML -->
           <div class="bento-card skill-card" data-tilt="true">
             <div class="skill-header">
               <div class="skill-icon ai-glow">
                 <i data-lucide="brain"></i>
               </div>
               <div class="skill-meta">
-                <span class="skill-level">Specialization (NST Pune)</span>
+                <span class="skill-level">Specialization (Learning)</span>
                 <h3><a href="https://en.wikipedia.org/wiki/Artificial_intelligence" target="_blank" rel="noopener noreferrer" class="title-link">AI & Machine Learning</a></h3>
               </div>
             </div>
             <p class="skill-desc">
-              Foundational and applied intelligence. Supervised & unsupervised learning, gradient descent mathematics, transformer architectures, and computer vision.
+              This is what I'm here for. Just started learning the foundations — linear algebra, probability, basic neural network concepts. Playing with datasets in Jupyter notebooks.
             </p>
             <div class="tags-container">
-              <a href="https://en.wikipedia.org/wiki/Neural_network" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Artificial Neural Networks">Deep Learning</a>
-              <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Transformers & Open Source Models">Hugging Face</a>
-              <a href="https://en.wikipedia.org/wiki/Natural_language_processing" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="NLP & Text Processing">NLP</a>
-              <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Open Source Computer Vision">Computer Vision</a>
-              <a href="https://en.wikipedia.org/wiki/Vector_database" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Embeddings & Semantic Search">Vector Embeddings</a>
-              <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Interactive Computational Notebooks">Jupyter Labs</a>
+              <a href="https://en.wikipedia.org/wiki/Neural_network" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Neural Networks">Neural Nets</a>
+              <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Models Hub">Hugging Face</a>
+              <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Computer Vision">OpenCV</a>
+              <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer" class="tech-tag" data-tooltip="Notebooks">Jupyter</a>
             </div>
             <div class="skill-progress-bar">
-              <div class="progress-fill fill-cyan" style="width: 85%;"></div>
+              <div class="progress-fill fill-cyan" style="width: 30%;"></div>
             </div>
-            <span class="progress-label">Scale: Active R&D</span>
+            <span class="progress-label">Just getting started — lots to learn</span>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE CLI TERMINAL PLAYGROUND (Highlighting CLI, Git, and Python) -->
+    <!-- CLI TERMINAL -->
     <section id="terminal" class="section terminal-section">
       <div class="container">
         <div class="section-badge">
           <i data-lucide="terminal"></i>
-          <span>LIVE INTERACTIVE SHELL</span>
+          <span>INTERACTIVE SHELL</span>
         </div>
         
         <h2 class="section-title">
-          Test My Skills in the <span class="gradient-text">Interactive Terminal</span>
+          Try the <span class="gradient-text">Terminal</span>
         </h2>
         <p class="section-subtitle">
-          Type commands like <code class="code-badge">python --version</code>, <code class="code-badge">git status</code>, <code class="code-badge">skills</code>, or <code class="code-badge">help</code> directly below!
+          Type commands like <code class="code-badge">help</code>, <code class="code-badge">skills</code>, or <code class="code-badge">about</code> and hit enter.
         </p>
 
         <div class="terminal-window">
@@ -492,8 +482,8 @@
               <span class="term-prompt">nitesh@nst:~$</span> <span class="term-cmd">whoami</span>
             </div>
             <div class="term-result">
-              Nitesh Kumar — CSE (AI & ML) student at Newton School of Technology (NST Pune), Batch 2026.<br>
-              Skills: Git (Expert), CLI (Native), Python (Advanced), AI & ML (Core).
+              Nitesh Kumar — 1st year CSE (AI & ML) student at NST Pune, Batch 2026.<br>
+              Learning: Python, Git, CLI, and the basics of machine learning.
             </div>
           </div>
 
@@ -521,19 +511,19 @@
       </div>
     </section>
 
-    <!-- PROJECTS SECTION (Newly AI Bento Showcase with Live Clickable Links) -->
+    <!-- PROJECTS SECTION -->
     <section id="projects" class="section projects-section">
       <div class="container">
         <div class="section-badge">
           <i data-lucide="folder-git-2"></i>
-          <span>ENGINEERING SHOWCASE</span>
+          <span>PROJECTS</span>
         </div>
         
         <h2 class="section-title">
-          Featured Projects & <span class="gradient-text">Open Source Work</span>
+          What I've Been <span class="gradient-text">Working On</span>
         </h2>
         <p class="section-subtitle">
-          Real software systems built with Python, CLI automation, and intelligent models. Click any project card to view repository or live demo.
+          Small projects and experiments as I learn. Nothing production-grade yet — just me figuring things out and pushing to GitHub.
         </p>
 
         <div class="projects-grid">
@@ -541,36 +531,32 @@
           <!-- PROJECT 1 -->
           <article class="bento-card project-card" data-tilt="true">
             <div class="project-header">
-              <div class="project-tag-pill">AI & ML • Python</div>
+              <div class="project-tag-pill">Python • Learning</div>
               <div class="project-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="View Source on GitHub">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="GitHub (coming soon)">
                   <i data-lucide="github"></i>
-                </a>
-                <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="icon-link" title="Open Live Model">
-                  <i data-lucide="external-link"></i>
                 </a>
               </div>
             </div>
             
             <h3 class="project-title">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">CogniFlow Agent</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">Number Guesser AI</a>
             </h3>
             <p class="project-description">
-              An autonomous cognitive multi-agent pipeline built with <strong>Python</strong>. Features vector memory retrieval, dynamic prompt synthesis, and real-time inference streaming.
+              A simple Python script that uses basic probability to guess numbers. My first attempt at writing something "smart" — it's not really AI, but it was fun to build.
             </p>
 
             <div class="project-tech-stack">
-              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Python 3.12</a>
-              <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">PyTorch</a>
-              <a href="https://www.trychroma.com/" target="_blank" rel="noopener noreferrer" class="mini-tag">ChromaDB</a>
-              <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="mini-tag">FastAPI</a>
+              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Python 3</a>
+              <a href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener noreferrer" class="mini-tag">random</a>
+              <a href="https://docs.python.org/3/library/statistics.html" target="_blank" rel="noopener noreferrer" class="mini-tag">statistics</a>
             </div>
 
             <div class="project-preview-mockup">
               <div class="mockup-code">
-                <span class="m-comment"># Initializing CogniFlow autonomous runtime</span><br>
-                agent = <span class="m-func">CognitiveAgent</span>(model=<span class="m-str">"neural-7b"</span>)<br>
-                response = agent.<span class="m-func">synthesize</span>(stream=<span class="m-bool">True</span>)
+                <span class="m-comment"># guess the number between 1-100</span><br>
+                guess = <span class="m-func">predict</span>(history, range=<span class="m-str">"1-100"</span>)<br>
+                <span class="m-success">✓ Correct! Took 4 attempts</span>
               </div>
             </div>
           </article>
@@ -578,36 +564,33 @@
           <!-- PROJECT 2 -->
           <article class="bento-card project-card" data-tilt="true">
             <div class="project-header">
-              <div class="project-tag-pill">CLI • Systems • Git</div>
+              <div class="project-tag-pill">CLI • Bash</div>
               <div class="project-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="View Source on GitHub">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="GitHub (coming soon)">
                   <i data-lucide="github"></i>
-                </a>
-                <a href="#terminal" class="icon-link" title="Test in CLI Playground">
-                  <i data-lucide="terminal"></i>
                 </a>
               </div>
             </div>
             
             <h3 class="project-title">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitPulse CLI</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">dotfiles</a>
             </h3>
             <p class="project-description">
-              A high-speed terminal utility for developers. Analyzes commit history velocity, spots merge bottlenecks, and automates structured conventional git commits.
+              My terminal setup — Zsh config, aliases, Neovim settings, and a setup script to get everything running on a new machine. Mostly for my own use.
             </p>
 
             <div class="project-tech-stack">
-              <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="mini-tag">Unix CLI</a>
-              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Python Click</a>
-              <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="mini-tag">Git API</a>
-              <a href="https://rich.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="mini-tag">Rich Terminal UI</a>
+              <a href="https://www.zsh.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Zsh</a>
+              <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener noreferrer" class="mini-tag">Bash</a>
+              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="mini-tag">Neovim</a>
+              <a href="https://github.com/tmux/tmux" target="_blank" rel="noopener noreferrer" class="mini-tag">tmux</a>
             </div>
 
             <div class="project-preview-mockup">
               <div class="mockup-code">
-                $ gitpulse analyze --repo ./portfolio<br>
-                <span class="m-success">✓ 142 commits parsed in 38ms</span><br>
-                <span class="m-cyan">→ Health Score: 98/100 (Clean Git Trees)</span>
+                $ ./setup.sh<br>
+                <span class="m-success">✓ Symlinked .zshrc, .vimrc, .tmux.conf</span><br>
+                <span class="m-cyan">→ Ready in 3 seconds</span>
               </div>
             </div>
           </article>
@@ -615,35 +598,32 @@
           <!-- PROJECT 3 -->
           <article class="bento-card project-card" data-tilt="true">
             <div class="project-header">
-              <div class="project-tag-pill">Computer Vision • AI</div>
+              <div class="project-tag-pill">Python • API</div>
               <div class="project-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="View Source on GitHub">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="GitHub (coming soon)">
                   <i data-lucide="github"></i>
-                </a>
-                <a href="https://opencv.org" target="_blank" rel="noopener noreferrer" class="icon-link" title="Visit OpenCV">
-                  <i data-lucide="external-link"></i>
                 </a>
               </div>
             </div>
             
             <h3 class="project-title">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">NeuroVision Edge</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">Weather CLI</a>
             </h3>
             <p class="project-description">
-              Lightweight convolutional network for real-time edge object detection and gesture tracking. Optimized for low-latency inference on embedded devices.
+              A terminal app that fetches weather data from an API and shows it in a clean format. My first time working with APIs and JSON parsing.
             </p>
 
             <div class="project-tech-stack">
-              <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">OpenCV</a>
-              <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">TorchVision</a>
-              <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">NumPy</a>
-              <a href="https://onnx.ai/" target="_blank" rel="noopener noreferrer" class="mini-tag">ONNX Runtime</a>
+              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Python</a>
+              <a href="https://docs.python-requests.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">requests</a>
+              <a href="https://rich.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="mini-tag">Rich</a>
             </div>
 
             <div class="project-preview-mockup">
               <div class="mockup-code">
-                <span class="m-cyan">[FPS: 60.2]</span> Objects Detected: 4<br>
-                Inference Latency: 12.4ms • TensorRT Engine
+                $ python weather.py pune<br>
+                <span class="m-cyan">🌤 Pune: 28°C, Clear Sky</span><br>
+                <span class="m-comment">Humidity: 45% | Wind: 12 km/h</span>
               </div>
             </div>
           </article>
@@ -651,35 +631,32 @@
           <!-- PROJECT 4 -->
           <article class="bento-card project-card" data-tilt="true">
             <div class="project-header">
-              <div class="project-tag-pill">Automation • Bash / Python</div>
+              <div class="project-tag-pill">HTML • CSS • JS</div>
               <div class="project-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="View Source on GitHub">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-link" title="GitHub (coming soon)">
                   <i data-lucide="github"></i>
-                </a>
-                <a href="#terminal" class="icon-link" title="Try in Terminal">
-                  <i data-lucide="terminal"></i>
                 </a>
               </div>
             </div>
             
             <h3 class="project-title">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">TermFlow Shell Orchestrator</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">This Portfolio</a>
             </h3>
             <p class="project-description">
-              An intelligent terminal productivity layer integrating fuzzy search, auto-bookmarking of directories, and automated Git staging macros.
+              The site you're looking at right now. Built from scratch with vanilla HTML, CSS, and JavaScript — no frameworks, no templates. Everything hand-coded.
             </p>
 
             <div class="project-tech-stack">
-              <a href="https://www.zsh.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Zsh / Bash</a>
-              <a href="https://github.com/junegunn/fzf" target="_blank" rel="noopener noreferrer" class="mini-tag">fzf Integration</a>
-              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="mini-tag">Python daemon</a>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="mini-tag">HTML5</a>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer" class="mini-tag">CSS3</a>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="mini-tag">JavaScript</a>
             </div>
 
             <div class="project-preview-mockup">
               <div class="mockup-code">
-                $ termflow jump ai-workspace<br>
-                <span class="m-success">→ Activated venv: (pytorch-py312)</span><br>
-                <span class="m-comment">Switched branch: feature/neural-kernel</span>
+                <span class="m-comment">// no React, no Tailwind, no BS</span><br>
+                <span class="m-success">Pure HTML + CSS + JS</span><br>
+                <span class="m-cyan">→ You're looking at it right now</span>
               </div>
             </div>
           </article>
@@ -688,92 +665,281 @@
       </div>
     </section>
 
-    <!-- CLICKABLE TECH DIRECTORY & GLOSSARY (Satisfying "make sure word should clickable to land on another web or any thing") -->
+    <!-- TECH DIRECTORY -->
     <section id="glossary" class="section glossary-section">
       <div class="container">
         <div class="section-badge">
-          <i data-lucide="mouse-pointer-click"></i>
-          <span>INTERACTIVE KNOWLEDGE ECOSYSTEM</span>
+          <i data-lucide="layers"></i>
+          <span>TECH STACK</span>
         </div>
         
         <h2 class="section-title">
-          Clickable Tech Stack & <span class="gradient-text">Ecosystem Directory</span>
+          Tools & <span class="gradient-text">Technologies</span>
         </h2>
         <p class="section-subtitle">
-          Every keyword below is interactive and directly links to official documentation, tools, or learning resources.
+          Everything I use or am currently learning. Click any item to check out the official docs.
         </p>
 
-        <div class="bento-card glossary-card">
-          <div class="glossary-chips-cloud">
-            <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-cyan" title="Newton School of Technology, Pune">
-              <i data-lucide="graduation-cap"></i> <span>NST Pune</span>
-            </a>
-            <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-blue" title="Python Official Site">
-              <i data-lucide="code"></i> <span>Python 3.x</span>
-            </a>
-            <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-orange" title="Git Official SCM">
-              <i data-lucide="git-branch"></i> <span>Git SCM</span>
-            </a>
-            <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-violet" title="Command Line Interface">
-              <i data-lucide="terminal"></i> <span>CLI Environments</span>
-            </a>
-            <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-pink" title="PyTorch Deep Learning">
-              <i data-lucide="cpu"></i> <span>PyTorch</span>
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="GitHub Code Hosting">
-              <i data-lucide="github"></i> <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-cyan" title="Nitesh Kumar's LinkedIn">
-              <i data-lucide="linkedin"></i> <span>LinkedIn Profile</span>
-            </a>
-            <a href="mailto:niteshh.kumar@icloud.com" class="cloud-pill" title="Compose iCloud Email">
-              <i data-lucide="mail"></i> <span>niteshh.kumar@icloud.com</span>
-            </a>
-            <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="NumPy Computing">
-              <span>NumPy</span>
-            </a>
-            <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="Pandas Library">
-              <span>Pandas</span>
-            </a>
-            <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="Scikit-Learn Machine Learning">
-              <span>Scikit-Learn</span>
-            </a>
-            <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-yellow" title="Hugging Face AI Community">
-              <span>Hugging Face 🤗</span>
-            </a>
-            <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="Neovim Text Editor">
-              <span>Neovim</span>
-            </a>
-            <a href="https://www.linux.org/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="Linux Operating System">
-              <span>Linux</span>
-            </a>
-            <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="cloud-pill" title="FastAPI Framework">
-              <span>FastAPI</span>
-            </a>
-            <a href="https://dribbble.com/shots/24277855-Noomo-Labs" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-violet" title="Noomo Labs Typography Inspiration">
-              <span>Inspiration: Noomo Labs</span>
-            </a>
-            <a href="https://dribbble.com/shots/27333929-Newly-ai-app-creation-landing-page-web-design-3d-animation" target="_blank" rel="noopener noreferrer" class="cloud-pill glow-cyan" title="Newly AI Landing Design Inspiration">
-              <span>Inspiration: Newly AI</span>
-            </a>
+        <!-- 4-Card Bento Grid Layout -->
+        <div class="ecosystem-bento-grid">
+          
+          <!-- Category 1: Core Languages & Systems -->
+          <div class="bento-card ecosystem-cat-card">
+            <div class="cat-header">
+              <div class="cat-icon-badge glow-cyan">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div>
+                <h3 class="cat-title">Core Systems & Languages</h3>
+                <span class="cat-subtitle">Languages, editors & system tools</span>
+              </div>
+            </div>
+
+            <div class="cat-tiles-grid">
+              <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Python 3.12">
+                <div class="tile-icon python-color"><i data-lucide="code-2"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Python 3.12</span>
+                  <span class="tile-desc">Core Language & OOP</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Unix CLI">
+                <div class="tile-icon cli-color"><i data-lucide="terminal"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Unix / POSIX CLI</span>
+                  <span class="tile-desc">Shell & Pipes</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Git Version Control">
+                <div class="tile-icon git-color"><i data-lucide="git-branch"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Git SCM</span>
+                  <span class="tile-desc">Version Control</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://www.linux.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Linux OS">
+                <div class="tile-icon linux-color"><i data-lucide="server"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Linux / Kernel</span>
+                  <span class="tile-desc">POSIX OS Architecture</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://neovim.io/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Neovim Editor">
+                <div class="tile-icon nvim-color"><i data-lucide="file-code"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Neovim / Vim</span>
+                  <span class="tile-desc">Modal Development</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://github.com/tmux/tmux" target="_blank" rel="noopener noreferrer" class="tech-tile" title="tmux Multiplexer">
+                <div class="tile-icon tmux-color"><i data-lucide="layout-grid"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">tmux Sessions</span>
+                  <span class="tile-desc">Terminal Multiplexing</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
           </div>
+
+          <!-- Category 2: AI & Machine Learning -->
+          <div class="bento-card ecosystem-cat-card">
+            <div class="cat-header">
+              <div class="cat-icon-badge glow-pink">
+                <i data-lucide="brain"></i>
+              </div>
+              <div>
+                <h3 class="cat-title">AI & Deep Learning</h3>
+                <span class="cat-subtitle">Frameworks & libraries I'm learning</span>
+              </div>
+            </div>
+
+            <div class="cat-tiles-grid">
+              <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="PyTorch Framework">
+                <div class="tile-icon pytorch-color"><i data-lucide="flame"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">PyTorch</span>
+                  <span class="tile-desc">Deep Learning Framework</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Hugging Face">
+                <div class="tile-icon hf-color"><i data-lucide="smile"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Hugging Face</span>
+                  <span class="tile-desc">Transformers & Models</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="NumPy Computing">
+                <div class="tile-icon numpy-color"><i data-lucide="binary"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">NumPy</span>
+                  <span class="tile-desc">Numerical Matrix Algebra</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Pandas Library">
+                <div class="tile-icon pandas-color"><i data-lucide="table-2"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Pandas</span>
+                  <span class="tile-desc">DataFrames & Pipelines</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Scikit-Learn">
+                <div class="tile-icon sklearn-color"><i data-lucide="network"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Scikit-Learn</span>
+                  <span class="tile-desc">Classical ML & Modeling</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="OpenCV Computer Vision">
+                <div class="tile-icon cv-color"><i data-lucide="eye"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">OpenCV</span>
+                  <span class="tile-desc">Computer Vision & Frames</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Category 3: APIs, Architecture & Tooling -->
+          <div class="bento-card ecosystem-cat-card">
+            <div class="cat-header">
+              <div class="cat-icon-badge glow-violet">
+                <i data-lucide="workflow"></i>
+              </div>
+              <div>
+                <h3 class="cat-title">APIs & Modern Tooling</h3>
+                <span class="cat-subtitle">APIs, CLI tools & dev experience</span>
+              </div>
+            </div>
+
+            <div class="cat-tiles-grid">
+              <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="FastAPI">
+                <div class="tile-icon fastapi-color"><i data-lucide="zap"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">FastAPI</span>
+                  <span class="tile-desc">Async REST & Validation</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="tech-tile" title="GitHub">
+                <div class="tile-icon github-color"><i data-lucide="github"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">GitHub & Actions</span>
+                  <span class="tile-desc">CI/CD Automation</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://onnx.ai/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="ONNX Runtime">
+                <div class="tile-icon onnx-color"><i data-lucide="box"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">ONNX Runtime</span>
+                  <span class="tile-desc">Cross-Platform Inference</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://rich.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Rich Python">
+                <div class="tile-icon rich-color"><i data-lucide="sparkles"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Rich & Click</span>
+                  <span class="tile-desc">Python CLI Interfaces</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Category 4: Academic Hub & Connect -->
+          <div class="bento-card ecosystem-cat-card">
+            <div class="cat-header">
+              <div class="cat-icon-badge glow-emerald">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div>
+                <h3 class="cat-title">Academic & Network Hub</h3>
+                <span class="cat-subtitle">College, socials & contact links</span>
+              </div>
+            </div>
+
+            <div class="cat-tiles-grid">
+              <a href="https://www.newtonschool.co/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="Newton School of Technology Pune">
+                <div class="tile-icon nst-color"><i data-lucide="school"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">NST Pune</span>
+                  <span class="tile-desc">B.Tech CSE (AI & ML) '26</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/nitesh-kumar-nst/" target="_blank" rel="noopener noreferrer" class="tech-tile" title="LinkedIn Profile">
+                <div class="tile-icon linkedin-color"><i data-lucide="linkedin"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">LinkedIn Profile</span>
+                  <span class="tile-desc">Professional Network</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="mailto:niteshh.kumar@icloud.com" class="tech-tile" title="Email Nitesh">
+                <div class="tile-icon email-color"><i data-lucide="mail"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">iCloud Mail</span>
+                  <span class="tile-desc">niteshh.kumar@icloud.com</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+
+              <a href="#terminal" class="tech-tile" title="Terminal Playground">
+                <div class="tile-icon term-color"><i data-lucide="terminal"></i></div>
+                <div class="tile-info">
+                  <span class="tile-name">Interactive Shell</span>
+                  <span class="tile-desc">Live In-Browser Playground</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="tile-arrow"></i>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION (Newly AI Glassmorphism Card + Direct Links) -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="section contact-section">
       <div class="container">
         <div class="section-badge">
           <i data-lucide="message-square"></i>
-          <span>GET IN TOUCH</span>
+          <span>CONTACT</span>
         </div>
         
         <h2 class="section-title">
-          Let’s Build the Future <span class="gradient-text">Together</span>
+          Get in <span class="gradient-text">Touch</span>
         </h2>
         <p class="section-subtitle">
-          Have an AI project, an open-source idea, or want to discuss engineering at NST Pune? My inbox is always open.
+          Want to collaborate on a college project, hackathon, or just say hi? Drop me a message.
         </p>
 
         <div class="contact-box-wrapper">
@@ -805,7 +971,7 @@
                   <i data-lucide="mail"></i>
                 </div>
                 <div class="method-details">
-                  <span class="method-name">Official iCloud Email</span>
+                  <span class="method-name">Email</span>
                   <a href="mailto:niteshh.kumar@icloud.com" class="method-value" title="Send email">niteshh.kumar@icloud.com</a>
                 </div>
                 <button class="btn-copy-action copy-email-btn" data-email="niteshh.kumar@icloud.com" title="Copy email address">
@@ -854,16 +1020,16 @@
                 <div class="form-row">
                   <div class="form-group">
                     <label for="sender-name">Your Name</label>
-                    <input type="text" id="sender-name" placeholder="John Doe" required>
+                    <input type="text" id="sender-name" placeholder="Your name" required>
                   </div>
                   <div class="form-group">
                     <label for="sender-email">Your Email</label>
-                    <input type="email" id="sender-email" placeholder="john@example.com" required>
+                    <input type="email" id="sender-email" placeholder="you@example.com" required>
                   </div>
                 </div>
                 <div class="form-group">
                   <label for="sender-msg">Message</label>
-                  <textarea id="sender-msg" rows="3" placeholder="Hi Nitesh, I came across your portfolio and wanted to connect regarding..." required></textarea>
+                  <textarea id="sender-msg" rows="3" placeholder="Hey Nitesh, wanted to reach out about..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary btn-full glow-btn">
                   <i data-lucide="send"></i>
