@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perplexity Explorer — LLM Probability Visualizer | Nitesh Kumar</title>
+  <meta name="description" content="Interactive web visualizer for exploring LLM token probabilities, surprise, and perplexity calculations by Nitesh Kumar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="suite-subpage">
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Subpage navigation">
+      <a href="index.html#projects" class="brand-logo">
+        <span class="logo-badge">NK</span>
+        <span>nitesh<span class="accent-dot">.dev</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html#projects" class="btn btn-outline btn-sm">
+          <i data-lucide="arrow-left"></i>
+          <span>Back to Projects</span>
+        </a>
+        <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <i data-lucide="external-link"></i>
+          <span>Live Site</span>
+        </a>
+        <a href="https://github.com/nitteshx/Perplexity" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <i data-lucide="github"></i>
+          <span>Repository</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section suite-main" id="projects">
+    <div class="container">
+      <div class="section-badge">
+        <i data-lucide="sparkles"></i>
+        <span>AI / LLM CONCEPTS • INTERACTIVE VISUALIZER</span>
+      </div>
+
+      <h1 class="section-title">
+        <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-heading-link">
+          Perplexity Explorer <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+        </a>
+      </h1>
+      <p class="section-subtitle">
+        Built at
+        <a href="https://github.com/nitteshx/Perplexity" target="_blank" rel="noopener noreferrer" class="text-link">nitteshx/Perplexity</a>
+        and deployed at
+        <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">perplexity-cops8.vercel.app</a>
+        — an interactive browser tool to visualize how language models assign token probabilities, measure surprise, and compute perplexity.
+      </p>
+
+      <div class="glass-card suite-overview-card">
+        <div class="badge-cluster" style="margin-bottom: 1.15rem;">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>Vanilla JS</span>
+          <span>Perplexity &amp; NLP</span>
+          <span>Token Probabilities</span>
+          <span>Vercel</span>
+        </div>
+        <div class="card-snippet" style="margin-bottom: 0;">
+          <code>Perplexity("I love Python") // tokens: [0.5, 0.8, 0.2] → Surprise (-log₂ P) &amp; PPL</code><br>
+          <span class="text-success">✓ Zero dependencies • Instant client-side math • Live on perplexity-cops8.vercel.app</span>
+        </div>
+      </div>
+
+      <div class="task-detail-grid">
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 01 • SENTENCE INPUT</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="type"></i></span>
+          </div>
+          <h3>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Custom Sentence &amp; Samples <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Type any custom sentence or test built-in samples like <em>"I love Python"</em>, <em>"Python love I"</em>, and <em>"The capital of France is Paris"</em> to compare natural vs. unnatural word order.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Interactive Input</span>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">Try Live ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 02 • TOKEN EDITOR</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Perplexity/blob/master/index.html" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Live Token Probability Controls <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Adjust individual token probabilities, add new tokens dynamically with <code>+ Add token</code>, and see how a single low-probability word spikes overall sentence perplexity.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Dynamic Tokens</span>
+            <a href="https://github.com/nitteshx/Perplexity/blob/master/index.html" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Code ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 03 • PRESETS</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="zap"></i></span>
+          </div>
+          <h3>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              One-Click Scenario Presets <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Includes quick presets like <em>"I love Python" (0.5, 0.8, 0.2)</em>, <em>"All 1/8" (8 tokens at 0.125)</em>, and <em>"One surprising word" (0.9, 0.9, 0.9, 0.01)</em> to build intuition fast.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">3 Presets</span>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">Open App ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 04 • MATH ENGINE</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="calculator"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Perplexity" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Surprise &amp; Perplexity Math <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Computes token-level surprise (<code>-log₂ P(w)</code>) and overall Perplexity directly in Vanilla JavaScript so students can see the exact math behind LLM evaluation.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Client-Side JS</span>
+            <a href="https://github.com/nitteshx/Perplexity" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 05 • UI DESIGN</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="palette"></i></span>
+          </div>
+          <h3>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Themed Responsive Interface <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Styled with custom CSS variables, clean typography, and responsive cards that work smoothly across desktop and mobile browsers.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Pure CSS3</span>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">Visit Live ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">FEATURE 06 • DEPLOYMENT</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="rocket"></i></span>
+          </div>
+          <h3>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Live on Vercel <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Zero-build static deployment hosted on Vercel at <code>perplexity-cops8.vercel.app</code> for instant sharing and hands-on AI/ML demonstrations.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Vercel Hosted</span>
+            <a href="https://perplexity-cops8.vercel.app/" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">Launch ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
