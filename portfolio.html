@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio — Architecture &amp; Features | Nitesh Kumar</title>
+  <meta name="description" content="Detailed breakdown of Nitesh Kumar's personal portfolio built with semantic HTML5, CSS3, vanilla JavaScript, GSAP ScrollTrigger, and Lenis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="suite-subpage">
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Subpage navigation">
+      <a href="index.html#projects" class="brand-logo">
+        <span class="logo-badge">NK</span>
+        <span>nitesh<span class="accent-dot">.dev</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html#projects" class="btn btn-outline btn-sm">
+          <i data-lucide="arrow-left"></i>
+          <span>Back to Projects</span>
+        </a>
+        <a href="https://portfolio-kappa-rosy-svalg3fhns.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <i data-lucide="external-link"></i>
+          <span>Live Site</span>
+        </a>
+        <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <i data-lucide="github"></i>
+          <span>Repository</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section suite-main" id="projects">
+    <div class="container">
+      <div class="section-badge">
+        <i data-lucide="layout"></i>
+        <span>WEB DEVELOPMENT • PORTFOLIO ARCHITECTURE</span>
+      </div>
+
+      <h1 class="section-title">
+        <a href="https://portfolio-kappa-rosy-svalg3fhns.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-heading-link">
+          My Portfolio <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+        </a>
+      </h1>
+      <p class="section-subtitle">
+        Designed and built at
+        <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="text-link">nitteshx/Portfolio</a>
+        and deployed at
+        <a href="https://portfolio-kappa-rosy-svalg3fhns.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">portfolio-kappa-rosy-svalg3fhns.vercel.app</a>
+        — my personal website combining semantic HTML5, distinct CSS section themes, vanilla JavaScript, Lenis smooth scrolling, GSAP ScrollTrigger, an interactive CLI terminal, and JSON-driven credential flashcards.
+      </p>
+
+      <div class="glass-card suite-overview-card">
+        <div class="badge-cluster" style="margin-bottom: 1.15rem;">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>Vanilla JS</span>
+          <span>GSAP ScrollTrigger</span>
+          <span>Lenis</span>
+          <span>WebP srcset</span>
+          <span>Accessible UI</span>
+        </div>
+        <div class="card-snippet" style="margin-bottom: 0;">
+          <code>Lenis({ lerp: 0.1, smoothWheel: true }) + ScrollTrigger.batch(..., { once: true })</code><br>
+          <span class="text-success">✓ Smooth Scroll • Responsive Desktop &amp; Mobile • Full prefers-reduced-motion support</span>
+        </div>
+      </div>
+
+      <div class="task-detail-grid">
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 01 • SMOOTH SCROLL</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="gauge"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/script.js" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Lenis + GSAP Smooth Scroll <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Synchronized <code>Lenis</code> with <code>gsap.ticker</code> and <code>lagSmoothing(0)</code>, pairing lightweight hero parallax with once-only <code>ScrollTrigger.batch</code> section reveals.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Smooth Scroll</span>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/script.js" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View script.js ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 02 • VISUAL DESIGN</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="palette"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/style.css" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Distinct CSS Room Themes <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Crafted static CSS-only environments for each section — warm off-white wood panels, 24px engineering grid paper, pale slate dots, gallery spotlights, champagne diagonals, mint shelves, and dusk sky gradients.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Pure CSS Themes</span>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/style.css" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View style.css ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 03 • INTERACTIVE CLI</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="terminal"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/script.js" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Browser Zsh Terminal <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Built an interactive command-line simulator supporting <code>help</code>, <code>whoami</code>, <code>about</code>, <code>skills</code>, <code>projects</code>, <code>git status</code>, <code>contact</code>, <code>book</code>, and <code>clear</code> with clickable quick-hint chips.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">9 CLI Commands</span>
+            <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 04 • CREDENTIALS</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="award"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/assets/credentials.json" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              JSON-Driven 3D Flashcards <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Dynamic Certificates &amp; Achievements gallery loaded from <code>assets/credentials.json</code>, rendering 3-column flippable cards with certificate PDFs and images.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Dynamic JSON</span>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/assets/credentials.json" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View JSON ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 05 • SCHEDULER</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="calendar"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Appointment Modal &amp; Contact <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Integrated an accessible appointment booking modal with topic, date, time, and note inputs alongside a direct contact form and instant toast notifications.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Modal + Toasts</span>
+            <a href="https://github.com/nitteshx/Portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View index.html ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">LAYER 06 • OPTIMIZATION</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              WebP Assets &amp; Accessibility <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Delivered responsive <code>1280w</code> and <code>1920w</code> WebP hero images, <code>IntersectionObserver</code> nav tracking, mobile-first layout, and <code>prefers-reduced-motion</code> support.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Responsive &amp; A11y</span>
+            <a href="https://github.com/nitteshx/Portfolio" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

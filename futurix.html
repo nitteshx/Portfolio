@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futurix — Hacktoberfest AI Career Simulator | Nitesh Kumar</title>
+  <meta name="description" content="Hacktoberfest project Futurix: Full-stack AI career exploration and simulation platform built with React, Vite, FastAPI, and Ollama Gemma by Nitesh Kumar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="suite-subpage">
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Subpage navigation">
+      <a href="index.html#projects" class="brand-logo">
+        <span class="logo-badge">NK</span>
+        <span>nitesh<span class="accent-dot">.dev</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html#projects" class="btn btn-outline btn-sm">
+          <i data-lucide="arrow-left"></i>
+          <span>Back to Projects</span>
+        </a>
+        <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <i data-lucide="github"></i>
+          <span>View Branch</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section suite-main" id="projects">
+    <div class="container">
+      <div class="section-badge">
+        <i data-lucide="sparkles"></i>
+        <span>HACKTOBERFEST PROJECT • FULL-STACK AI</span>
+      </div>
+
+      <h1 class="section-title">
+        <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="project-heading-link">
+          Futurix — AI Career Simulator <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+        </a>
+      </h1>
+      <p class="section-subtitle">
+        Built during Hacktoberfest on
+        <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="text-link">nitteshx/Futurix (member3-simulator)</a>
+        — an AI-powered career exploration platform where students discover tech roles, practice real-world workplace simulations, and receive personalized career guidance powered by local Gemma AI via Ollama.
+      </p>
+
+      <div class="glass-card suite-overview-card">
+        <div class="badge-cluster" style="margin-bottom: 1.15rem;">
+          <span>Hacktoberfest Build</span>
+          <span>React 19</span>
+          <span>Vite 8</span>
+          <span>FastAPI</span>
+          <span>Ollama (gemma3:1b)</span>
+          <span>Python</span>
+          <span>REST API</span>
+        </div>
+        <div class="card-snippet" style="margin-bottom: 0;">
+          <code>POST http://localhost:8000/api/simulation  # { scenario, answer } → ollama.chat(model="gemma3:1b")</code><br>
+          <span class="text-success">✓ Commit: "Build FUTURIX frontend and Gemma AI backend" • Full-stack React UI + FastAPI AI service</span>
+        </div>
+      </div>
+
+      <div class="task-detail-grid">
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 01 • BACKEND API</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="server"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/backend/main.py" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              FastAPI &amp; Ollama Engine <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Built <code>backend/main.py</code> with FastAPI, CORS middleware for Vite (<code>localhost:5173</code>), a <code>/api/health</code> status endpoint, and <code>POST /api/simulation</code> calling <code>ollama.chat</code> with <code>gemma3:1b</code> (configurable via <code>OLLAMA_MODEL</code>) to return strengths, improvements, and a concrete next step.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">FastAPI • Gemma AI</span>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/backend/main.py" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View backend/main.py ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 02 • WORKSPACE UI</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="layout-dashboard"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/src/App.jsx" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              React Workspace Shell <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Designed a multi-tab workspace in <code>App.jsx</code> &amp; <code>App.css</code> with a sidebar, top breadcrumb bar, live Gemma AI workspace pill, and 5 switchable views: Overview, Career Explorer, Simulator, Mentorship, and Community.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">React 19 • 5 Views</span>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/src/App.jsx" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View App.jsx ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 03 • SIMULATOR</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="cpu"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/src/App.jsx" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Real-World Role Simulations <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Implemented interactive workplace scenarios — <em>Debug the Login System</em>, <em>Investigate a Phishing Email</em>, and <em>Improve a Student App</em> — with a submission form that queries <code>/api/simulation</code> and handles offline fallback gracefully.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">3 Live Scenarios</span>
+            <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 04 • DISCOVERY</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="compass"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/src/App.jsx" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Career Explorer &amp; Search <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Created structured career cards for <em>AI Engineer</em>, <em>Cybersecurity Analyst</em>, <em>UI/UX Designer</em>, and <em>Data Scientist</em>, complete with skill tags and instant client-side filtering across titles, categories, and skills.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">4 Career Tracks</span>
+            <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 05 • COMMUNITY</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="users"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/src/App.jsx" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Community &amp; Mentorship Demo <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Added a learner community feed (<code>CommunityDemo</code>) persisting posts in browser <code>localStorage</code> alongside mentorship preview cards so students can share goals and questions during the prototype demo.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">localStorage Feed</span>
+            <a href="https://github.com/nitteshx/Futurix/tree/member3-simulator" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="task-detail-card">
+          <div class="task-card-top">
+            <span class="credential-card-kicker">MODULE 06 • TOOLING</span>
+            <span class="task-card-seal" aria-hidden="true"><i data-lucide="wrench"></i></span>
+          </div>
+          <h3>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/package.json" target="_blank" rel="noopener noreferrer" class="task-name-link">
+              Vite Build &amp; Oxlint Setup <i data-lucide="arrow-up-right" class="heading-ext-icon"></i>
+            </a>
+          </h3>
+          <p>Configured <code>package.json</code>, <code>vite.config.js</code>, and <code>.oxlintrc.json</code> with fast Vite bundling and Oxlint linting for clean rapid Hacktoberfest iteration.</p>
+          <div class="task-card-footer">
+            <span class="task-metric-tag">Vite 8 • Oxlint</span>
+            <a href="https://github.com/nitteshx/Futurix/blob/member3-simulator/frontend/package.json" target="_blank" rel="noopener noreferrer" class="credential-flip-btn">View package.json ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
