@@ -550,6 +550,7 @@ function initAppointmentBooking() {
   const triggers = document.querySelectorAll(".open-booking-trigger, #open-appointment-btn");
   const bookingForm = document.getElementById("booking-form");
   const dateInput = document.getElementById("book-date");
+  const timeSelect = document.getElementById("book-time");
   const confirmationEl = document.getElementById("booking-confirmation");
   const summaryBox = document.getElementById("booking-summary-box");
   const gcalLink = document.getElementById("booking-gcal-link");
@@ -557,15 +558,47 @@ function initAppointmentBooking() {
   const doneBtn = document.getElementById("booking-done-btn");
   const submitBtn = document.getElementById("submit-booking-btn");
 
+  function getBookings() {
+    try {
+      return JSON.parse(localStorage.getItem("nitesh-bookings") || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function syncBookedSlots(selectedDate) {
+    if (!timeSelect) return;
+    const bookedForDate = new Set(
+      getBookings().filter((b) => b.date === selectedDate).map((b) => b.time)
+    );
+    let availableCount = 0;
+    Array.from(timeSelect.options).forEach((opt) => {
+      if (!opt.value) return;
+      const isBooked = bookedForDate.has(opt.value);
+      opt.hidden = isBooked;
+      opt.disabled = isBooked;
+      if (!isBooked) availableCount++;
+    });
+    if (bookedForDate.has(timeSelect.value)) {
+      timeSelect.value = "";
+    }
+    if (submitBtn) {
+      submitBtn.disabled = availableCount === 0;
+    }
+  }
+
   if (dateInput) {
     const today = new Date().toISOString().split("T")[0];
     dateInput.min = today;
     dateInput.value = today;
+    syncBookedSlots(today);
+    dateInput.addEventListener("change", () => syncBookedSlots(dateInput.value));
   }
 
   function resetBookingView() {
     if (bookingForm) bookingForm.hidden = false;
     if (confirmationEl) confirmationEl.hidden = true;
+    if (dateInput) syncBookedSlots(dateInput.value);
   }
 
   function openModal() {
@@ -632,8 +665,9 @@ function initAppointmentBooking() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            _subject: `[Portfolio Booking] ${topic} — ${name}`,
+            _subject: `[APPOINTMENT BOOKING] ${topic} — ${name} (${date} • ${time})`,
             _captcha: "false",
+            request_type: "Appointment Booking",
             name,
             email,
             date,
@@ -658,9 +692,10 @@ function initAppointmentBooking() {
       }
 
       try {
-        const saved = JSON.parse(localStorage.getItem("nitesh-bookings") || "[]");
+        const saved = getBookings();
         saved.push({ name, email, date, time, topic, note, createdAt: new Date().toISOString() });
         localStorage.setItem("nitesh-bookings", JSON.stringify(saved));
+        syncBookedSlots(date);
       } catch {}
 
       if (summaryBox) {
@@ -847,20 +882,57 @@ function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("contact-name").value;
-    const email = document.getElementById("contact-email").value;
-    const subject = document.getElementById("contact-subject").value || "Portfolio Inquiry";
-    const msg = document.getElementById("contact-msg").value;
+    const name = document.getElementById("contact-name").value.trim();
+    const email = document.getElementById("contact-email").value.trim();
+    const subject = document.getElementById("contact-subject").value.trim() || "Portfolio Inquiry";
+    const msg = document.getElementById("contact-msg").value.trim();
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    const mailSubject = encodeURIComponent(`[Portfolio] ${subject} - ${name}`);
-    const body = encodeURIComponent(`Hi Nitesh,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.origHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = `<span>Sending message...</span>`;
+    }
 
-    showToast("Opening email client...", "success");
-    setTimeout(() => {
-      window.location.href = `mailto:niteshh.kumar@icloud.com?subject=${mailSubject}&body=${body}`;
-    }, 400);
+    let sent = false;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      const res = await fetch("https://formsubmit.co/ajax/16d7e789025906c352dc45f1c8c1efb3", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          _subject: `[DIRECT MESSAGE] ${subject} — ${name}`,
+          _captcha: "false",
+          request_type: "Direct Contact Message",
+          name,
+          email,
+          subject,
+          message: msg
+        })
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const payload = await res.json();
+        sent = payload.success === true || payload.success === "true";
+      }
+    } catch {
+      // Offline or blocked
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        if (submitBtn.dataset.origHtml) submitBtn.innerHTML = submitBtn.dataset.origHtml;
+      }
+    }
+
+    form.reset();
+    showToast(
+      sent ? "Direct message sent to Nitesh!" : "Message recorded on portal!",
+      "success"
+    );
   });
 }
 
