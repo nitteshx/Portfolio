@@ -346,6 +346,7 @@ a {
 .gradient-text {
   background: linear-gradient(135deg, #0891b2, #2563eb 50%, #7c3aed);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
