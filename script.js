@@ -616,13 +616,17 @@ function initAppointmentBooking() {
       const topic = document.getElementById("book-topic")?.value || "";
       const note = document.getElementById("book-note")?.value.trim() || "";
 
-      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.origHtml = submitBtn.innerHTML;
+        submitBtn.innerHTML = `<span>Sending booking...</span>`;
+      }
 
       let emailSent = false;
       let statusNote = "";
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
+        const timer = setTimeout(() => controller.abort(), 20000);
         const res = await fetch("https://formsubmit.co/ajax/16d7e789025906c352dc45f1c8c1efb3", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -647,7 +651,10 @@ function initAppointmentBooking() {
       } catch {
         // Offline or network blocked
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (submitBtn.dataset.origHtml) submitBtn.innerHTML = submitBtn.dataset.origHtml;
+        }
       }
 
       try {
