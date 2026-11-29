@@ -623,7 +623,7 @@ function initAppointmentBooking() {
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
-        const res = await fetch("https://formsubmit.co/ajax/niteshh.kumar@icloud.com", {
+        const res = await fetch("https://formsubmit.co/ajax/16d7e789025906c352dc45f1c8c1efb3", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal,
