@@ -1411,7 +1411,7 @@ function initAiChatAssistant() {
   function ensureGreeting() {
     if (messagesEl.children.length === 0) {
       appendMessage(
-        `Hey! 👋 I'm <strong>Nitesh</strong>. Ask me anything by typing or using the <strong>🎤 Mic</strong> in English, हिन्दी, Hinglish, or regional languages!`,
+        `Hey! 👋 I'm <strong>Nitesh's AI assistant</strong>. Ask me anything — about Nitesh, coding, studies or general doubts — by typing or using the <strong>🎤 Mic</strong> in English, हिन्दी, Hinglish, or regional languages!`,
         "bot"
       );
     }
@@ -1431,10 +1431,56 @@ function initAiChatAssistant() {
     if (typeof lenis !== "undefined" && lenis) lenis.start();
   }
 
-  function handleQuestion(raw) {
+  /* ---------- LLM brain (calls /api/chat), old rule-based bot = offline fallback ---------- */
+  const AI_ENDPOINT = "/api/chat";
+  const chatHistory = [];
+  let aiBusy = false;
+
+  function escapeText(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Tiny, safe markdown: ```code```, `code`, **bold**, links, line breaks
+  function formatAiText(text) {
+    let h = escapeText(text);
+    h = h.replace(/```[\w-]*\n?([\s\S]*?)```/g, (_, c) => `<pre style="white-space:pre-wrap"><code>${c.trim()}</code></pre>`);
+    h = h.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    h = h.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    h = h.replace(/(https?:\/\/[^\s<)"']+[^\s<).,;:!?"'])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+    return h
+      .split(/(<pre[\s\S]*?<\/pre>)/)
+      .map((part, i) => (i % 2 ? part : part.replace(/\n/g, "<br>")))
+      .join("");
+  }
+
+  async function askAi() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const res = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: chatHistory.slice(-10),
+          lang: langSelect ? langSelect.value : "auto"
+        }),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data || typeof data.reply !== "string" || !data.reply.trim()) throw new Error("Empty reply");
+      return data.reply;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function handleQuestion(raw) {
     const text = raw.trim();
-    if (!text) return;
+    if (!text || aiBusy) return;
+    aiBusy = true;
     appendMessage(escapeHtml(text), "user");
+    chatHistory.push({ role: "user", content: text.slice(0, 1000) });
 
     const typing = document.createElement("div");
     typing.className = "ai-msg ai-msg--bot ai-typing";
@@ -1442,11 +1488,20 @@ function initAiChatAssistant() {
     messagesEl.appendChild(typing);
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
-    const reply = getReply(text);
-    setTimeout(() => {
+    try {
+      const answer = await askAi();
+      chatHistory.push({ role: "assistant", content: answer });
       typing.remove();
-      appendMessage(reply, "bot");
-    }, 200);
+      appendMessage(formatAiText(answer), "bot");
+    } catch (err) {
+      // API down / offline / opened from file:// -> use the old built-in answers
+      console.warn("AI endpoint unavailable, using local replies:", err);
+      chatHistory.pop();
+      typing.remove();
+      appendMessage(getReply(text), "bot");
+    } finally {
+      aiBusy = false;
+    }
   }
 
   // Voice Input via Web Speech API
